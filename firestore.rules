@@ -33,6 +33,14 @@ service cloud.firestore {
       }
     }
 
+    // modifiche agli esercizi fatte nell'hub (un documento per codice, es. "Logaritmi.4.1")
+    match /esercizi/{codice} {
+      allow read, delete: if proprietario() && resource.data.owner == request.auth.uid;
+      allow create: if proprietario() && request.resource.data.owner == request.auth.uid;
+      allow update: if proprietario() && resource.data.owner == request.auth.uid
+                    && request.resource.data.owner == request.auth.uid;
+    }
+
     // tutto il resto del database è chiuso
     match /{document=**} {
       allow read, write: if false;

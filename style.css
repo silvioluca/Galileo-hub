@@ -656,6 +656,64 @@ header {
   border-top: none;
 }
 
+/* ── Modifica dell'esercizio (matita nella finestra) ───────────────── */
+.modal-edit.active { color: var(--accent-blue); border-color: rgba(91,155,255,0.4); background: rgba(91,155,255,0.12); }
+.ex-edited-chip {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 8px; vertical-align: 1px;
+  font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700;
+  color: var(--accent-amber); background: rgba(255,180,0,0.12); border: 1px solid rgba(255,180,0,0.3);
+}
+.modal-box.is-editing { max-width: min(1280px, 96vw); height: 88vh; overflow: hidden; }
+.modal-box.is-editing.modal-fs { max-width: 100%; height: 100vh; }
+.modal-box.is-editing .modal-title,
+.modal-box.is-editing #modal-text,
+.modal-box.is-editing #modal-solution-wrap { display: none; }
+.ex-edit { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.ex-edit-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ex-edit-tabs {
+  display: flex; gap: 3px; padding: 3px; border-radius: 11px;
+  background: var(--bg3); border: 1px solid var(--border-idle);
+}
+.ex-edit-tab {
+  position: relative; padding: 6px 14px; border: none; border-radius: 8px; background: transparent; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: var(--text-secondary);
+  transition: background var(--transition), color var(--transition);
+}
+.ex-edit-tab:hover { color: var(--text-primary); }
+.ex-edit-tab.is-active { background: var(--bg2); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.18); }
+/* pallino: parte modificata e non ancora salvata */
+.ex-edit-tab.is-changed::after {
+  content: ''; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent-amber);
+}
+.ex-edit-sub {
+  flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 600; color: var(--text-secondary);
+}
+.ex-edit-sub .vf-input { flex: 1; min-width: 0; padding: 7px 10px; }
+.ex-edit-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ex-edit-pane { min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.ex-edit-label {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-hint);
+}
+.ex-edit-code {
+  flex: 1; min-height: 0; position: relative; overflow: hidden;
+  border: 1px solid var(--border-idle); border-radius: 12px; background: var(--bg2);
+}
+.ex-edit-preview {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px;
+  border: 1px solid var(--border-idle); border-radius: 12px; background: var(--bg1);
+}
+.ex-edit-empty { color: var(--text-hint); font-style: italic; }
+.ex-edit-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ex-edit-msg { flex: 1; min-width: 200px; font-size: 12px; color: var(--text-hint); }
+.ex-edit-msg.warn { color: var(--accent-amber); }
+.ex-edit-msg .lx-nav-link { margin-left: 6px; }
+@media (max-width: 860px) {
+  .modal-box.is-editing { height: 92vh; }
+  .ex-edit-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
 /* ── Scroll to top ──────────────────────────────────────────────── */
 .btn-scroll-top {
   position: fixed;
@@ -1429,34 +1487,34 @@ kbd {
 .lx-status-pos { font-family: 'Space Mono', monospace; white-space: nowrap; }
 
 /* editor di codice (CodeMirror con i colori dell'app; textarea se la libreria non si carica) */
-.lx-code .CodeMirror, .lx-textarea {
+.lx-code .CodeMirror, .ex-edit-code .CodeMirror, .lx-textarea {
   position: absolute; inset: 0; height: 100%; width: 100%;
   font-family: 'Space Mono', monospace; font-size: 13px; line-height: 1.6;
   background: var(--bg2); color: var(--text-primary);
 }
 .lx-textarea { border: 0; resize: none; padding: 12px 16px; outline: none; }
-.lx-editor .CodeMirror-gutters { background: var(--bg2); border-right: 1px solid var(--border-idle); }
-.lx-editor .CodeMirror-linenumber { color: var(--text-hint); padding: 0 10px 0 6px; }
-.lx-editor .CodeMirror-lines { padding: 10px 0; }
-.lx-editor .CodeMirror pre.CodeMirror-line,
-.lx-editor .CodeMirror pre.CodeMirror-line-like { padding: 0 14px; }
-.lx-editor .CodeMirror-cursor { border-left: 2px solid var(--accent-blue); }
-.lx-editor .CodeMirror-activeline-background { background: rgba(91,155,255,0.07); }
-.lx-editor .CodeMirror-selected { background: rgba(91,155,255,0.22) !important; }
-.lx-editor .CodeMirror-focused .CodeMirror-selected { background: rgba(91,155,255,0.3) !important; }
-.lx-editor .CodeMirror-matchingbracket { color: var(--accent-green) !important; text-decoration: underline; }
-.lx-editor .CodeMirror-nonmatchingbracket { color: var(--accent-red) !important; }
-.lx-editor .cm-s-galileo .cm-tag     { color: var(--accent-blue); }               /* \comandi */
-.lx-editor .cm-s-galileo .cm-keyword { color: var(--accent-green); }              /* matematica */
-.lx-editor .cm-s-galileo .cm-atom    { color: var(--accent-amber); }              /* nomi degli ambienti */
-.lx-editor .cm-s-galileo .cm-number  { color: var(--accent-amber); }
-.lx-editor .cm-s-galileo .cm-comment { color: var(--text-hint); font-style: italic; }
-.lx-editor .cm-s-galileo .cm-bracket { color: var(--text-secondary); }
-.lx-editor .cm-s-galileo .cm-error   { color: var(--accent-red); }
-[data-theme="light"] .lx-editor .cm-s-galileo .cm-tag     { color: #2f6fd6; }
-[data-theme="light"] .lx-editor .cm-s-galileo .cm-keyword { color: #17924c; }
-[data-theme="light"] .lx-editor .cm-s-galileo .cm-atom,
-[data-theme="light"] .lx-editor .cm-s-galileo .cm-number  { color: #b07800; }
+.gh-cm .CodeMirror-gutters { background: var(--bg2); border-right: 1px solid var(--border-idle); }
+.gh-cm .CodeMirror-linenumber { color: var(--text-hint); padding: 0 10px 0 6px; }
+.gh-cm .CodeMirror-lines { padding: 10px 0; }
+.gh-cm .CodeMirror pre.CodeMirror-line,
+.gh-cm .CodeMirror pre.CodeMirror-line-like { padding: 0 14px; }
+.gh-cm .CodeMirror-cursor { border-left: 2px solid var(--accent-blue); }
+.gh-cm .CodeMirror-activeline-background { background: rgba(91,155,255,0.07); }
+.gh-cm .CodeMirror-selected { background: rgba(91,155,255,0.22) !important; }
+.gh-cm .CodeMirror-focused .CodeMirror-selected { background: rgba(91,155,255,0.3) !important; }
+.gh-cm .CodeMirror-matchingbracket { color: var(--accent-green) !important; text-decoration: underline; }
+.gh-cm .CodeMirror-nonmatchingbracket { color: var(--accent-red) !important; }
+.gh-cm .cm-s-galileo .cm-tag     { color: var(--accent-blue); }               /* \comandi */
+.gh-cm .cm-s-galileo .cm-keyword { color: var(--accent-green); }              /* matematica */
+.gh-cm .cm-s-galileo .cm-atom    { color: var(--accent-amber); }              /* nomi degli ambienti */
+.gh-cm .cm-s-galileo .cm-number  { color: var(--accent-amber); }
+.gh-cm .cm-s-galileo .cm-comment { color: var(--text-hint); font-style: italic; }
+.gh-cm .cm-s-galileo .cm-bracket { color: var(--text-secondary); }
+.gh-cm .cm-s-galileo .cm-error   { color: var(--accent-red); }
+[data-theme="light"] .gh-cm .cm-s-galileo .cm-tag     { color: #2f6fd6; }
+[data-theme="light"] .gh-cm .cm-s-galileo .cm-keyword { color: #17924c; }
+[data-theme="light"] .gh-cm .cm-s-galileo .cm-atom,
+[data-theme="light"] .gh-cm .cm-s-galileo .cm-number  { color: #b07800; }
 
 @media (max-width: 1000px) {
   .lx-title h2 { display: none; }

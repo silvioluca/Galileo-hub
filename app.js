@@ -726,7 +726,7 @@ function render() {
         </div>
         <div class="diff-dots" title="Difficoltà ${ex.difficulty}/3">${dotsHTML(ex.difficulty)}</div>
       </div>
-      <div class="ex-card-code">${escHtml(ex.code)}</div>
+      <div class="ex-card-code">${escHtml(ex.code)}${ex.edited ? ' <span class="ex-edited-chip" title="Testo modificato nell\'hub">modificato</span>' : ''}</div>
       <div class="ex-card-title">${escHtml(ex.subtitle)}</div>
       <div class="ex-card-preview">${preview}</div>
       <div class="ex-card-footer">
@@ -770,6 +770,7 @@ function makeChip(label, onRemove) {
 
 // ── Modal ──────────────────────────────────────────────────────────
 const overlay       = document.getElementById('modal-overlay');
+let modalExId = null;   // esercizio mostrato nella finestra
 const btnClose      = document.getElementById('modal-close');
 const btnSolution   = document.getElementById('btn-show-solution');
 const solutionBlock = document.getElementById('solution-block');
@@ -807,6 +808,8 @@ function openModal(id) {
   document.getElementById('modal-subject').className   = `modal-subject ${ex.subject}`;
   document.getElementById('modal-topic').textContent   = ex.topic;
   document.getElementById('modal-code').textContent    = ex.code;
+  document.getElementById('modal-edited').classList.toggle('hidden', !ex.edited);
+  modalExId = ex.id;
   document.getElementById('modal-dots').innerHTML      = dotsHTML(ex.difficulty);
   const titleEl = document.getElementById('modal-title');
   titleEl.textContent = ex.subtitle;
@@ -872,6 +875,9 @@ function eyeOffIcon() {
 }
 
 function closeModal() {
+  if (overlay.classList.contains('hidden')) return;
+  // in modifica con cambiamenti non salvati si chiede conferma
+  if (exEdit.active && !exEditStop()) return;
   overlay.classList.add('hidden');
   document.body.style.overflow = '';
   if (modalFs) {
@@ -2201,11 +2207,16 @@ async function fbInit() {
 function fbOnUser(user) {
   fb.user = user;
   if (fb.unsub) { fb.unsub(); fb.unsub = null; }
+  if (fb.unsubEx) { fb.unsubEx(); fb.unsubEx = null; }
   lx.remote = [];
-  if (!user) { fb.state = 'signedout'; lxRefreshView(); return; }
+  if (!user) { fb.state = 'signedout'; exApplyOverrides([]); lxRefreshView(); return; }
   fb.state = 'loading';
   lxRefreshView();
   const { collection, query, where, onSnapshot } = fb.mods;
+  // modifiche agli esercizi fatte nell'hub (con regole vecchie la raccolta non è leggibile: si ignora)
+  fb.unsubEx = onSnapshot(query(collection(fb.db, FB_EX_COLLECTION), where('owner', '==', user.uid)),
+    snap => exApplyOverrides(snap.docs.map(d => d.data())),
+    () => { /* regole non aggiornate: esercizi originali */ });
   const q = query(collection(fb.db, FB_COLLECTION), where('owner', '==', user.uid));
   fb.unsub = onSnapshot(q, snap => {
     lx.remote = snap.docs.map(d => ({ ...d.data(), id: d.id }));
@@ -2886,6 +2897,7 @@ function lxRefreshView() {
   lxRenderTabs();
   lxRenderNav();
   lxUpdatePos();
+  exEditRefreshFoot();   // lo stato del database vale anche per la modifica degli esercizi
 }
 
 // Genera i file dagli esercizi selezionati in "Crea verifica"
@@ -3326,7 +3338,227 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// ── Modifica degli esercizi nell'hub ───────────────────────────────
+// La matita nella finestra dell'esercizio mostra il sorgente LaTeX di testo, soluzione e
+// spiegazione con l'anteprima accanto. Le modifiche si salvano nel database (raccolta
+// "esercizi", un documento per codice) e sostituiscono il testo dei file .tex in tutto l'hub:
+// schede, finestra dell'esercizio e verifiche generate. I file .tex non vengono toccati.
+const FB_EX_COLLECTION = 'esercizi';
+const EX_FIELDS = ['text', 'solution', 'explanation'];
+const exByCode = new Map(EXERCISES.map(e => [e.code, e]));
+const exOverrides = new Map();   // codice → modifica salvata
+const exEdit = { active: false, ex: null, field: 'text', docs: {}, cm: null, textarea: null, previewTimer: null };
+
+function exEditValue(field) { return exEdit.cm ? exEdit.docs[field].getValue() : exEdit.docs[field]; }
+function exEditDirty() {
+  if (!exEdit.active) return false;
+  const ex = exEdit.ex;
+  return EX_FIELDS.some(f => exEditValue(f) !== (ex[f] || ''))
+    || document.getElementById('ex-edit-subtitle').value.trim() !== (ex.subtitle || '');
+}
+
+function exEditMsg(msg, kind = '') {
+  const el = document.getElementById('ex-edit-msg');
+  el.innerHTML = msg;
+  el.className = 'ex-edit-msg' + (kind ? ' ' + kind : '');
+}
+
+// Piede della modifica: avviso se non si può salvare (con l'accesso a portata di clic)
+function exEditRefreshFoot() {
+  if (!exEdit.active) return;
+  document.getElementById('ex-edit-reset').classList.toggle('hidden', !exEdit.ex.edited);
+  const blocker = fbSaveBlocker();
+  if (fb.state === 'signedout') {
+    exEditMsg(`Per salvare accedi al database. <button class="lx-nav-link" id="ex-edit-signin">Accedi con Google</button>`, 'warn');
+    document.getElementById('ex-edit-signin').addEventListener('click', fbSignIn);
+  } else if (blocker) {
+    exEditMsg(escHtml(blocker), 'warn');
+  } else if (!document.getElementById('ex-edit-msg').dataset.keep) {
+    exEditMsg('Le modifiche si salvano nel database e valgono in tutto l\'hub (i file .tex non cambiano).');
+  }
+}
+
+function exEditRenderTabs() {
+  const ex = exEdit.ex;
+  document.querySelectorAll('.ex-edit-tab').forEach(t => {
+    const f = t.dataset.field;
+    t.classList.toggle('is-active', f === exEdit.field);
+    t.classList.toggle('is-changed', exEditValue(f) !== (ex[f] || ''));
+  });
+}
+
+function exEditPreview() {
+  const el = document.getElementById('ex-edit-preview');
+  const src = exEditValue(exEdit.field);
+  el.innerHTML = src.trim() ? latexToHtml(src) : '<p class="ex-edit-empty">(vuoto)</p>';
+  renderMathIn(el);
+}
+
+function exEditChanged() {
+  if (!exEdit.cm) exEdit.docs[exEdit.field] = exEdit.textarea.value;
+  exEditRenderTabs();
+  clearTimeout(exEdit.previewTimer);
+  exEdit.previewTimer = setTimeout(exEditPreview, 250);
+}
+
+function exEditShow(field) {
+  exEdit.field = field;
+  if (exEdit.cm) {
+    exEdit.cm.swapDoc(exEdit.docs[field]);
+    setTimeout(() => { exEdit.cm.refresh(); exEdit.cm.focus(); }, 0);
+  } else {
+    exEdit.textarea.value = exEdit.docs[field];
+    exEdit.textarea.focus();
+  }
+  exEditRenderTabs();
+  exEditPreview();
+}
+
+async function exEditStart() {
+  const ex = EXERCISES.find(e => e.id === modalExId);
+  if (!ex) return;
+  fbInit();   // per salvare serve il collegamento al database
+  const cmOk = await lxLoadCodeMirror();
+  exEdit.active = true;
+  exEdit.ex = ex;
+  delete document.getElementById('ex-edit-msg').dataset.keep;
+  document.getElementById('modal-box').classList.add('is-editing');
+  document.getElementById('modal-edit').classList.add('active');
+  document.getElementById('modal-edit').title = 'Chiudi la modifica';
+  document.getElementById('ex-edit').classList.remove('hidden');
+  document.getElementById('ex-edit-subtitle').value = ex.subtitle || '';
+  const host = document.getElementById('ex-edit-code');
+  if (cmOk && window.CodeMirror) {
+    if (!exEdit.cm) {
+      exEdit.cm = window.CodeMirror(host, {
+        mode: 'stex', theme: 'galileo', lineNumbers: true, lineWrapping: true,
+        matchBrackets: true, autoCloseBrackets: true, styleActiveLine: true, indentUnit: 2, tabSize: 2,
+        extraKeys: { 'Ctrl-S': () => exEditSave(), 'Cmd-S': () => exEditSave() },
+      });
+    }
+    exEdit.docs = Object.fromEntries(EX_FIELDS.map(f => {
+      const d = window.CodeMirror.Doc(ex[f] || '', 'stex');
+      d.on('change', exEditChanged);
+      return [f, d];
+    }));
+  } else {
+    if (!exEdit.textarea) {
+      const ta = document.createElement('textarea');
+      ta.className = 'lx-textarea';
+      ta.spellcheck = false;
+      ta.addEventListener('input', exEditChanged);
+      host.appendChild(ta);
+      exEdit.textarea = ta;
+    }
+    exEdit.docs = Object.fromEntries(EX_FIELDS.map(f => [f, ex[f] || '']));
+  }
+  exEditShow('text');
+  exEditRefreshFoot();
+}
+
+// Chiude la modifica; con cambiamenti non salvati chiede conferma (false = l'utente resta)
+function exEditStop(force = false) {
+  if (!exEdit.active) return true;
+  if (!force && exEditDirty() && !confirm('Uscire senza salvare le modifiche all\'esercizio?')) return false;
+  exEdit.active = false;
+  document.getElementById('modal-box').classList.remove('is-editing');
+  document.getElementById('modal-edit').classList.remove('active');
+  document.getElementById('modal-edit').title = 'Modifica l\'esercizio (testo, soluzione e spiegazione in LaTeX)';
+  document.getElementById('ex-edit').classList.add('hidden');
+  return true;
+}
+
+async function exEditSave() {
+  if (!exEdit.active) return;
+  const blocker = fbSaveBlocker();
+  if (blocker) { exEditRefreshFoot(); return; }
+  const ex = exEdit.ex;
+  const data = {
+    owner: fb.user.uid, code: ex.code,
+    subtitle: document.getElementById('ex-edit-subtitle').value.trim() || (ex._orig || ex).subtitle,
+    text: exEditValue('text'), solution: exEditValue('solution'), explanation: exEditValue('explanation'),
+    updated: Date.now(),
+  };
+  const btn = document.getElementById('ex-edit-save');
+  btn.disabled = true;
+  exEditMsg('Salvataggio…');
+  try {
+    await fb.mods.setDoc(fb.mods.doc(fb.db, FB_EX_COLLECTION, ex.code), data);
+    exOverrides.set(ex.code, data);
+    exApplyOne(data);
+    exEditStop(true);
+    exRefreshUi();
+  } catch (e) {
+    const msg = e && e.code === 'permission-denied'
+      ? 'Salvataggio non consentito: aggiorna le regole di Firestore con il nuovo file firestore.rules.'
+      : 'Salvataggio non riuscito: ' + escHtml(e && e.message ? e.message : String(e));
+    document.getElementById('ex-edit-msg').dataset.keep = '1';
+    exEditMsg(msg, 'warn');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function exEditReset() {
+  const ex = exEdit.ex;
+  if (!ex || !ex.edited) return;
+  if (!confirm(`Eliminare le modifiche salvate di ${ex.code} e tornare al testo originale?`)) return;
+  if (fbSaveBlocker()) { exEditRefreshFoot(); return; }
+  try {
+    await fb.mods.deleteDoc(fb.mods.doc(fb.db, FB_EX_COLLECTION, ex.code));
+    exOverrides.delete(ex.code);
+    exRestore(ex.code);
+    exEditStop(true);
+    exRefreshUi();
+  } catch (e) {
+    document.getElementById('ex-edit-msg').dataset.keep = '1';
+    exEditMsg('Ripristino non riuscito: ' + escHtml(e && e.message ? e.message : String(e)), 'warn');
+  }
+}
+
+// Applica le modifiche salvate agli esercizi (il testo originale resta in ex._orig)
+function exApplyOne(o) {
+  const ex = exByCode.get(o.code);
+  if (!ex) return;
+  if (!ex._orig) ex._orig = { subtitle: ex.subtitle, text: ex.text, solution: ex.solution, explanation: ex.explanation };
+  ex.subtitle = o.subtitle || ex._orig.subtitle;
+  ex.text = o.text;
+  ex.solution = o.solution;
+  ex.explanation = o.explanation;
+  ex.edited = true;
+}
+function exRestore(code) {
+  const ex = exByCode.get(code);
+  if (ex && ex._orig) { Object.assign(ex, ex._orig); delete ex._orig; ex.edited = false; }
+}
+function exApplyOverrides(list) {
+  const codes = new Set(list.map(o => o.code));
+  for (const code of [...exOverrides.keys()]) if (!codes.has(code)) exRestore(code);
+  exOverrides.clear();
+  for (const o of list) { exOverrides.set(o.code, o); exApplyOne(o); }
+  exRefreshUi();
+}
+// Ridisegna schede, anteprima della verifica e finestra aperta con i testi aggiornati
+function exRefreshUi() {
+  render();
+  if (state.selectMode) renderVerificaPreview();
+  if (!overlay.classList.contains('hidden') && !exEdit.active && modalExId != null) openModal(modalExId);
+}
+
+document.getElementById('modal-edit').addEventListener('click', () => {
+  if (exEdit.active) exEditStop(); else exEditStart();
+});
+document.querySelectorAll('.ex-edit-tab').forEach(t => t.addEventListener('click', () => exEditShow(t.dataset.field)));
+document.getElementById('ex-edit-save').addEventListener('click', exEditSave);
+document.getElementById('ex-edit-cancel').addEventListener('click', () => exEditStop());
+document.getElementById('ex-edit-reset').addEventListener('click', exEditReset);
+document.getElementById('ex-edit-subtitle').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); exEditSave(); }
+});
+
 // ── Init ───────────────────────────────────────────────────────────
+// collegamento al database già all'avvio: le modifiche agli esercizi si vedono subito
+if (fbConfigured() && location.protocol !== 'file:') fbInit();
 applyCurrentRoute();
 window._appReady = true;
 if (window._katexReady) renderMath();
