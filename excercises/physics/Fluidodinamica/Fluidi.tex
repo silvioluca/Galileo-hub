@@ -4,13 +4,17 @@
 \begin{question}[ID=1.1, subtitle={Tubo a U con acqua e olio}, tags={fluidi, pressione, tubo a U}, difficulty=facile]
 Un tubo a U contiene acqua ($\rho = 1000\ \mathrm{kg/m^3}$) e olio ($\rho = 800\ \mathrm{kg/m^3}$). L'olio viene versato in uno dei due rami e forma una colonna alta 20 cm. Di quanto si abbassa il livello dell'acqua nello stesso ramo rispetto all'altro?
 \begin{solution}
-All'equilibrio le pressioni al fondo devono essere uguali. Sia $\Delta h$ l'abbassamento dell'acqua:
-\[
-\rho_{olio}\,g\,h_{olio} = \rho_{acqua}\,g\,\Delta h
-\;\Rightarrow\;
-\Delta h = \frac{800 \cdot 0{,}20}{1000} = 0{,}16\ \mathrm{m} = \mathbf{16\ cm}.
-\]
+$\Delta h=16\ \text{cm}$
 \end{solution}
+\begin{explanation}
+In un liquido in quiete la pressione cresce con la profondità secondo la \textbf{legge di Stevino}, $p=p_0+\rho g h$. In un tubo a U, nei due rami, i punti alla stessa quota nello \emph{stesso} liquido hanno la stessa pressione: si sceglie come riferimento la superficie di separazione fra i due liquidi e si uguagliano le pressioni delle colonne sovrastanti, $\rho_1h_1=\rho_2h_2$ (la pressione atmosferica agisce su entrambi i rami e si semplifica).
+Riferimento: la superficie di separazione olio--acqua nel ramo con l'olio. Sopra di essa ci sono $20\ \text{cm}$ di olio; nell'altro ramo, alla stessa quota, ci sono $\Delta h$ di acqua.
+\[\begin{aligned}
+\rho_{\text{olio}}\,g\,h_{\text{olio}} &= \rho_{\text{acqua}}\,g\,\Delta h\\
+\Delta h &= \dfrac{\rho_{\text{olio}}}{\rho_{\text{acqua}}}\,h_{\text{olio}}=\dfrac{800}{1000}\cdot20\ \text{cm}=16\ \text{cm}
+\end{aligned}\]
+L'olio è meno denso, quindi la sua colonna è più alta della colonna d'acqua che equilibra.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -18,14 +22,16 @@ All'equilibrio le pressioni al fondo devono essere uguali. Sia $\Delta h$ l'abba
 \begin{question}[ID=1.2, subtitle={Tubo a U con acqua e mercurio}, tags={fluidi, pressione, tubo a U}, difficulty=facile]
 In un tubo a U aperto, un ramo contiene acqua e l'altro mercurio ($\rho = 13600\ \mathrm{kg/m^3}$). Se la differenza di altezza tra i due livelli del mercurio è 4 cm, qual è la differenza di altezza della colonna d'acqua necessaria per bilanciare la pressione?
 \begin{solution}
-All'equilibrio le due colonne devono esercitare la stessa pressione idrostatica alla base; poiché $p = \rho g h$, uguagliamo i prodotti $\rho\,h$ dei due liquidi e ricaviamo l'altezza della colonna d'acqua:
-\[
-\rho_{Hg}\,g\,h_{Hg} = \rho_{acqua}\,g\,h_{acqua}
-\;\Rightarrow\;
-h_{acqua} = \frac{13600 \cdot 0{,}04}{1000} = 0{,}544\ \mathrm{m} \approx \mathbf{54{,}4\ cm}.
-\]
-Essendo il mercurio molto più denso, basta una sua colonna sottile per bilanciare una colonna d'acqua oltre dieci volte più alta.
+$h_{\text{acqua}}\approx54{,}4\ \text{cm}$
 \end{solution}
+\begin{explanation}
+In un liquido in quiete la pressione cresce con la profondità secondo la \textbf{legge di Stevino}, $p=p_0+\rho g h$. In un tubo a U, nei due rami, i punti alla stessa quota nello \emph{stesso} liquido hanno la stessa pressione: si sceglie come riferimento la superficie di separazione fra i due liquidi e si uguagliano le pressioni delle colonne sovrastanti, $\rho_1h_1=\rho_2h_2$ (la pressione atmosferica agisce su entrambi i rami e si semplifica).
+\[\begin{aligned}
+\rho_{Hg}\,g\,h_{Hg} &= \rho_{\text{acqua}}\,g\,h_{\text{acqua}}\\
+h_{\text{acqua}} &= \dfrac{\rho_{Hg}}{\rho_{\text{acqua}}}\,h_{Hg}=\dfrac{13\,600}{1000}\cdot4\ \text{cm}=54{,}4\ \text{cm}
+\end{aligned}\]
+Il mercurio è $13{,}6$ volte più denso dell'acqua: una colonna d'acqua $13{,}6$ volte più alta esercita la stessa pressione.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -42,11 +48,16 @@ Un tubo a U aperto da entrambe le estremità contiene acqua e glicerina ($\rho_{
     \item Calcola l'altezza della colonna di glicerina necessaria per bilanciare la pressione.
 \end{enumerate}
 \begin{solution}
-All'equilibrio le pressioni idrostatiche alla base dei due rami sono uguali, $\rho_{acqua}\,h_{acqua} = \rho_{glicerina}\,h_{glicerina}$. Essendo la glicerina più densa dell'acqua, la sua colonna sarà più bassa:
-\[
-h_{glicerina} = \frac{\rho_{acqua}}{\rho_{glicerina}}\,h_{acqua} = \frac{1000}{1260} \cdot 0{,}30 \approx 0{,}238\ \mathrm{m} \approx \mathbf{23{,}8\ cm}.
-\]
+$h_{\text{glicerina}}\approx23{,}8\ \text{cm}$
 \end{solution}
+\begin{explanation}
+In un liquido in quiete la pressione cresce con la profondità secondo la \textbf{legge di Stevino}, $p=p_0+\rho g h$. In un tubo a U, nei due rami, i punti alla stessa quota nello \emph{stesso} liquido hanno la stessa pressione: si sceglie come riferimento la superficie di separazione fra i due liquidi e si uguagliano le pressioni delle colonne sovrastanti, $\rho_1h_1=\rho_2h_2$ (la pressione atmosferica agisce su entrambi i rami e si semplifica).
+\[\begin{aligned}
+\rho_{\text{acqua}}\,h_{\text{acqua}} &= \rho_{\text{gl}}\,h_{\text{gl}}\\
+h_{\text{gl}} &= \dfrac{1000}{1260}\cdot30\ \text{cm}\approx23{,}8\ \text{cm}
+\end{aligned}\]
+La glicerina è più densa: basta una colonna più bassa.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -54,12 +65,18 @@ h_{glicerina} = \frac{\rho_{acqua}}{\rho_{glicerina}}\,h_{acqua} = \frac{1000}{1
 \begin{question}[ID=1.4, subtitle={Tubo a U con mercurio e colonna d'acqua}, tags={fluidi, pressione, tubo a U}, difficulty=media]
 In un tubo a U con mercurio, nell'estremità aperta viene aggiunta acqua fino a formare una colonna alta 60 cm. Pressione atmosferica $p_0 = 1{,}01\times10^5\ \mathrm{Pa}$, $\rho_{Hg} = 13600\ \mathrm{kg/m^3}$. Determina la differenza di livello del mercurio tra i due rami.
 \begin{solution}
-La colonna d'acqua esercita una pressione $\Delta p = \rho_{acqua}\,g\,h = 1000 \cdot 9{,}81 \cdot 0{,}60 = 5886\ \mathrm{Pa}$.
-La differenza di livello del mercurio:
-\[
-\Delta h_{Hg} = \frac{\Delta p}{\rho_{Hg}\,g} = \frac{5886}{13600 \cdot 9{,}81} \approx 0{,}044\ \mathrm{m} \approx \mathbf{4{,}4\ cm}.
-\]
+$\Delta h_{Hg}\approx4{,}4\ \text{cm}$
 \end{solution}
+\begin{explanation}
+In un liquido in quiete la pressione cresce con la profondità secondo la \textbf{legge di Stevino}, $p=p_0+\rho g h$. In un tubo a U, nei due rami, i punti alla stessa quota nello \emph{stesso} liquido hanno la stessa pressione: si sceglie come riferimento la superficie di separazione fra i due liquidi e si uguagliano le pressioni delle colonne sovrastanti, $\rho_1h_1=\rho_2h_2$ (la pressione atmosferica agisce su entrambi i rami e si semplifica).
+La pressione atmosferica agisce su entrambi i rami e non serve. La colonna d'acqua spinge in basso il mercurio nel suo ramo, finché il dislivello di mercurio esercita la stessa pressione.
+\[\begin{aligned}
+\Delta p &= \rho_{\text{acqua}}\,g\,h=1000\cdot9{,}81\cdot0{,}60=5886\ \text{Pa} && \textcolor{gray}{\text{pressione della colonna d'acqua}}\\
+\rho_{Hg}\,g\,\Delta h_{Hg} &= \Delta p\\
+\Delta h_{Hg} &= \dfrac{5886}{13\,600\cdot9{,}81}\approx0{,}044\ \text{m}=4{,}4\ \text{cm}
+\end{aligned}\]
+Più rapidamente: $\Delta h_{Hg}=\dfrac{60\ \text{cm}}{13{,}6}\approx4{,}4\ \text{cm}$.
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -68,13 +85,16 @@ La differenza di livello del mercurio:
 \begin{question}[ID=2.1, subtitle={Forza sul pistone piccolo del martinetto}, tags={fluidi, Pascal, martinetto}, difficulty=facile]
 Un martinetto idraulico ha due pistoni: piccolo con area $A_1 = 5\ \mathrm{cm^2}$ e grande con area $A_2 = 100\ \mathrm{cm^2}$. Quale forza deve essere applicata sul pistone piccolo per sollevare un carico di 2000 N?
 \begin{solution}
-Per il principio di Pascal $p_1 = p_2$:
-\[
-\frac{F_1}{A_1} = \frac{F_2}{A_2}
-\;\Rightarrow\;
-F_1 = F_2\,\frac{A_1}{A_2} = 2000 \cdot \frac{5}{100} = \mathbf{100\ \mathrm{N}}.
-\]
+$F_1=100\ \text{N}$
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Pascal}: la pressione applicata a un liquido si trasmette inalterata in ogni punto. Nel martinetto quindi $p=\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}$: le forze stanno fra loro come le aree.
+\[\begin{aligned}
+\dfrac{F_1}{A_1} &= \dfrac{F_2}{A_2}\\
+F_1 &= F_2\,\dfrac{A_1}{A_2}=2000\cdot\dfrac{5}{100}=100\ \text{N}
+\end{aligned}\]
+Il rapporto fra le aree è un numero puro: si possono lasciare entrambe in cm$^2$.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -82,11 +102,15 @@ F_1 = F_2\,\frac{A_1}{A_2} = 2000 \cdot \frac{5}{100} = \mathbf{100\ \mathrm{N}}
 \begin{question}[ID=2.2, subtitle={Forza amplificata dal sistema idraulico}, tags={fluidi, Pascal, martinetto}, difficulty=facile]
 In un sistema idraulico, una forza di 150 N viene applicata su un pistone con area $10\ \mathrm{cm^2}$. Qual è la forza risultante su un pistone con area $50\ \mathrm{cm^2}$?
 \begin{solution}
-Per il principio di Pascal la pressione si trasmette inalterata nel fluido ($p_1 = p_2$), quindi le forze sui due pistoni stanno tra loro come le rispettive aree:
-\[
-F_2 = F_1\,\frac{A_2}{A_1} = 150 \cdot \frac{50}{10} = \mathbf{750\ \mathrm{N}}.
-\]
+$F_2=750\ \text{N}$
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Pascal}: la pressione applicata a un liquido si trasmette inalterata in ogni punto. Nel martinetto quindi $p=\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}$: le forze stanno fra loro come le aree.
+\[\begin{aligned}
+F_2 &= F_1\,\dfrac{A_2}{A_1}=150\cdot\dfrac{50}{10}=750\ \text{N}
+\end{aligned}\]
+L'area è $5$ volte maggiore, quindi la forza è $5$ volte maggiore.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -94,15 +118,17 @@ F_2 = F_1\,\frac{A_2}{A_1} = 150 \cdot \frac{50}{10} = \mathbf{750\ \mathrm{N}}.
 \begin{question}[ID=2.3, subtitle={Martinetto con pistoni di diametro 2 cm e 10 cm}, tags={fluidi, Pascal, martinetto}, difficulty=facile]
 Un martinetto ha pistone piccolo con diametro $2\ \mathrm{cm}$ e grande con diametro $10\ \mathrm{cm}$. Se si applica 80 N sul pistone piccolo, qual è la forza sul grande?
 \begin{solution}
-Calcoliamo le aree dei due pistoni circolari ($A = \pi r^2$):
-\[
-A_1 = \pi\,(0{,}01)^2 = 3{,}14\times10^{-4}\ \mathrm{m^2}, \qquad A_2 = \pi\,(0{,}05)^2 = 7{,}85\times10^{-3}\ \mathrm{m^2}.
-\]
-Per il principio di Pascal la forza è amplificata in proporzione al rapporto delle aree, cioè al quadrato del rapporto dei diametri:
-\[
-F_2 = F_1\,\frac{A_2}{A_1} = 80\cdot\frac{(0{,}05)^2}{(0{,}01)^2} = 80\cdot 25 = \mathbf{2000\ \mathrm{N}}.
-\]
+$F_2=2000\ \text{N}$
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Pascal}: la pressione applicata a un liquido si trasmette inalterata in ogni punto. Nel martinetto quindi $p=\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}$: le forze stanno fra loro come le aree.
+Le aree di cerchi stanno fra loro come i quadrati dei diametri:
+\[\begin{aligned}
+\dfrac{A_2}{A_1} &= \dfrac{\pi(d_2/2)^2}{\pi(d_1/2)^2}=\left(\dfrac{d_2}{d_1}\right)^2=\left(\dfrac{10}{2}\right)^2=25\\
+F_2 &= F_1\,\dfrac{A_2}{A_1}=80\cdot25=2000\ \text{N}
+\end{aligned}\]
+Un diametro $5$ volte maggiore moltiplica la forza per $25$.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -110,11 +136,17 @@ F_2 = F_1\,\frac{A_2}{A_1} = 80\cdot\frac{(0{,}05)^2}{(0{,}01)^2} = 80\cdot 25 =
 \begin{question}[ID=2.4, subtitle={Pressione per sostenere un'automobile sul martinetto}, tags={fluidi, Pascal, martinetto}, difficulty=facile]
 Un martinetto ha pistone grande con area $150\ \mathrm{cm^2}$ che solleva un'automobile di massa 1200 kg. Quale pressione nel liquido mantiene l'equilibrio?
 \begin{solution}
-Il liquido deve esercitare sul pistone grande una pressione tale che la forza risultante $p\,A$ equilibri il peso dell'automobile. La pressione è quindi il peso diviso l'area del pistone:
-\[
-p = \frac{F}{A} = \frac{1200 \cdot 9{,}81}{150\times10^{-4}} = \frac{11772}{0{,}015} \approx \mathbf{7{,}85\times10^{5}\ \mathrm{Pa}}.
-\]
+$p\approx7{,}85\times10^{5}\ \text{Pa}$
 \end{solution}
+\begin{explanation}
+In equilibrio la forza che il liquido esercita sul pistone grande ($p\cdot A$) equilibra il peso dell'auto.
+\[\begin{aligned}
+F &= mg=1200\cdot9{,}81=11\,772\ \text{N}\\
+A &= 150\ \text{cm}^2=150\times10^{-4}\ \text{m}^2=0{,}015\ \text{m}^2 && \textcolor{gray}{\text{$1\ \text{cm}^2=10^{-4}\ \text{m}^2$}}\\
+p &= \dfrac FA=\dfrac{11\,772}{0{,}015}\approx7{,}85\times10^{5}\ \text{Pa}
+\end{aligned}\]
+Circa $8$ volte la pressione atmosferica.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -122,11 +154,15 @@ p = \frac{F}{A} = \frac{1200 \cdot 9{,}81}{150\times10^{-4}} = \frac{11772}{0{,}
 \begin{question}[ID=2.5, subtitle={Area del pistone maggiore dato il rapporto di forze}, tags={fluidi, Pascal, martinetto}, difficulty=facile]
 Un operaio applica 60 N su un pistone con area $0{,}002\ \mathrm{m^2}$. La forza risultante sull'altro pistone è 1800 N. Qual è l'area del pistone maggiore?
 \begin{solution}
-Per il principio di Pascal le aree dei due pistoni stanno tra loro come le forze ($A_2/A_1 = F_2/F_1$). Ricaviamo quindi l'area del pistone maggiore:
-\[
-A_2 = A_1\,\frac{F_2}{F_1} = 0{,}002\cdot\frac{1800}{60} = \mathbf{0{,}06\ \mathrm{m^2}}.
-\]
+$A_2=0{,}06\ \text{m}^2$
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Pascal}: la pressione applicata a un liquido si trasmette inalterata in ogni punto. Nel martinetto quindi $p=\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}$: le forze stanno fra loro come le aree.
+\[\begin{aligned}
+\dfrac{A_2}{A_1} &= \dfrac{F_2}{F_1}\\
+A_2 &= A_1\,\dfrac{F_2}{F_1}=0{,}002\cdot\dfrac{1800}{60}=0{,}002\cdot30=0{,}06\ \text{m}^2
+\end{aligned}\]
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -141,11 +177,29 @@ Una sfera cava in acciaio ha raggio esterno $R = 0{,}10\ \mathrm{m}$ e spessore 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item $V_{acciaio} \approx 4\pi R^2\,s = 4\pi\,(0{,}10)^2\,0{,}002 \approx 2{,}51\times10^{-4}\ \mathrm{m^3}$;\quad $m = \rho\,V \approx 1{,}97\ \mathrm{kg}$.
-    \item $F_A = \rho_{acqua}\,g\,V_{sfera} = 1000\cdot9{,}81\cdot\tfrac{4}{3}\pi(0{,}10)^3 \approx 41{,}1\ \mathrm{N}$;\quad peso $= mg \approx 19{,}3\ \mathrm{N}$.
-    \item Poiché $F_A > P$, la sfera \textbf{galleggia}.
+    \item $m\approx1{,}93\ \text{kg}$
+    \item $F_A\approx41{,}1\ \text{N}$ (a sfera tutta immersa)
+    \item Galleggia ($F_A>P\approx19{,}0\ \text{N}$).
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Archimede}: un corpo immerso in un fluido riceve una spinta verso l'alto pari al peso del fluido spostato, $F_A=\rho_{\text{fluido}}\,g\,V_{\text{immerso}}$. Il corpo galleggia se la spinta, a corpo tutto immerso, supera il peso (cioè se la sua densità media è minore di quella del fluido).
+\begin{enumerate}
+    \item L'acciaio è solo il guscio: il suo volume è la differenza fra la sfera esterna ($R=0{,}10\ \text{m}$) e la cavità interna ($r=0{,}10-0{,}002=0{,}098\ \text{m}$).
+    \[\begin{aligned}
+    V_{\text{acciaio}} &= \dfrac43\pi\,(R^3-r^3)=\dfrac43\pi\,(0{,}001-0{,}000941)\approx2{,}46\times10^{-4}\ \text{m}^3\\
+    m &= \rho\,V=7850\cdot2{,}46\times10^{-4}\approx1{,}93\ \text{kg}
+    \end{aligned}\]
+    Poiché lo spessore è piccolo si può anche approssimare $V\approx4\pi R^2s\approx2{,}51\times10^{-4}\ \text{m}^3$, che dà $m\approx1{,}97\ \text{kg}$.
+    \item Se la sfera è tutta immersa sposta il suo volume \emph{esterno}, cavità compresa.
+    \[\begin{aligned}
+    V_{\text{sfera}} &= \dfrac43\pi\cdot0{,}10^3\approx4{,}19\times10^{-3}\ \text{m}^3\\
+    F_A &= 1000\cdot9{,}81\cdot4{,}19\times10^{-3}\approx41{,}1\ \text{N}
+    \end{aligned}\]
+    \item \[\begin{aligned} P &= mg=1{,}93\cdot9{,}81\approx19{,}0\ \text{N}<F_A \end{aligned}\]
+    La spinta supera il peso: la sfera risale e galleggia, con circa metà del volume immerso. Anche se l'acciaio affonda, la cavità piena d'aria abbassa la densità media.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -159,21 +213,25 @@ Un corpo di volume $0{,}002\ \mathrm{m^3}$ galleggia con metà del volume immers
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item La spinta di Archimede è il peso del fluido spostato, cioè $\rho_{acqua}\,g$ moltiplicato per il volume immerso (metà del volume totale, $0{,}001\ \mathrm{m^3}$):
-    \[
-    F_A = \rho_{acqua}\,g\,V_{immerso} = 1000\cdot 9{,}81\cdot 0{,}001 = \mathbf{9{,}81\ \mathrm{N}}.
-    \]
-    \item Il corpo galleggia in equilibrio, quindi la spinta bilancia il peso ($F_A = mg$):
-    \[
-    m = \frac{F_A}{g} = \frac{9{,}81}{9{,}81} = \mathbf{1{,}00\ \mathrm{kg}}.
-    \]
-    \item La densità è massa su volume (totale):
-    \[
-    \rho = \frac{m}{V} = \frac{1{,}00}{0{,}002} = \mathbf{500\ \mathrm{kg/m^3}},
-    \]
-    cioè metà di quella dell'acqua, coerente col fatto che galleggia per metà immerso.
+    \item $F_A\approx9{,}81\ \text{N}$
+    \item $m=1{,}00\ \text{kg}$
+    \item $\rho=500\ \text{kg/m}^3$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Archimede}: un corpo immerso in un fluido riceve una spinta verso l'alto pari al peso del fluido spostato, $F_A=\rho_{\text{fluido}}\,g\,V_{\text{immerso}}$. Il corpo galleggia se la spinta, a corpo tutto immerso, supera il peso (cioè se la sua densità media è minore di quella del fluido).
+\begin{enumerate}
+    \item Il volume immerso è metà del totale, $0{,}001\ \text{m}^3$.
+    \[\begin{aligned} F_A &= \rho_{\text{acqua}}\,g\,V_{\text{imm}}=1000\cdot9{,}81\cdot0{,}001=9{,}81\ \text{N} \end{aligned}\]
+    \item Il corpo galleggia in equilibrio: la spinta equilibra il peso.
+    \[\begin{aligned}
+    mg &= F_A\\
+    m &= \dfrac{9{,}81}{9{,}81}=1{,}00\ \text{kg}
+    \end{aligned}\]
+    \item \[\begin{aligned} \rho &= \dfrac mV=\dfrac{1{,}00}{0{,}002}=500\ \text{kg/m}^3 \end{aligned}\]
+    In generale, per un corpo che galleggia, la frazione immersa è il rapporto fra la sua densità e quella del liquido: qui $\tfrac12$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -186,12 +244,21 @@ Una pallina di plastica con massa $0{,}03\ \mathrm{kg}$ e volume $5\times10^{-5}
 \end{enumerate}
 In entrambi i casi calcolare la spinta di Archimede e se la pallina galleggia o affonda.
 \begin{solution}
-Peso della pallina: $P = 0{,}03 \cdot 9{,}81 = 0{,}294\ \mathrm{N}$.
 \begin{enumerate}
-    \item $F_{A,acqua} = 1000\cdot9{,}81\cdot5\times10^{-5} = 0{,}491\ \mathrm{N} > P$ → \textbf{galleggia}.
-    \item $F_{A,olio} = 800\cdot9{,}81\cdot5\times10^{-5} = 0{,}392\ \mathrm{N} > P$ → \textbf{galleggia}.
+    \item in acqua: $F_A\approx0{,}491\ \text{N}$, galleggia
+    \item in olio: $F_A\approx0{,}392\ \text{N}$, galleggia
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Archimede}: un corpo immerso in un fluido riceve una spinta verso l'alto pari al peso del fluido spostato, $F_A=\rho_{\text{fluido}}\,g\,V_{\text{immerso}}$. Il corpo galleggia se la spinta, a corpo tutto immerso, supera il peso (cioè se la sua densità media è minore di quella del fluido).
+Per decidere se galleggia confronto il peso con la spinta a pallina \emph{tutta} immersa.
+\[\begin{aligned} P &= mg=0{,}03\cdot9{,}81\approx0{,}294\ \text{N} \end{aligned}\]
+\begin{enumerate}
+    \item \[\begin{aligned} F_A &= 1000\cdot9{,}81\cdot5\times10^{-5}\approx0{,}491\ \text{N}>P && \textcolor{gray}{\text{galleggia}} \end{aligned}\]
+    \item \[\begin{aligned} F_A &= 800\cdot9{,}81\cdot5\times10^{-5}\approx0{,}392\ \text{N}>P && \textcolor{gray}{\text{galleggia}} \end{aligned}\]
+\end{enumerate}
+Equivalentemente: la densità della pallina è $\dfrac{0{,}03}{5\times10^{-5}}=600\ \text{kg/m}^3$, minore di entrambe. Una volta in equilibrio la spinta sarà uguale al peso ($0{,}294\ \text{N}$), con la pallina solo in parte immersa: il $60\%$ in acqua, il $75\%$ in olio.
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -205,16 +272,19 @@ Un martinetto ha pistone piccolo $A_1 = 12\ \mathrm{cm^2}$ e grande $A_2 = 96\ \
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item La pressione trasmessa al fluido è la forza applicata diviso l'area del pistone piccolo:
-    \[
-    p = \frac{F_1}{A_1} = \frac{30}{12\times10^{-4}} = 2500\ \mathrm{Pa}.
-    \]
-    \item Per il principio di Pascal questa stessa pressione agisce sul pistone grande, generando una forza pari a $p\,A_2$:
-    \[
-    F_2 = p\cdot A_2 = 2500\cdot 96\times10^{-4} = \mathbf{240\ \mathrm{N}}.
-    \]
+    \item $p=2{,}5\times10^{4}\ \text{Pa}$
+    \item $F_2=240\ \text{N}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Pascal}: la pressione applicata a un liquido si trasmette inalterata in ogni punto. Nel martinetto quindi $p=\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}$: le forze stanno fra loro come le aree.
+\begin{enumerate}
+    \item Le aree vanno convertite in m$^2$: $12\ \text{cm}^2=12\times10^{-4}\ \text{m}^2$.
+    \[\begin{aligned} p &= \dfrac{F_1}{A_1}=\dfrac{30}{12\times10^{-4}}=25\,000\ \text{Pa} \end{aligned}\]
+    \item \[\begin{aligned} F_2 &= p\,A_2=25\,000\cdot96\times10^{-4}=240\ \text{N} \end{aligned}\]
+    Controllo: $A_2/A_1=8$, quindi $F_2=8\cdot30=240\ \text{N}$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -222,15 +292,16 @@ Un martinetto ha pistone piccolo $A_1 = 12\ \mathrm{cm^2}$ e grande $A_2 = 96\ \
 \begin{question}[ID=4.2, subtitle={Pressione trasmessa da forza su pistone circolare}, tags={fluidi, Pascal}, difficulty=facile]
 Una forza di 50 N è applicata su un pistone con diametro $2\ \mathrm{cm}$. Qual è la pressione trasmessa al fluido?
 \begin{solution}
-La pressione è la forza diviso l'area del pistone. Calcoliamo prima l'area del pistone circolare (raggio $1\ \mathrm{cm}$):
-\[
-A = \pi\,(0{,}01)^2 = 3{,}14\times10^{-4}\ \mathrm{m^2}.
-\]
-Quindi la pressione trasmessa al fluido è
-\[
-p = \frac{F}{A} = \frac{50}{3{,}14\times10^{-4}} \approx \mathbf{1{,}59\times10^{5}\ \mathrm{Pa}}.
-\]
+$p\approx1{,}59\times10^{5}\ \text{Pa}$
 \end{solution}
+\begin{explanation}
+La pressione è forza diviso area; il raggio del pistone è metà del diametro, $r=1\ \text{cm}=0{,}01\ \text{m}$.
+\[\begin{aligned}
+A &= \pi r^2=\pi\cdot0{,}01^2\approx3{,}14\times10^{-4}\ \text{m}^2\\
+p &= \dfrac FA=\dfrac{50}{3{,}14\times10^{-4}}\approx1{,}59\times10^{5}\ \text{Pa}
+\end{aligned}\]
+Per il principio di Pascal questa pressione si trasmette a tutto il fluido.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -243,16 +314,22 @@ Un martinetto solleva un'auto di massa $2\ \mathrm{t}$. L'area della piattaforma
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item La pressione esercitata dall'auto sulla piattaforma è il suo peso diviso l'area della piattaforma:
-    \[
-    p = \frac{F}{A} = \frac{2000\cdot 9{,}81}{15} \approx \mathbf{1308\ \mathrm{Pa}}.
-    \]
-    \item Per il principio di Pascal questa pressione è la stessa nel pistone piccolo; l'area si ottiene quindi dividendo la forza applicata per la pressione:
-    \[
-    A_{piccolo} = \frac{F_{piccolo}}{p} = \frac{300}{1308} \approx \mathbf{0{,}229\ \mathrm{m^2}}.
-    \]
+    \item $p\approx1308\ \text{Pa}$
+    \item $A_{\text{piccolo}}\approx0{,}229\ \text{m}^2$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Pascal}: la pressione applicata a un liquido si trasmette inalterata in ogni punto. Nel martinetto quindi $p=\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}$: le forze stanno fra loro come le aree.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    F &= mg=2000\cdot9{,}81=19\,620\ \text{N} && \textcolor{gray}{\text{$2\ \text{t}=2000\ \text{kg}$}}\\
+    p &= \dfrac{F}{A}=\dfrac{19\,620}{15}\approx1308\ \text{Pa}
+    \end{aligned}\]
+    \item La stessa pressione agisce sul pistone piccolo.
+    \[\begin{aligned} A_{\text{piccolo}} &= \dfrac{F_{\text{piccolo}}}{p}=\dfrac{300}{1308}\approx0{,}229\ \text{m}^2 \end{aligned}\]
+    Controllo: $\dfrac{A_{\text{grande}}}{A_{\text{piccolo}}}=\dfrac{15}{0{,}229}\approx65=\dfrac{19\,620}{300}$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -260,15 +337,15 @@ Un martinetto solleva un'auto di massa $2\ \mathrm{t}$. L'area della piattaforma
 \begin{question}[ID=4.4, subtitle={Pressione nel martinetto per sollevare 1000 N}, tags={fluidi, Pascal}, difficulty=facile]
 Un carico di 1000 N viene sollevato da un martinetto con pistone grande di diametro 20 cm. Qual è la pressione nel liquido?
 \begin{solution}
-Il liquido sostiene il carico esercitando sul pistone una pressione pari alla forza diviso l'area. L'area del pistone (raggio $10\ \mathrm{cm}$) è
-\[
-A = \pi\,(0{,}10)^2 = 3{,}14\times10^{-2}\ \mathrm{m^2},
-\]
-da cui la pressione nel liquido:
-\[
-p = \frac{F}{A} = \frac{1000}{3{,}14\times10^{-2}} \approx \mathbf{3{,}18\times10^{4}\ \mathrm{Pa}}.
-\]
+$p\approx3{,}18\times10^{4}\ \text{Pa}$
 \end{solution}
+\begin{explanation}
+\[\begin{aligned}
+r &= \dfrac{20\ \text{cm}}{2}=0{,}10\ \text{m}\\
+A &= \pi r^2=\pi\cdot0{,}10^2\approx3{,}14\times10^{-2}\ \text{m}^2\\
+p &= \dfrac FA=\dfrac{1000}{3{,}14\times10^{-2}}\approx3{,}18\times10^{4}\ \text{Pa}
+\end{aligned}\]
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -282,11 +359,22 @@ Un martinetto ha pistone piccolo $A_1 = 0{,}0015\ \mathrm{m^2}$ e grande $A_2 = 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item $F_1 = 1350\cdot(0{,}0015/0{,}045) = 1350/30 = 45\ \mathrm{N}$.
-    \item Il sistema \textbf{moltiplica} la forza (applichi 45 N e ottieni 1350 N).
-    \item $A_2/A_1 = 0{,}045/0{,}0015 = 30$.
+    \item $F_1=45\ \text{N}$
+    \item La moltiplica (di $30$ volte).
+    \item $\dfrac{A_2}{A_1}=30$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Pascal}: la pressione applicata a un liquido si trasmette inalterata in ogni punto. Nel martinetto quindi $p=\dfrac{F_1}{A_1}=\dfrac{F_2}{A_2}$: le forze stanno fra loro come le aree.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    \dfrac{A_2}{A_1} &= \dfrac{0{,}045}{0{,}0015}=30 && \textcolor{gray}{\text{rapporto delle aree}}\\
+    F_1 &= F_2\,\dfrac{A_1}{A_2}=\dfrac{1350}{30}=45\ \text{N}
+    \end{aligned}\]
+    \item Con $45\ \text{N}$ si sollevano $1350\ \text{N}$: la forza viene moltiplicata. In cambio il pistone piccolo deve percorrere uno spostamento $30$ volte maggiore di quello grande (il lavoro non si guadagna).
+    \item Il rapporto delle aree è il fattore di moltiplicazione: $30$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -301,20 +389,27 @@ Un sottomarino si immerge alla profondità di $450\ \mathrm{m}$. $\rho_{acqua\,m
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item La pressione totale è la somma di quella atmosferica in superficie e di quella idrostatica della colonna d'acqua sovrastante ($\rho g h$):
-    \[
-    p = p_0 + \rho g h = 1{,}01\times10^5 + 1033\cdot 9{,}81\cdot 450 \approx \mathbf{4{,}66\times10^6\ \mathrm{Pa}}.
-    \]
-    \item La forza sul portellone è la pressione moltiplicata per la sua superficie:
-    \[
-    F = p\cdot S = 4{,}66\times10^6\cdot 0{,}50 \approx \mathbf{2{,}33\times10^6\ \mathrm{N}}.
-    \]
-    \item La profondità massima si ottiene imponendo che la forza sul portellone raggiunga il valore di rottura $F_{max}$; invertendo le relazioni precedenti rispetto a $h$:
-    \[
-    h_{max} = \frac{F_{max}/S - p_0}{\rho g} = \frac{15{,}2\times10^6/0{,}50 - 1{,}01\times10^5}{1033\cdot 9{,}81} \approx \mathbf{2990\ \mathrm{m}}.
-    \]
+    \item $p\approx4{,}66\times10^{6}\ \text{Pa}$
+    \item $F\approx2{,}33\times10^{6}\ \text{N}$
+    \item $h_{\max}\approx2{,}99\times10^{3}\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+La pressione sotto la superficie di un liquido è data dalla legge di Stevino, $p=p_0+\rho gh$, dove $p_0\approx1{,}01\times10^{5}\ \text{Pa}$ è la pressione atmosferica.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    \rho g h &= 1033\cdot9{,}81\cdot450\approx4{,}56\times10^{6}\ \text{Pa} && \textcolor{gray}{\text{pressione dell'acqua}}\\
+    p &= 1{,}01\times10^{5}+4{,}56\times10^{6}\approx4{,}66\times10^{6}\ \text{Pa}
+    \end{aligned}\]
+    Circa $46$ volte la pressione atmosferica.
+    \item \[\begin{aligned} F &= p\,S=4{,}66\times10^{6}\cdot0{,}50\approx2{,}33\times10^{6}\ \text{N} \end{aligned}\]
+    \item Si cerca la profondità alla quale la forza raggiunge il valore di rottura: prima la pressione massima, poi da Stevino la profondità.
+    \[\begin{aligned}
+    p_{\max} &= \dfrac{F_{\max}}{S}=\dfrac{15{,}2\times10^{6}}{0{,}50}=3{,}04\times10^{7}\ \text{Pa}\\
+    h_{\max} &= \dfrac{p_{\max}-p_0}{\rho g}=\dfrac{3{,}04\times10^{7}-1{,}01\times10^{5}}{1033\cdot9{,}81}\approx2990\ \text{m}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -322,13 +417,18 @@ Un sottomarino si immerge alla profondità di $450\ \mathrm{m}$. $\rho_{acqua\,m
 \begin{question}[ID=6.1, subtitle={Raggio di una sfera in equilibrio sotto il pelo dell'acqua}, tags={fluidi, Archimede, galleggiamento}, difficulty=media]
 Calcola il raggio di una sfera piena di massa $m = 700\ \mathrm{g}$ in equilibrio che galleggia sotto il pelo dell'acqua dolce.
 \begin{solution}
-Per galleggiare completamente immersa: $\rho_{sfera} = \rho_{acqua}$. La massa della sfera immersa eguaglia la massa d'acqua spostata:
-\[
-m = \rho_{acqua}\,\tfrac{4}{3}\pi R^3
-\;\Rightarrow\;
-R = \left(\frac{3m}{4\pi\rho_{acqua}}\right)^{1/3} = \left(\frac{3\cdot0{,}700}{4\pi\cdot1000}\right)^{1/3} \approx 0{,}0549\ \mathrm{m} \approx \mathbf{5{,}5\ cm}.
-\]
+$R\approx5{,}5\ \text{cm}$
 \end{solution}
+\begin{explanation}
+\textbf{Principio di Archimede}: un corpo immerso in un fluido riceve una spinta verso l'alto pari al peso del fluido spostato, $F_A=\rho_{\text{fluido}}\,g\,V_{\text{immerso}}$. Il corpo galleggia se la spinta, a corpo tutto immerso, supera il peso (cioè se la sua densità media è minore di quella del fluido).
+Una sfera in equilibrio tutta immersa (né affiora né affonda) ha spinta uguale al peso con l'intero volume immerso: la sua densità è uguale a quella dell'acqua.
+\[\begin{aligned}
+\rho_{\text{acqua}}\,g\,\dfrac43\pi R^3 &= mg && \textcolor{gray}{\text{spinta = peso}}\\
+R^3 &= \dfrac{3m}{4\pi\rho_{\text{acqua}}}=\dfrac{3\cdot0{,}700}{4\pi\cdot1000}\approx1{,}67\times10^{-4}\ \text{m}^3\\
+R &= \sqrt[3]{1{,}67\times10^{-4}}\approx0{,}055\ \text{m}
+\end{aligned}\]
+In pratica la sfera deve avere lo stesso volume di $700\ \text{g}$ d'acqua, cioè $700\ \text{cm}^3$.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -340,13 +440,33 @@ La corona di Gerone ha massa $0{,}802\ \mathrm{kg}$ e peso in acqua $7{,}19\ \ma
     \item In caso contrario determina il volume di oro e di argento.
 \end{enumerate}
 \begin{solution}
-Peso in aria: $P = 0{,}802\cdot9{,}81 = 7{,}867\ \mathrm{N}$. Spinta di Archimede: $F_A = 7{,}867 - 7{,}19 = 0{,}677\ \mathrm{N}$.
-Volume totale: $V_{tot} = F_A/(\rho_{acqua}\,g) = 0{,}677/9810 = 6{,}90\times10^{-5}\ \mathrm{m^3}$.
-Se fosse d'oro puro: $V_{Au} = m/\rho_{Au} = 0{,}802/19300 = 4{,}16\times10^{-5}\ \mathrm{m^3} \neq V_{tot}$ → \textbf{non è oro puro}.
-
-Sistema: $V_{Au} + V_{Ag} = 6{,}90\times10^{-5}$ e $\rho_{Au}V_{Au} + \rho_{Ag}V_{Ag} = 0{,}802\ \mathrm{kg}$.
-Risolvendo: $V_{Au} \approx 3{,}02\times10^{-5}\ \mathrm{m^3}$;\quad $V_{Ag} \approx 3{,}88\times10^{-5}\ \mathrm{m^3}$.
+\begin{enumerate}
+    \item No: il volume della corona ($\approx6{,}91\times10^{-5}\ \text{m}^3$) è maggiore di quello che avrebbe se fosse d'oro puro ($\approx4{,}16\times10^{-5}\ \text{m}^3$).
+    \item $V_{Au}\approx8{,}7\times10^{-6}\ \text{m}^3$ (circa $0{,}17\ \text{kg}$), \ $V_{Ag}\approx6{,}04\times10^{-5}\ \text{m}^3$ (circa $0{,}63\ \text{kg}$)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+L'idea di Archimede: pesando la corona in acqua si ricava la spinta, e dalla spinta il \textbf{volume}; noto il volume si confronta la densità con quella dell'oro.
+\[\begin{aligned}
+P &= mg=0{,}802\cdot9{,}81\approx7{,}868\ \text{N} && \textcolor{gray}{\text{peso in aria}}\\
+F_A &= P-P_{\text{acqua}}=7{,}868-7{,}19\approx0{,}678\ \text{N} && \textcolor{gray}{\text{il peso apparente è ridotto dalla spinta}}\\
+V &= \dfrac{F_A}{\rho_{\text{acqua}}\,g}=\dfrac{0{,}678}{9810}\approx6{,}91\times10^{-5}\ \text{m}^3
+\end{aligned}\]
+\begin{enumerate}
+    \item Se fosse tutta d'oro, con quella massa avrebbe volume
+    \[\begin{aligned} V_{\text{Au puro}} &= \dfrac{m}{\rho_{Au}}=\dfrac{0{,}802}{19\,300}\approx4{,}16\times10^{-5}\ \text{m}^3<V \end{aligned}\]
+    La corona occupa più volume di quanto dovrebbe: la sua densità media, $\dfrac{0{,}802}{6{,}91\times10^{-5}}\approx11\,600\ \text{kg/m}^3$, è molto minore di quella dell'oro. Non è d'oro puro.
+    \item Chiamo $x$ il volume d'oro e $y$ quello d'argento: i volumi si sommano e anche le masse.
+    \[\begin{aligned}
+    x+y &= 6{,}91\times10^{-5} && \textcolor{gray}{\text{volume totale}}\\
+    19\,300\,x+10\,500\,y &= 0{,}802 && \textcolor{gray}{\text{massa totale}}\\
+    19\,300\,x+10\,500\,(6{,}91\times10^{-5}-x) &= 0{,}802 && \textcolor{gray}{\text{sostituisco $y$}}\\
+    8800\,x &= 0{,}802-0{,}7253=0{,}0767\\
+    x &\approx 8{,}7\times10^{-6}\ \text{m}^3, \qquad y\approx6{,}04\times10^{-5}\ \text{m}^3
+    \end{aligned}\]
+    In massa: circa $0{,}17\ \text{kg}$ d'oro e $0{,}63\ \text{kg}$ d'argento. Il risultato è molto sensibile ai dati, perché la spinta ($0{,}68\ \text{N}$) è la piccola differenza fra due numeri vicini.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -363,18 +483,27 @@ Un impianto idrico ha una tubazione cilindrica con diametro iniziale $10\ \mathr
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Equazione di continuità: $A_1 v_1 = A_2 v_2$:
-    \[
-    v_2 = v_1\,\frac{A_1}{A_2} = 5\cdot\frac{(0{,}05)^2}{(0{,}02)^2} = 5\cdot\frac{25}{4} = 31{,}25\ \mathrm{m/s}.
-    \]
-    \item Bernoulli ($\rho = 1000\ \mathrm{kg/m^3}$, $\Delta h = 3\ \mathrm{m}$):
-    \[
-    \Delta p = p_1 - p_2 = \tfrac{1}{2}\rho(v_2^2 - v_1^2) + \rho g \Delta h
-    = \tfrac{1}{2}\cdot1000\cdot(976{,}6 - 25) + 1000\cdot9{,}81\cdot3
-    \approx 505\ 000\ \mathrm{Pa}.
-    \]
+    \item $v_2=31{,}25\ \text{m/s}$
+    \item $p_1-p_2\approx5{,}05\times10^{5}\ \text{Pa}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item L'acqua è incompressibile: in ogni sezione passa lo stesso volume al secondo (\textbf{equazione di continuità}, $A_1v_1=A_2v_2$). Le aree stanno come i quadrati dei diametri.
+    \[\begin{aligned}
+    v_2 &= v_1\,\dfrac{A_1}{A_2}=v_1\left(\dfrac{d_1}{d_2}\right)^2\\
+    &= 5\cdot\left(\dfrac{10}{4}\right)^2=5\cdot6{,}25=31{,}25\ \text{m/s}
+    \end{aligned}\]
+    \item Lungo il tubo vale l'\textbf{equazione di Bernoulli}: $p+\tfrac12\rho v^2+\rho gh$ è costante.
+    \[\begin{aligned}
+    p_1+\dfrac12\rho v_1^2+\rho g h_1 &= p_2+\dfrac12\rho v_2^2+\rho g h_2\\
+    p_1-p_2 &= \dfrac12\rho\,(v_2^2-v_1^2)+\rho g\,(h_2-h_1) && \textcolor{gray}{\text{isolo la differenza}}\\
+    &= \dfrac12\cdot1000\cdot(976{,}6-25)+1000\cdot9{,}81\cdot3\\
+    &\approx 475\,800+29\,430\approx5{,}05\times10^{5}\ \text{Pa}
+    \end{aligned}\]
+    La pressione nel tratto alto e stretto è più bassa di circa $5$ atmosfere: serve per accelerare l'acqua e per sollevarla.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=7.2, subtitle={Corona di Gerone — FAC: composizione con densità}, tags={fluidi, Archimede, densità}, difficulty=difficile]
@@ -384,6 +513,33 @@ Un impianto idrico ha una tubazione cilindrica con diametro iniziale $10\ \mathr
     \item In caso contrario determina il volume di oro e di argento.
 \end{enumerate}
 \begin{solution}
-Vedi esercizio 6.2 per la soluzione completa.
+\begin{enumerate}
+    \item No: il volume della corona ($\approx6{,}91\times10^{-5}\ \text{m}^3$) è maggiore di quello che avrebbe se fosse d'oro puro ($\approx4{,}16\times10^{-5}\ \text{m}^3$).
+    \item $V_{Au}\approx8{,}7\times10^{-6}\ \text{m}^3$ (circa $0{,}17\ \text{kg}$), \ $V_{Ag}\approx6{,}04\times10^{-5}\ \text{m}^3$ (circa $0{,}63\ \text{kg}$)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+È lo stesso problema dell'esercizio 6.2.
+
+L'idea di Archimede: pesando la corona in acqua si ricava la spinta, e dalla spinta il \textbf{volume}; noto il volume si confronta la densità con quella dell'oro.
+\[\begin{aligned}
+P &= mg=0{,}802\cdot9{,}81\approx7{,}868\ \text{N} && \textcolor{gray}{\text{peso in aria}}\\
+F_A &= P-P_{\text{acqua}}=7{,}868-7{,}19\approx0{,}678\ \text{N} && \textcolor{gray}{\text{il peso apparente è ridotto dalla spinta}}\\
+V &= \dfrac{F_A}{\rho_{\text{acqua}}\,g}=\dfrac{0{,}678}{9810}\approx6{,}91\times10^{-5}\ \text{m}^3
+\end{aligned}\]
+\begin{enumerate}
+    \item Se fosse tutta d'oro, con quella massa avrebbe volume
+    \[\begin{aligned} V_{\text{Au puro}} &= \dfrac{m}{\rho_{Au}}=\dfrac{0{,}802}{19\,300}\approx4{,}16\times10^{-5}\ \text{m}^3<V \end{aligned}\]
+    La corona occupa più volume di quanto dovrebbe: la sua densità media, $\dfrac{0{,}802}{6{,}91\times10^{-5}}\approx11\,600\ \text{kg/m}^3$, è molto minore di quella dell'oro. Non è d'oro puro.
+    \item Chiamo $x$ il volume d'oro e $y$ quello d'argento: i volumi si sommano e anche le masse.
+    \[\begin{aligned}
+    x+y &= 6{,}91\times10^{-5} && \textcolor{gray}{\text{volume totale}}\\
+    19\,300\,x+10\,500\,y &= 0{,}802 && \textcolor{gray}{\text{massa totale}}\\
+    19\,300\,x+10\,500\,(6{,}91\times10^{-5}-x) &= 0{,}802 && \textcolor{gray}{\text{sostituisco $y$}}\\
+    8800\,x &= 0{,}802-0{,}7253=0{,}0767\\
+    x &\approx 8{,}7\times10^{-6}\ \text{m}^3, \qquad y\approx6{,}04\times10^{-5}\ \text{m}^3
+    \end{aligned}\]
+    In massa: circa $0{,}17\ \text{kg}$ d'oro e $0{,}63\ \text{kg}$ d'argento. Il risultato è molto sensibile ai dati, perché la spinta ($0{,}68\ \text{N}$) è la piccola differenza fra due numeri vicini.
+\end{enumerate}
+\end{explanation}
 \end{question}

@@ -5,17 +5,21 @@ Un campo magnetico uniforme $B = 2\ \text{T}$ attraversa una superficie rettango
     \item Calcola il flusso quando l'angolo tra $\vec{B}$ e la normale alla superficie diventa $\theta = 60^\circ$.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Il flusso magnetico è il prodotto del campo per l'area attraversata, quando il campo è perpendicolare alla superficie (parallelo alla normale):
-        \[
-        \Phi_B = B\,A = 2\cdot 12 = \mathbf{24\ \text{Wb}}.
-        \]
-        \item In generale conta solo la componente del campo lungo la normale, cioè $B\cos\theta$:
-        \[
-        \Phi_B = B\,A\cos 60^\circ = 24\cdot 0{,}5 = \mathbf{12\ \text{Wb}}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\Phi_B=24\ \text{Wb}$
+    \item $\Phi_B=12\ \text{Wb}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il \textbf{flusso magnetico} attraverso una superficie piana di area $A$ è $\Phi_B=B\,A\cos\theta$, dove $\theta$ è l'angolo fra $\vec B$ e la normale alla superficie. Si misura in weber ($1\ \text{Wb}=1\ \text{T}\cdot\text{m}^2$).
+\[\begin{aligned} A &= 3\cdot4=12\ \text{m}^2 \end{aligned}\]
+\begin{enumerate}
+    \item Campo perpendicolare alla superficie significa campo \emph{parallelo alla normale}: $\theta=0^\circ$, $\cos\theta=1$.
+    \[\begin{aligned} \Phi_B &= B\,A=2\cdot12=24\ \text{Wb} \end{aligned}\]
+    \item \[\begin{aligned} \Phi_B &= B\,A\cos60^\circ=24\cdot0{,}5=12\ \text{Wb} \end{aligned}\]
+    Inclinando la superficie, la attraversano meno linee di campo.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -26,17 +30,23 @@ Un circuito rettangolare di resistenza $R = 5\ \Omega$ e area $A = 0{,}2\ \text{
     \item Calcola la corrente indotta al tempo $t = 5\ \text{s}$.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Per la legge di Faraday-Neumann, la f.e.m. indotta è l'opposto della rapidità di variazione del flusso. Con area costante, $\Phi = AB(t)$ e $\dfrac{dB}{dt} = 0{,}4\ \text{T/s}$:
-        \[
-        \mathcal{E} = -A\,\frac{dB}{dt} = -0{,}2\cdot 0{,}4 = \mathbf{-0{,}08\ \text{V}}.
-        \]
-        \item La corrente segue dalla legge di Ohm. Poiché $dB/dt$ è costante, la f.e.m. (e quindi la corrente) non dipende dall'istante considerato:
-        \[
-        I = \frac{|\mathcal{E}|}{R} = \frac{0{,}08}{5} = \mathbf{0{,}016\ \text{A}}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\mathcal E=-0{,}08\ \text{V}$ (in modulo $80\ \text{mV}$)
+    \item $I=0{,}016\ \text{A}=16\ \text{mA}$ (uguale in ogni istante)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Legge di Faraday--Neumann--Lenz}: in un circuito nasce una f.e.m. pari all'opposto della rapidità di variazione del flusso concatenato, $\mathcal E=-\dfrac{\Delta\Phi}{\Delta t}$ (o $-\dfrac{d\Phi}{dt}$). Il segno meno (legge di Lenz) indica che la corrente indotta si oppone alla variazione che l'ha prodotta.
+\begin{enumerate}
+    \item L'area è fissa, cambia solo il campo: $\Phi=A\,B(t)=0{,}2\cdot0{,}4\,t$.
+    \[\begin{aligned}
+    \dfrac{d\Phi}{dt} &= A\,\dfrac{dB}{dt}=0{,}2\cdot0{,}4=0{,}08\ \text{Wb/s} && \textcolor{gray}{\text{$B$ cresce di $0{,}4\ \text{T}$ al secondo}}\\
+    \mathcal E &= -0{,}08\ \text{V}
+    \end{aligned}\]
+    \item \[\begin{aligned} I &= \dfrac{|\mathcal E|}{R}=\dfrac{0{,}08}{5}=0{,}016\ \text{A} && \textcolor{gray}{\text{legge di Ohm}} \end{aligned}\]
+    Il campo cresce in modo lineare, quindi la f.e.m. è costante: a $t=5\ \text{s}$ la corrente è la stessa di ogni altro istante.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -47,17 +57,24 @@ Un solenoide è lungo $l = 0{,}5\ \text{m}$, ha $N = 100$ spire di raggio $r = 0
     \item Calcola la f.e.m. indotta se il campo varia con $dB/dt = 2\ \text{T/s}$.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Il flusso totale è il flusso attraverso una spira moltiplicato per il numero $N$ di spire. L'area di una spira è $A = \pi r^2 = \pi\cdot 0{,}01 = 0{,}03142\ \text{m}^2$, quindi
-        \[
-        \Phi_{tot} = N\,B\,A = 100\cdot 0{,}3\cdot 0{,}03142 \approx \mathbf{0{,}942\ \text{Wb}}.
-        \]
-        \item La f.e.m. indotta in un solenoide è proporzionale al numero di spire:
-        \[
-        \mathcal{E} = -N\,A\,\frac{dB}{dt} = -100\cdot 0{,}03142\cdot 2 \approx \mathbf{-6{,}28\ \text{V}}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\Phi_{\text{tot}}\approx0{,}942\ \text{Wb}$
+    \item $\mathcal E\approx-6{,}28\ \text{V}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il \textbf{flusso magnetico} attraverso una superficie piana di area $A$ è $\Phi_B=B\,A\cos\theta$, dove $\theta$ è l'angolo fra $\vec B$ e la normale alla superficie. Si misura in weber ($1\ \text{Wb}=1\ \text{T}\cdot\text{m}^2$).
+In un solenoide il flusso attraversa ciascuna delle $N$ spire: il flusso concatenato totale è $N$ volte quello di una spira.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    A &= \pi r^2=\pi\cdot0{,}1^2\approx0{,}0314\ \text{m}^2 && \textcolor{gray}{\text{area di una spira}}\\
+    \Phi_{\text{tot}} &= N\,B\,A=100\cdot0{,}3\cdot0{,}0314\approx0{,}942\ \text{Wb}
+    \end{aligned}\]
+    \item Per la legge di Faraday, con $N$ spire la f.e.m. si moltiplica per $N$.
+    \[\begin{aligned} \mathcal E &= -N\,A\,\dfrac{dB}{dt}=-100\cdot0{,}0314\cdot2\approx-6{,}28\ \text{V} \end{aligned}\]
+\end{enumerate}
+La lunghezza del solenoide non serve per questi calcoli.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -68,21 +85,24 @@ Una spira circolare di raggio $r = 0{,}2\ \text{m}$ e resistenza $R = 10\ \Omega
     \item Calcola la corrente indotta nello stesso istante.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Qui il campo varia in modo non lineare, quindi $\dfrac{dB}{dt} = 6t$ dipende dal tempo. Con area $A = \pi(0{,}2)^2 = 0{,}1257\ \text{m}^2$, la f.e.m. è
-        \[
-        \mathcal{E} = -A\,\frac{dB}{dt} = -A\cdot 6t.
-        \]
-        Valutando a $t = 2\ \text{s}$:
-        \[
-        \mathcal{E} = -0{,}1257\cdot 12 \approx \mathbf{-1{,}51\ \text{V}}.
-        \]
-        \item Dalla legge di Ohm:
-        \[
-        I = \frac{|\mathcal{E}|}{R} = \frac{1{,}51}{10} = \mathbf{0{,}151\ \text{A}}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\mathcal E\approx-1{,}51\ \text{V}$
+    \item $I\approx0{,}151\ \text{A}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Legge di Faraday--Neumann--Lenz}: in un circuito nasce una f.e.m. pari all'opposto della rapidità di variazione del flusso concatenato, $\mathcal E=-\dfrac{\Delta\Phi}{\Delta t}$ (o $-\dfrac{d\Phi}{dt}$). Il segno meno (legge di Lenz) indica che la corrente indotta si oppone alla variazione che l'ha prodotta.
+\begin{enumerate}
+    \item Il campo non cresce in modo lineare: la sua rapidità di variazione si ottiene derivando e dipende dall'istante.
+    \[\begin{aligned}
+    A &= \pi\cdot0{,}2^2\approx0{,}1257\ \text{m}^2\\
+    \dfrac{dB}{dt} &= 6t && \textcolor{gray}{\text{derivata di $3t^2$}}\\
+    \dfrac{dB}{dt}\Big|_{t=2} &= 12\ \text{T/s}\\
+    \mathcal E &= -A\,\dfrac{dB}{dt}=-0{,}1257\cdot12\approx-1{,}51\ \text{V}
+    \end{aligned}\]
+    \item \[\begin{aligned} I &= \dfrac{|\mathcal E|}{R}=\dfrac{1{,}51}{10}\approx0{,}151\ \text{A} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -93,17 +113,23 @@ Un circuito rettangolare di resistenza $R = 4\ \Omega$, base $b = 0{,}5\ \text{m
     \item Calcola la corrente indotta.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Mentre il lato di lunghezza $b$ attraversa il bordo del campo, l'area immersa cambia e compare una f.e.m. di tipo mozionale, $\mathcal{E} = B\,v\,b$ (conta solo il lato perpendicolare al moto):
-        \[
-        \mathcal{E} = B\,v\,b = 0{,}8\cdot 2\cdot 0{,}5 = \mathbf{0{,}8\ \text{V}}.
-        \]
-        \item Dalla legge di Ohm:
-        \[
-        I = \frac{\mathcal{E}}{R} = \frac{0{,}8}{4} = \mathbf{0{,}2\ \text{A}}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\mathcal E=0{,}8\ \text{V}$ (solo mentre il circuito entra o esce dal campo)
+    \item $I=0{,}2\ \text{A}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Un conduttore di lunghezza $l$ che si muove con velocità $v$ perpendicolare a $\vec B$ fa variare l'area del circuito di $l\,v$ al secondo: il flusso varia di $B\,l\,v$ al secondo e nasce la f.e.m. \textbf{mozionale} $\mathcal E=B\,l\,v$.
+\begin{enumerate}
+    \item Il flusso cambia solo mentre il circuito sta entrando (o uscendo) dalla regione di campo: in quella fase è il lato $b$, perpendicolare alla velocità, a «spazzare» area.
+    \[\begin{aligned}
+    \dfrac{\Delta A}{\Delta t} &= b\,v=0{,}5\cdot2=1\ \text{m}^2/\text{s} && \textcolor{gray}{\text{area che entra nel campo ogni secondo}}\\
+    \mathcal E &= B\,b\,v=0{,}8\cdot0{,}5\cdot2=0{,}8\ \text{V}
+    \end{aligned}\]
+    Quando il circuito è tutto dentro (o tutto fuori) il campo, il flusso è costante e la f.e.m. è nulla.
+    \item \[\begin{aligned} I &= \dfrac{\mathcal E}{R}=\dfrac{0{,}8}{4}=0{,}2\ \text{A} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -114,18 +140,26 @@ Un circuito RL è alimentato da una tensione $V = 12\ \text{V}$ e contiene una r
     \item Calcola la corrente a regime (stazionaria).
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Alla chiusura l'induttanza si oppone alla variazione di corrente, che cresce con legge esponenziale verso il valore massimo, con costante di tempo $\tau = L/R$:
-        \[
-        I(t) = \frac{V}{R}\!\left(1 - e^{-Rt/L}\right) = 2\left(1 - e^{-60\cdot 0{,}2}\right) = 2\,(1 - e^{-12}) \approx \mathbf{2{,}00\ \text{A}}.
-        \]
-        Dopo $0{,}2\ \text{s}$ il transitorio è ormai esaurito ($e^{-12}\approx 0$).
-        \item A regime la corrente è costante, l'induttanza non ha più effetto e vale la sola legge di Ohm:
-        \[
-        I_{max} = \frac{V}{R} = \frac{12}{6} = \mathbf{2\ \text{A}}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $I(0{,}2\ \text{s})\approx2{,}00\ \text{A}$ (il transitorio è già esaurito)
+    \item $I_{\max}=2\ \text{A}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+In un circuito RL l'induttanza si oppone alle variazioni di corrente: alla chiusura la corrente cresce verso il valore di regime $I_{\max}=\dfrac VR$ con legge $i(t)=I_{\max}\left(1-e^{-t/\tau}\right)$; all'apertura decresce come $i(t)=I_0\,e^{-t/\tau}$. La \textbf{costante di tempo} è $\tau=\dfrac LR$.
+\[\begin{aligned}
+\tau &= \dfrac LR=\dfrac{0{,}1}{6}\approx0{,}0167\ \text{s} && \textcolor{gray}{\text{costante di tempo}}\\
+I_{\max} &= \dfrac VR=\dfrac{12}{6}=2\ \text{A}
+\end{aligned}\]
+\begin{enumerate}
+    \item \[\begin{aligned}
+    \dfrac t\tau &= \dfrac{0{,}2}{0{,}0167}=12\\
+    I &= 2\,(1-e^{-12})\approx2\cdot(1-6\times10^{-6})\approx2{,}00\ \text{A}
+    \end{aligned}\]
+    Dopo $12$ costanti di tempo la corrente coincide in pratica con il valore di regime (già dopo $5\tau$ è oltre il $99\%$).
+    \item A regime la corrente non varia più, l'induttanza non produce f.e.m. e resta solo la legge di Ohm: $I_{\max}=2\ \text{A}$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -136,17 +170,26 @@ Un campo magnetico perpendicolare a una spira circolare di raggio $r = 0{,}1\ \t
     \item Calcola la f.e.m. indotta.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item L'area della spira è $A = \pi(0{,}1)^2 = 0{,}03142\ \text{m}^2$ e a $t = 3\ \text{s}$ il campo vale $B(3) = 6\ \text{T}$, quindi
-        \[
-        \Phi_B(3) = B(3)\,A = 6\cdot 0{,}03142 \approx \mathbf{0{,}188\ \text{Wb}}.
-        \]
-        \item Poiché $dB/dt = 2\ \text{T/s}$ è costante, la f.e.m. non dipende dal tempo:
-        \[
-        \mathcal{E} = -A\,\frac{dB}{dt} = -0{,}03142\cdot 2 \approx \mathbf{-0{,}0628\ \text{V}}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\Phi_B(3)\approx0{,}188\ \text{Wb}$
+    \item $\mathcal E\approx-0{,}0628\ \text{V}$ (costante)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il \textbf{flusso magnetico} attraverso una superficie piana di area $A$ è $\Phi_B=B\,A\cos\theta$, dove $\theta$ è l'angolo fra $\vec B$ e la normale alla superficie. Si misura in weber ($1\ \text{Wb}=1\ \text{T}\cdot\text{m}^2$).
+\begin{enumerate}
+    \item \[\begin{aligned}
+    A &= \pi\cdot0{,}1^2\approx0{,}0314\ \text{m}^2\\
+    B(3) &= 2\cdot3=6\ \text{T}\\
+    \Phi_B &= B\,A=6\cdot0{,}0314\approx0{,}188\ \text{Wb}
+    \end{aligned}\]
+    \item Per la legge di Faraday conta la \emph{rapidità di variazione} del flusso, non il suo valore.
+    \[\begin{aligned}
+    \dfrac{dB}{dt} &= 2\ \text{T/s} && \textcolor{gray}{\text{costante}}\\
+    \mathcal E &= -A\,\dfrac{dB}{dt}=-0{,}0314\cdot2\approx-0{,}0628\ \text{V}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -164,17 +207,20 @@ Una sbarra conduttrice chiude un circuito a U di lato $l = 15\ \text{cm}$ e resi
     \includegraphics[width=0.9\textwidth]{images/circuito_U}
 \end{minipage}
 \begin{solution}
-    \begin{enumerate}
-        \item La sbarra in moto genera una f.e.m. mozionale, proporzionale alla lunghezza della sbarra e alla sua velocità:
-        \[
-        \mathcal{E} = B\,v\,l = 0{,}40\cdot 0{,}02\cdot 0{,}15 = \mathbf{1{,}2\times10^{-3}\ \text{V}} = 1{,}2\ \text{mV}.
-        \]
-        \item Dalla legge di Ohm:
-        \[
-        I = \frac{\mathcal{E}}{R} = \frac{1{,}2\times10^{-3}}{15} = \mathbf{8\times10^{-5}\ \text{A}} = 0{,}08\ \text{mA}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\mathcal E=1{,}2\times10^{-3}\ \text{V}=1{,}2\ \text{mV}$
+    \item $I=8\times10^{-5}\ \text{A}=0{,}08\ \text{mA}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Un conduttore di lunghezza $l$ che si muove con velocità $v$ perpendicolare a $\vec B$ fa variare l'area del circuito di $l\,v$ al secondo: il flusso varia di $B\,l\,v$ al secondo e nasce la f.e.m. \textbf{mozionale} $\mathcal E=B\,l\,v$.
+Le lunghezze vanno in metri: $l=0{,}15\ \text{m}$.
+\begin{enumerate}
+    \item \[\begin{aligned} \mathcal E &= B\,l\,v=0{,}40\cdot0{,}15\cdot0{,}02=1{,}2\times10^{-3}\ \text{V} \end{aligned}\]
+    La durata del moto ($3\ \text{s}$) non cambia la f.e.m., che resta costante finché la velocità è costante.
+    \item \[\begin{aligned} I &= \dfrac{\mathcal E}{R}=\dfrac{1{,}2\times10^{-3}}{15}=8\times10^{-5}\ \text{A} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------%
@@ -194,18 +240,25 @@ Orecchini a cerchio di raggio $R = 2\ \text{cm}$; campo magnetico terrestre $B =
     \includegraphics[width=0.7\textwidth]{images/flusso_spira_circolare}
 \end{minipage}
 \begin{solution}
-    \begin{enumerate}
-        \item L'area del cerchio è $A = \pi(0{,}02)^2 = 1{,}257\times10^{-3}\ \text{m}^2$. Con il campo perpendicolare alla superficie il flusso iniziale è
-        \[
-        \Phi_i = B\,A = 4\times10^{-4}\cdot 1{,}257\times10^{-3} \approx \mathbf{5{,}03\times10^{-7}\ \text{Wb}}.
-        \]
-        \item Dopo una rotazione di $90^\circ$ il campo giace nel piano della spira (parallelo alla superficie), quindi non la attraversa: $\Phi_f = \mathbf{0}$.
-        \item La f.e.m. media è la variazione di flusso diviso il tempo impiegato:
-        \[
-        \mathcal{E}_{ind} = \frac{|\Delta\Phi|}{\Delta t} = \frac{5{,}03\times10^{-7}}{0{,}5} \approx \mathbf{1{,}0\times10^{-6}\ \text{V}} = 1{,}0\ \mu\text{V}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\Phi_i\approx5{,}03\times10^{-7}\ \text{Wb}$
+    \item $\Phi_f=0$
+    \item $\mathcal E_{\text{med}}\approx1{,}0\times10^{-6}\ \text{V}=1\ \mu\text{V}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il \textbf{flusso magnetico} attraverso una superficie piana di area $A$ è $\Phi_B=B\,A\cos\theta$, dove $\theta$ è l'angolo fra $\vec B$ e la normale alla superficie. Si misura in weber ($1\ \text{Wb}=1\ \text{T}\cdot\text{m}^2$).
+\begin{enumerate}
+    \item \[\begin{aligned}
+    A &= \pi\cdot0{,}02^2\approx1{,}257\times10^{-3}\ \text{m}^2 && \textcolor{gray}{\text{$R=2\ \text{cm}=0{,}02\ \text{m}$}}\\
+    \Phi_i &= B\,A=4\times10^{-4}\cdot1{,}257\times10^{-3}\approx5{,}03\times10^{-7}\ \text{Wb}
+    \end{aligned}\]
+    \item Dopo una rotazione di $90^\circ$ il campo è parallelo alla superficie: $\theta=90^\circ$, $\cos\theta=0$, nessuna linea di campo attraversa l'orecchino.
+    \item La f.e.m. \emph{media} è la variazione di flusso divisa per il tempo in cui avviene.
+    \[\begin{aligned} |\mathcal E| &= \dfrac{|\Delta\Phi|}{\Delta t}=\dfrac{5{,}03\times10^{-7}}{0{,}5}\approx1{,}0\times10^{-6}\ \text{V} \end{aligned}\]
+    Un microvolt: un valore del tutto trascurabile.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 
@@ -221,32 +274,37 @@ Una catena luminosa schematizzata come solenoide: $l = 15\ \text{cm}$, $R_{sol} 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item L'induttanza di un solenoide dipende dal numero di spire, dall'area e dalla lunghezza. Con $A = \pi(0{,}05)^2 = 7{,}854\times10^{-3}\ \text{m}^2$:
-\[
-L = \frac{\mu_0 N^2 A}{l} = \frac{4\pi\times10^{-7}\cdot 2500\cdot 7{,}854\times10^{-3}}{0{,}15} \approx \mathbf{1{,}645\times10^{-4}\ \text{H}}.
-\]
-\item A regime l'induttanza non limita la corrente, che vale per la legge di Ohm:
-\[
-I_{max} = \frac{\mathcal{E}}{R} = \frac{12}{2} = \mathbf{6\ \text{A}}.
-\]
-\item Il campo all'interno del solenoide è $B = \mu_0 N I_{max}/l = 4\pi\times10^{-7}\cdot 50\cdot 6/0{,}15 \approx 2{,}513\times10^{-3}\ \text{T}$, e il flusso concatenato con tutte le spire è
-\[
-\Phi = N\,B\,A \approx \mathbf{9{,}87\times10^{-4}\ \text{Wb}}.
-\]
-\item La costante di tempo del circuito RL è
-\[
-\tau = \frac{L}{R} = \frac{1{,}645\times10^{-4}}{2} \approx \mathbf{8{,}2\times10^{-5}\ \text{s}}.
-\]
-\item Durante il transitorio la corrente cresce esponenzialmente verso $I_{max}$:
-\[
-i(t) = 6\!\left(1 - e^{-t/\tau}\right)\ \text{A}.
-\]
-\item Sostituendo $\Delta t = 2\times10^{-4}\ \text{s}$ (cioè $t/\tau \approx 2{,}43$):
-\[
-i(2\times10^{-4}) = 6\,(1 - e^{-2{,}43}) \approx 6\cdot 0{,}912 \approx \mathbf{5{,}47\ \text{A}}.
-\]
+    \item $L\approx1{,}64\times10^{-4}\ \text{H}$
+    \item $I_{\max}=6\ \text{A}$
+    \item $\Phi\approx9{,}87\times10^{-4}\ \text{Wb}$
+    \item $\tau\approx8{,}2\times10^{-5}\ \text{s}$
+    \item $i(t)=6\left(1-e^{-t/\tau}\right)\ \text{A}$
+    \item $i\approx5{,}47\ \text{A}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+In un circuito RL l'induttanza si oppone alle variazioni di corrente: alla chiusura la corrente cresce verso il valore di regime $I_{\max}=\dfrac VR$ con legge $i(t)=I_{\max}\left(1-e^{-t/\tau}\right)$; all'apertura decresce come $i(t)=I_0\,e^{-t/\tau}$. La \textbf{costante di tempo} è $\tau=\dfrac LR$.
+\begin{enumerate}
+    \item L'induttanza di un solenoide è $L=\dfrac{\mu_0N^2A}{l}$, con $\mu_0=4\pi\times10^{-7}\ \text{T}\cdot\text{m/A}$.
+    \[\begin{aligned}
+    A &= \pi\cdot0{,}05^2\approx7{,}854\times10^{-3}\ \text{m}^2\\
+    L &= \dfrac{4\pi\times10^{-7}\cdot50^2\cdot7{,}854\times10^{-3}}{0{,}15}\approx1{,}645\times10^{-4}\ \text{H}
+    \end{aligned}\]
+    \item \[\begin{aligned} I_{\max} &= \dfrac{\mathcal E}{R}=\dfrac{12}{2}=6\ \text{A} && \textcolor{gray}{\text{a regime vale la legge di Ohm}} \end{aligned}\]
+    \item Il campo all'interno del solenoide è uniforme e vale $B=\mu_0\dfrac{N}{l}I$; il flusso concatenato è quello di $N$ spire.
+    \[\begin{aligned}
+    B &= 4\pi\times10^{-7}\cdot\dfrac{50}{0{,}15}\cdot6\approx2{,}513\times10^{-3}\ \text{T}\\
+    \Phi &= N\,B\,A=50\cdot2{,}513\times10^{-3}\cdot7{,}854\times10^{-3}\approx9{,}87\times10^{-4}\ \text{Wb}
+    \end{aligned}\]
+    Controllo: deve valere $\Phi=L\,I=1{,}645\times10^{-4}\cdot6\approx9{,}87\times10^{-4}\ \text{Wb}$. \checkmark
+    \item \[\begin{aligned} \tau &= \dfrac LR=\dfrac{1{,}645\times10^{-4}}{2}\approx8{,}2\times10^{-5}\ \text{s} \end{aligned}\]
+    \item Alla chiusura la corrente cresce verso $I_{\max}$: $i(t)=6\left(1-e^{-t/\tau}\right)$ A.
+    \item \[\begin{aligned}
+    \dfrac t\tau &= \dfrac{2\times10^{-4}}{8{,}22\times10^{-5}}\approx2{,}43\\
+    i &= 6\,(1-e^{-2{,}43})\approx6\cdot(1-0{,}088)\approx5{,}47\ \text{A}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=1.11, subtitle={Circuito RL chiuso e poi aperto — correnti in funzione del tempo}, tags={induzione magnetica, circuito RL}, difficulty=difficile]
@@ -269,23 +327,45 @@ Circuito RL: $\Delta V = 20\ \text{V}$, $R = 4{,}2\ \Omega$, $L = 2{,}5\ \text{H
 \end{parts}
 \begin{solution}
 \begin{enumerate}
-    \item La costante di tempo del circuito è
-    \[
-    \tau = \frac{L}{R} = \frac{2{,}5}{4{,}2} \approx \mathbf{0{,}595\ \text{s}}.
-    \]
-    \item La corrente massima (a regime) è data dalla legge di Ohm:
-    \[
-    I_{max} = \frac{\Delta V}{R} = \frac{20}{4{,}2} \approx \mathbf{4{,}76\ \text{A}}.
-    \]
-    \item Al momento dell'apertura ($t = 0{,}7\ \text{s}$) il circuito non ha ancora raggiunto $I_{max}$: la corrente vale $I_0 = I_{max}(1 - e^{-0{,}7/0{,}595}) \approx 4{,}76\cdot 0{,}692 \approx 3{,}29\ \text{A}$. Dopo l'apertura la corrente decade esponenzialmente, $I(t') = 3{,}29\,e^{-t'/\tau}$, e a $t' = 0{,}5\ \text{s}$:
-    \[
-    I = 3{,}29\,e^{-0{,}840} \approx \mathbf{1{,}42\ \text{A}}.
-    \]
-    \item Imponendo $I(t') = 0{,}1\,I_{max} = 0{,}476\ \text{A}$ nella legge di decadimento:
-    \[
-    t' = \tau\ln\!\frac{3{,}29}{0{,}476} = 0{,}595\cdot\ln(6{,}91) \approx \mathbf{1{,}15\ \text{s}}.
-    \]
-    \item Durante la fase di chiusura la corrente cresce esponenzialmente verso $I_{max}$ con costante di tempo $\tau$; dopo l'apertura decade esponenzialmente verso zero con la stessa costante di tempo. Il grafico è quindi una curva crescente «a saturazione» seguita da una curva di decadimento.
+    \item $\tau\approx0{,}595\ \text{s}$
+    \item $I_{\max}\approx4{,}76\ \text{A}$
+    \item $I\approx1{,}42\ \text{A}$
+    \item circa $1{,}15\ \text{s}$ dopo l'apertura
+    \item Crescita esponenziale per $0{,}7\ \text{s}$ fino a circa $3{,}29\ \text{A}$, poi decadimento esponenziale verso zero:
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        width=9cm, height=5cm,
+        xmin=0, xmax=3.5, ymin=0, ymax=5.5,
+        axis lines=left, xlabel={$t\ (\text{s})$}, ylabel={$i\ (\text{A})$}, grid=both,
+    ]
+    \addplot[gray,domain=0:3.5] {4.76};
+    \addplot[blue,thick,domain=0:0.7] {4.76*(1-exp(-x/0.595))};
+    \addplot[blue,thick,domain=0.7:3.5] {3.29*exp(-(x-0.7)/0.595)};
+    \node[gray] at (axis cs:2.6,5.05) {$I_{max}$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+In un circuito RL l'induttanza si oppone alle variazioni di corrente: alla chiusura la corrente cresce verso il valore di regime $I_{\max}=\dfrac VR$ con legge $i(t)=I_{\max}\left(1-e^{-t/\tau}\right)$; all'apertura decresce come $i(t)=I_0\,e^{-t/\tau}$. La \textbf{costante di tempo} è $\tau=\dfrac LR$.
+\begin{enumerate}
+    \item \[\begin{aligned} \tau &= \dfrac LR=\dfrac{2{,}5}{4{,}2}\approx0{,}595\ \text{s} \end{aligned}\]
+    \item \[\begin{aligned} I_{\max} &= \dfrac{\Delta V}{R}=\dfrac{20}{4{,}2}\approx4{,}76\ \text{A} \end{aligned}\]
+    \item L'interruttore resta chiuso solo $0{,}7\ \text{s}$, poco più di una costante di tempo: la corrente non ha raggiunto $I_{\max}$. Prima trovo la corrente all'apertura, poi la faccio decadere.
+    \[\begin{aligned}
+    I_0 &= I_{\max}\left(1-e^{-0{,}7/0{,}595}\right)=4{,}76\cdot(1-0{,}308)\approx3{,}29\ \text{A} && \textcolor{gray}{\text{all'istante dell'apertura}}\\
+    I(t') &= I_0\,e^{-t'/\tau} && \textcolor{gray}{\text{$t'$ misurato dall'apertura}}\\
+    I(0{,}5) &= 3{,}29\,e^{-0{,}5/0{,}595}=3{,}29\cdot0{,}432\approx1{,}42\ \text{A}
+    \end{aligned}\]
+    \item Dopo l'apertura la corrente scende sotto il $10\%$ di $I_{\max}$ ($0{,}476\ \text{A}$). Per ricavare il tempo si passa ai logaritmi.
+    \[\begin{aligned}
+    3{,}29\,e^{-t'/\tau} &= 0{,}476\\
+    e^{-t'/\tau} &= \dfrac{0{,}476}{3{,}29}\approx0{,}145\\
+    t' &= \tau\ln\dfrac{3{,}29}{0{,}476}=0{,}595\cdot\ln6{,}91\approx1{,}15\ \text{s} && \textcolor{gray}{\text{logaritmo di entrambi i membri}}
+    \end{aligned}\]
+    \item Nella fase di chiusura ($0\le t\le0{,}7\ \text{s}$) la corrente parte da zero e sale con pendenza decrescente verso l'asintoto $I_{\max}$; all'apertura riparte dal valore raggiunto ($3{,}29\ \text{A}$) e decresce esponenzialmente verso zero, con la stessa costante di tempo. In ogni fase, dopo un tempo $\tau$ la corrente ha percorso circa il $63\%$ della variazione totale.
+\end{enumerate}
+\end{explanation}
 \end{question}

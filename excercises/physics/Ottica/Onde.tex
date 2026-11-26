@@ -9,13 +9,22 @@ Un delfino emette ultrasuoni in acqua a $v_{acqua} = 1480\ \mathrm{m/s}$ con fre
 \item Quanto è profonda la piscina se il delfino riceve l'eco con ritardo $\Delta t = 0{,}03\ \mathrm{s}$?
 \end{enumerate}
 \begin{solution}
-La relazione fondamentale delle onde lega lunghezza d'onda, velocità e frequenza: $\lambda = v/f$. A parità di frequenza, la lunghezza d'onda dipende dal mezzo attraverso la velocità di propagazione.
 \begin{enumerate}
-\item In acqua: $\lambda_{acqua} = v_{acqua}/f = 1480/(2{,}5\times10^5) = 5{,}92\times10^{-3}\ \mathrm{m} = \mathbf{5{,}92\ \mathrm{mm}}$.
-\item In aria, dove il suono è più lento, la lunghezza d'onda è minore: $\lambda_{aria} = 343/(2{,}5\times10^5) = 1{,}37\times10^{-3}\ \mathrm{m} = \mathbf{1{,}37\ \mathrm{mm}}$.
-\item L'eco percorre due volte la profondità (andata e ritorno), quindi $d = v_{acqua}\,\Delta t/2 = 1480\cdot0{,}03/2 = \mathbf{22{,}2\ \mathrm{m}}$.
+    \item $\lambda_{\text{acqua}}\approx5{,}92\ \text{mm}$
+    \item $\lambda_{\text{aria}}\approx1{,}37\ \text{mm}$
+    \item $d\approx22{,}2\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Relazione fondamentale delle onde: $v=\lambda f$, cioè $\lambda=\dfrac vf$. La frequenza dipende solo dalla sorgente; la velocità dipende dal mezzo, e quindi anche la lunghezza d'onda.
+\begin{enumerate}
+    \item \[\begin{aligned} \lambda_{\text{acqua}} &= \dfrac{1480}{2{,}5\times10^{5}}\approx5{,}92\times10^{-3}\ \text{m} \end{aligned}\]
+    \item La frequenza non cambia passando in aria, ma il suono è più lento: la lunghezza d'onda si accorcia.
+    \[\begin{aligned} \lambda_{\text{aria}} &= \dfrac{343}{2{,}5\times10^{5}}\approx1{,}37\times10^{-3}\ \text{m} \end{aligned}\]
+    \item Nell'eco il suono va fino all'ostacolo e torna indietro: in tutto percorre \textbf{due volte} la distanza, $2d=v\,\Delta t$.
+\[\begin{aligned} d &= \dfrac{v\,\Delta t}{2}=\dfrac{1480\cdot0{,}03}{2}=22{,}2\ \text{m} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -29,16 +38,31 @@ dove $x$ è in metri e $t$ in secondi.
 \item Qual è lo spostamento del punto $x = 1{,}0\ \mathrm{m}$ a $t = 0{,}10\ \mathrm{s}$?
 \end{enumerate}
 \begin{solution}
-Confrontiamo l'equazione data con la forma generale $y = A\sin(\omega t - kx)$: il coefficiente di $t$ è la pulsazione $\omega$, quello di $x$ è il numero d'onda $k$.
 \begin{enumerate}
-\item Da $\omega = 25\pi\ \mathrm{rad/s}$ si ottiene $f = \omega/2\pi = 12{,}5\ \mathrm{Hz}$; da $k = 0{,}5\pi\ \mathrm{rad/m}$ si ottiene $\lambda = 2\pi/k = 4{,}0\ \mathrm{m}$; quindi $v = f\lambda = \mathbf{50\ \mathrm{m/s}}$.
-\item Riepilogando i due parametri letti direttamente: $\omega = 25\pi \approx 78{,}5\ \mathrm{rad/s}$ e $k = 0{,}5\pi \approx 1{,}571\ \mathrm{rad/m}$.
-\item Sostituiamo posizione e tempo nell'equazione; l'argomento risulta multiplo di $2\pi$, dove il seno si annulla:
-\[
-y(1{,}0;\ 0{,}10) = 0{,}015\sin(2{,}5\pi - 0{,}5\pi) = 0{,}015\sin(2\pi) = \mathbf{0\ \mathrm{m}}.
-\]
+    \item $\lambda=4{,}0\ \text{m}$, \ $f=12{,}5\ \text{Hz}$, \ $v=50\ \text{m/s}$
+    \item $\omega=25\pi\approx78{,}5\ \text{rad/s}$, \ $k=0{,}5\pi\approx1{,}57\ \text{rad/m}$
+    \item $y=0$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Un'onda armonica che si propaga nel verso delle $x$ positive si scrive $y=A\sin(\omega t-kx)$: confrontando, il coefficiente di $t$ è la pulsazione $\omega$ e quello di $x$ il numero d'onda $k$.
+\[\begin{aligned}
+A &= 0{,}015\ \text{m}, \qquad \omega=25\pi\ \text{rad/s}, \qquad k=0{,}5\pi\ \text{rad/m} && \textcolor{gray}{\text{lettura diretta}}
+\end{aligned}\]
+\begin{enumerate}
+    \item \[\begin{aligned}
+    f &= \dfrac{\omega}{2\pi}=\dfrac{25\pi}{2\pi}=12{,}5\ \text{Hz}\\
+    \lambda &= \dfrac{2\pi}{k}=\dfrac{2\pi}{0{,}5\pi}=4{,}0\ \text{m}\\
+    v &= \lambda f=4\cdot12{,}5=50\ \text{m/s} && \textcolor{gray}{\text{oppure $v=\omega/k$}}
+    \end{aligned}\]
+    \item Sono i coefficienti letti all'inizio: $\omega=25\pi\approx78{,}5\ \text{rad/s}$, $k=0{,}5\pi\approx1{,}57\ \text{rad/m}$.
+    \item \[\begin{aligned}
+    y &= 0{,}015\sin(25\pi\cdot0{,}10-0{,}5\pi\cdot1{,}0) && \textcolor{gray}{\text{sostituisco $x$ e $t$}}\\
+    &= 0{,}015\sin(2{,}5\pi-0{,}5\pi)=0{,}015\sin(2\pi)=0
+    \end{aligned}\]
+    In quell'istante il punto passa per la posizione di equilibrio.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -50,16 +74,21 @@ Un'onda longitudinale si propaga in un gas con $v = 340\ \mathrm{m/s}$ e $T = 2{
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item La frequenza è l'inverso del periodo e la lunghezza d'onda segue da $\lambda = v/f$:
-\[
-f = 1/T = 400\ \mathrm{Hz}, \qquad \lambda = v/f = 340/400 = \mathbf{0{,}85\ \mathrm{m}}.
-\]
-\item Il tempo per percorrere una distanza è spazio diviso velocità; qui lo spazio è $5\lambda$:
-\[
-t = \frac{5\lambda}{v} = \frac{5\cdot 0{,}85}{340} = 0{,}0125\ \mathrm{s} = \mathbf{12{,}5\ \mathrm{ms}}.
-\]
+    \item $f=400\ \text{Hz}$, \ $\lambda=0{,}85\ \text{m}$
+    \item $t=12{,}5\ \text{ms}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Relazione fondamentale delle onde: $v=\lambda f$, cioè $\lambda=\dfrac vf$. La frequenza dipende solo dalla sorgente; la velocità dipende dal mezzo, e quindi anche la lunghezza d'onda.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    f &= \dfrac1T=\dfrac{1}{2{,}5\times10^{-3}}=400\ \text{Hz}\\
+    \lambda &= \dfrac vf=\dfrac{340}{400}=0{,}85\ \text{m}
+    \end{aligned}\]
+    \item L'onda percorre una lunghezza d'onda in un periodo: $5\lambda$ richiedono $5$ periodi.
+    \[\begin{aligned} t &= \dfrac{5\lambda}{v}=\dfrac{5\cdot0{,}85}{340}=0{,}0125\ \text{s}=5T \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -71,16 +100,25 @@ Un'onda trasversale su corda: ampiezza $A = 3{,}0\ \mathrm{cm}$, frequenza $f = 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item La velocità di un'onda su una corda dipende dalla tensione e dalla densità lineare, $v = \sqrt{F_T/\mu}$; la lunghezza d'onda segue da $\lambda = v/f$:
-\[
-v = \sqrt{\frac{F_T}{\mu}} = \sqrt{\frac{50}{0{,}02}} = \mathbf{50\ \mathrm{m/s}}, \qquad \lambda = \frac{v}{f} = \frac{50}{5} = \mathbf{10\ \mathrm{m}}.
-\]
-\item La potenza media trasportata da un'onda armonica è $P = \tfrac{1}{2}\mu\omega^2 A^2 v$, con $\omega = 2\pi f = 10\pi\ \mathrm{rad/s}$:
-\[
-P = \tfrac{1}{2}\cdot 0{,}02\cdot(10\pi)^2\cdot(0{,}03)^2\cdot 50 \approx \mathbf{0{,}444\ \mathrm{W}}.
-\]
+    \item $v=50\ \text{m/s}$, \ $\lambda=10\ \text{m}$
+    \item $P\approx0{,}444\ \text{W}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Su una corda la velocità dipende dalla tensione e dalla densità lineare: $v=\sqrt{\dfrac{F_T}{\mu}}$.
+    \[\begin{aligned}
+    v &= \sqrt{\dfrac{50}{0{,}02}}=\sqrt{2500}=50\ \text{m/s}\\
+    \lambda &= \dfrac vf=\dfrac{50}{5}=10\ \text{m}
+    \end{aligned}\]
+    \item Un'onda armonica su corda trasporta in media la potenza $P=\tfrac12\mu\,\omega^2A^2\,v$.
+    \[\begin{aligned}
+    \omega &= 2\pi f=10\pi\ \text{rad/s}\\
+    P &= \dfrac12\cdot0{,}02\cdot(10\pi)^2\cdot0{,}03^2\cdot50 && \textcolor{gray}{\text{$A=3\ \text{cm}=0{,}03\ \text{m}$}}\\
+    &\approx 0{,}444\ \text{W}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 
@@ -96,10 +134,18 @@ Un pipistrello emette ultrasuoni a $f = 2{,}5\times10^5\ \mathrm{Hz}$ in aria.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item La lunghezza d'onda in aria si ricava da $\lambda = v/f$: $\lambda = 343/(2{,}5\times10^5) \approx \mathbf{1{,}37\ \mathrm{mm}}$.
-\item L'eco copre due volte la distanza dal muro (andata e ritorno), quindi $d = v\,\Delta t/2 = 343\cdot 0{,}03/2 \approx \mathbf{5{,}1\ \mathrm{m}}$.
+    \item $\lambda\approx1{,}37\ \text{mm}$
+    \item $d\approx5{,}1\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+In aria il suono viaggia a circa $343\ \text{m/s}$.
+\begin{enumerate}
+    \item \[\begin{aligned} \lambda &= \dfrac vf=\dfrac{343}{2{,}5\times10^{5}}\approx1{,}37\times10^{-3}\ \text{m} \end{aligned}\]
+    \item Nell'eco il suono va fino all'ostacolo e torna indietro: in tutto percorre \textbf{due volte} la distanza, $2d=v\,\Delta t$.
+\[\begin{aligned} d &= \dfrac{v\,\Delta t}{2}=\dfrac{343\cdot0{,}03}{2}\approx5{,}1\ \text{m} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -111,13 +157,17 @@ Un suono viene riflesso da una parete a $45\ \mathrm{m}$.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Il suono deve raggiungere la parete e tornare indietro, percorrendo $2d$:
-\[
-t = \frac{2d}{v} = \frac{90}{343} \approx \mathbf{0{,}26\ \mathrm{s}}.
-\]
-\item L'orecchio distingue due suoni separati se il ritardo supera circa $0{,}1\ \mathrm{s}$. Poiché $0{,}26\ \mathrm{s} > 0{,}1\ \mathrm{s}$, \textbf{sì}, l'eco è chiaramente distinguibile dal suono diretto.
+    \item $t\approx0{,}26\ \text{s}$
+    \item Sì: il ritardo supera $0{,}1\ \text{s}$.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nell'eco il suono va fino all'ostacolo e torna indietro: in tutto percorre \textbf{due volte} la distanza, $2d=v\,\Delta t$.
+\begin{enumerate}
+    \item \[\begin{aligned} t &= \dfrac{2d}{v}=\dfrac{2\cdot45}{343}\approx0{,}26\ \text{s} \end{aligned}\]
+    \item L'orecchio percepisce come separati due suoni che arrivano a più di circa $0{,}1\ \text{s}$ di distanza (persistenza della sensazione sonora). Qui $0{,}26\ \text{s}>0{,}1\ \text{s}$: l'eco si distingue. Con un ritardo minore si avrebbe solo rimbombo (riverberazione).
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -129,13 +179,25 @@ Un escursionista sente l'eco dopo $\Delta t = 0{,}75\ \mathrm{s}$.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item La velocità del suono cresce con la temperatura secondo $v = 331 + 0{,}6\,T$. A $15\ ^\circ\mathrm{C}$ vale $v = 340\ \mathrm{m/s}$; poiché l'eco percorre $2d$, la distanza è
-\[
-d = \frac{v\,\Delta t}{2} = \frac{340\cdot 0{,}75}{2} = \mathbf{127{,}5\ \mathrm{m}}.
-\]
-\item A $25\ ^\circ\mathrm{C}$ il suono è più veloce ($v' = 331 + 0{,}6\cdot 25 = 346\ \mathrm{m/s}$), quindi il viaggio dura meno: $\Delta t' = 2d/v' = 255/346 \approx 0{,}737\ \mathrm{s}$. Il ritardo \textbf{diminuisce} di circa $0{,}013\ \mathrm{s}$.
+    \item $d=127{,}5\ \text{m}$
+    \item Il ritardo diminuisce: $\Delta t'\approx0{,}737\ \text{s}$ (circa $0{,}013\ \text{s}$ in meno).
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nell'eco il suono va fino all'ostacolo e torna indietro: in tutto percorre \textbf{due volte} la distanza, $2d=v\,\Delta t$.
+In aria la velocità del suono dipende dalla temperatura: $v\approx331+0{,}6\,T$ (con $T$ in °C).
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v &= 331+0{,}6\cdot15=340\ \text{m/s}\\
+    d &= \dfrac{v\,\Delta t}{2}=\dfrac{340\cdot0{,}75}{2}=127{,}5\ \text{m}
+    \end{aligned}\]
+    \item La parete è sempre alla stessa distanza, ma il suono è più veloce.
+    \[\begin{aligned}
+    v' &= 331+0{,}6\cdot25=346\ \text{m/s}\\
+    \Delta t' &= \dfrac{2d}{v'}=\dfrac{255}{346}\approx0{,}737\ \text{s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -143,27 +205,30 @@ d = \frac{v\,\Delta t}{2} = \frac{340\cdot 0{,}75}{2} = \mathbf{127{,}5\ \mathrm
 Un sonar riceve il segnale riflesso dopo $\Delta t = 1{,}8\ \mathrm{s}$. $v_{acqua} = 1500\ \mathrm{m/s}$.
 Se l'acqua è salata e la velocità aumenta del 3\%, quanto cambia la stima della profondità?
 \begin{solution}
-Il segnale del sonar percorre due volte la profondità (andata e ritorno), quindi $d = v\,\Delta t/2$:
-\[
-d = \frac{1500\cdot 1{,}8}{2} = \mathbf{1350\ \mathrm{m}}.
-\]
-Se l'acqua salata rende il suono più veloce del 3\% ($v' = 1545\ \mathrm{m/s}$), a parità di tempo misurato la profondità stimata cresce nella stessa proporzione:
-\[
-d' = \frac{1545\cdot 1{,}8}{2} = 1390{,}5\ \mathrm{m},
-\]
-cioè $1390{,}5 - 1350 = \mathbf{40{,}5\ \mathrm{m}}$ in più. Non tenere conto della salinità introduce quindi un errore sistematico.
+$d=1350\ \text{m}$; con la velocità aumentata del $3\%$ la profondità vera è $1390{,}5\ \text{m}$: la stima cambia di $40{,}5\ \text{m}$ (il $3\%$).
 \end{solution}
+\begin{explanation}
+Nell'eco il suono va fino all'ostacolo e torna indietro: in tutto percorre \textbf{due volte} la distanza, $2d=v\,\Delta t$.
+\[\begin{aligned}
+d &= \dfrac{v\,\Delta t}{2}=\dfrac{1500\cdot1{,}8}{2}=1350\ \text{m} && \textcolor{gray}{\text{con $v=1500\ \text{m/s}$}}\\
+v' &= 1500\cdot1{,}03=1545\ \text{m/s} && \textcolor{gray}{\text{acqua salata}}\\
+d' &= \dfrac{1545\cdot1{,}8}{2}=1390{,}5\ \text{m}\\
+d'-d &= 40{,}5\ \text{m}
+\end{aligned}\]
+A parità di tempo misurato la distanza è proporzionale alla velocità: un errore del $3\%$ sulla velocità dà un errore del $3\%$ sulla profondità.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=2.5, subtitle={Misura della velocità del suono con impulso riflesso}, tags={eco, riflessione, velocità}, difficulty=media]
 Un tecnico invia un impulso verso una parete a distanza ignota. Il segnale torna dopo $\Delta t = 0{,}12\ \mathrm{s}$. La distanza reale è $20{,}4\ \mathrm{m}$. Determina la velocità del suono.
 \begin{solution}
-L'impulso percorre la distanza dalla parete due volte (andata e ritorno) nel tempo $\Delta t$, quindi la velocità è lo spazio totale $2d$ diviso il tempo:
-\[
-v = \frac{2d}{\Delta t} = \frac{2\cdot 20{,}4}{0{,}12} = \mathbf{340\ \mathrm{m/s}}.
-\]
+$v=340\ \text{m/s}$
 \end{solution}
+\begin{explanation}
+Nell'eco il suono va fino all'ostacolo e torna indietro: in tutto percorre \textbf{due volte} la distanza, $2d=v\,\Delta t$.
+\[\begin{aligned} v &= \dfrac{2d}{\Delta t}=\dfrac{2\cdot20{,}4}{0{,}12}=\dfrac{40{,}8}{0{,}12}=340\ \text{m/s} \end{aligned}\]
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -176,12 +241,22 @@ Un pedone corre a $v_p = 2\ \mathrm{m/s}$. Un'ambulanza ferma emette $f = 1{,}25
 \item Frequenza percepita allontanandosi.
 \end{enumerate}
 \begin{solution}
-Qui la sorgente è ferma e si muove l'osservatore: la formula di Doppler è $f' = f\,(v \pm v_p)/v$, con il segno $+$ in avvicinamento (frequenza maggiore) e $-$ in allontanamento.
 \begin{enumerate}
-\item Avvicinandosi ($+$): $f' = f(v+v_p)/v = 1250\cdot 345/343 \approx \mathbf{1257\ \mathrm{Hz}}$.
-\item Allontanandosi ($-$): $f' = f(v-v_p)/v = 1250\cdot 341/343 \approx \mathbf{1243\ \mathrm{Hz}}$.
+    \item $f'\approx1257\ \text{Hz}$
+    \item $f'\approx1243\ \text{Hz}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Effetto Doppler} (sorgente e osservatore lungo la stessa retta):
+\[ f'=f\cdot\dfrac{v\pm v_o}{v\mp v_s}, \]
+dove $v$ è la velocità del suono. Al numeratore il segno $+$ se l'osservatore va verso la sorgente; al denominatore il segno $-$ se la sorgente va verso l'osservatore. L'avvicinamento fa sempre \emph{aumentare} la frequenza percepita.
+La sorgente è ferma ($v_s=0$), si muove solo l'osservatore: $f'=f\,\dfrac{v\pm v_o}{v}$, con $v=343\ \text{m/s}$.
+\begin{enumerate}
+    \item \[\begin{aligned} f' &= 1250\cdot\dfrac{343+2}{343}\approx1257\ \text{Hz} && \textcolor{gray}{\text{va verso la sorgente: $+$}} \end{aligned}\]
+    \item \[\begin{aligned} f' &= 1250\cdot\dfrac{343-2}{343}\approx1243\ \text{Hz} && \textcolor{gray}{\text{si allontana: $-$}} \end{aligned}\]
+\end{enumerate}
+La variazione è piccola perché $2\ \text{m/s}$ è molto meno della velocità del suono.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -192,12 +267,23 @@ Un motociclista suona il clacson ($f_s = 600\ \mathrm{Hz}$) viaggiando a $v_s = 
 \item Frequenza percepita da un pedone dietro.
 \end{enumerate}
 \begin{solution}
-Qui a muoversi è la sorgente: la formula di Doppler ha la velocità della sorgente al denominatore, $f' = f\,v/(v \mp v_s)$, con segno $-$ davanti (la moto si avvicina, frequenza maggiore) e $+$ dietro.
 \begin{enumerate}
-\item Pedone davanti, la moto si avvicina: $f' = f\,v/(v-v_s) = 600\cdot 340/315 \approx \mathbf{648\ \mathrm{Hz}}$.
-\item Pedone dietro, la moto si allontana: $f' = f\,v/(v+v_s) = 600\cdot 340/365 \approx \mathbf{559\ \mathrm{Hz}}$.
+    \item $f'\approx648\ \text{Hz}$
+    \item $f'\approx559\ \text{Hz}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Effetto Doppler} (sorgente e osservatore lungo la stessa retta):
+\[ f'=f\cdot\dfrac{v\pm v_o}{v\mp v_s}, \]
+dove $v$ è la velocità del suono. Al numeratore il segno $+$ se l'osservatore va verso la sorgente; al denominatore il segno $-$ se la sorgente va verso l'osservatore. L'avvicinamento fa sempre \emph{aumentare} la frequenza percepita.
+Qui si muove la sorgente, l'osservatore è fermo: $f'=f\,\dfrac{v}{v\mp v_s}$.
+\begin{enumerate}
+    \item Il pedone davanti vede la moto avvicinarsi: le onde davanti alla moto sono «compresse».
+    \[\begin{aligned} f' &= 600\cdot\dfrac{340}{340-25}=600\cdot\dfrac{340}{315}\approx648\ \text{Hz} \end{aligned}\]
+    \item Il pedone dietro vede la moto allontanarsi.
+    \[\begin{aligned} f' &= 600\cdot\dfrac{340}{340+25}=600\cdot\dfrac{340}{365}\approx559\ \text{Hz} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -209,47 +295,64 @@ Un'ambulanza ferma emette $f = 1{,}2\times10^3\ \mathrm{Hz}$. Un pedone si muove
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item L'osservatore si muove verso la sorgente ferma, quindi vale $f' = f(v+v_p)/v$ (avvicinamento, frequenza maggiore):
-\[
-f' = 1200\cdot\frac{347}{343} \approx \mathbf{1214\ \mathrm{Hz}}.
-\]
-\item La variazione percentuale rispetto alla frequenza emessa è
-\[
-\Delta f\% = \frac{1214-1200}{1200}\cdot 100 \approx \mathbf{1{,}17\%}.
-\]
+    \item $f'\approx1214\ \text{Hz}$
+    \item circa $+1{,}17\%$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Effetto Doppler} (sorgente e osservatore lungo la stessa retta):
+\[ f'=f\cdot\dfrac{v\pm v_o}{v\mp v_s}, \]
+dove $v$ è la velocità del suono. Al numeratore il segno $+$ se l'osservatore va verso la sorgente; al denominatore il segno $-$ se la sorgente va verso l'osservatore. L'avvicinamento fa sempre \emph{aumentare} la frequenza percepita.
+\begin{enumerate}
+    \item Sorgente ferma, osservatore che si avvicina ($v=343\ \text{m/s}$):
+    \[\begin{aligned} f' &= 1200\cdot\dfrac{343+4}{343}\approx1214\ \text{Hz} \end{aligned}\]
+    \item \[\begin{aligned} \dfrac{f'-f}{f} &= \dfrac{v_o}{v}=\dfrac{4}{343}\approx0{,}0117=1{,}17\% \end{aligned}\]
+    La variazione relativa è proprio il rapporto fra la velocità dell'osservatore e quella del suono.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=3.4, subtitle={Sorgente e osservatore in moto nella stessa direzione}, tags={doppler, osservatore e sorgente mobili}, difficulty=difficile]
 Un'auto (sorgente) si muove a $v_s = 30\ \mathrm{m/s}$ verso un osservatore che si muove a $v_o = 10\ \mathrm{m/s}$ nella stessa direzione; l'auto, più veloce, sta raggiungendo l'osservatore. La sorgente emette a $f_s = 800\ \mathrm{Hz}$ e la velocità del suono è $v_{suono} = 340\ \mathrm{m/s}$. Determina la frequenza percepita dall'osservatore.
 \begin{solution}
-Applichiamo la formula dell'effetto Doppler nel caso in cui sia la sorgente sia l'osservatore sono in moto. La sorgente si avvicina (denominatore $v - v_s$), mentre l'osservatore si allontana dalla sorgente perché viaggia nello stesso verso (numeratore $v - v_o$):
-\[
-f' = f_s\cdot\frac{v - v_o}{v - v_s} = 800\cdot\frac{340-10}{340-30} = 800\cdot\frac{330}{310} \approx \mathbf{852\ \mathrm{Hz}}.
-\]
-La frequenza percepita è più alta di quella emessa: l'avvicinamento della sorgente prevale sull'allontanamento dell'osservatore.
+$f'\approx852\ \text{Hz}$
 \end{solution}
+\begin{explanation}
+\textbf{Effetto Doppler} (sorgente e osservatore lungo la stessa retta):
+\[ f'=f\cdot\dfrac{v\pm v_o}{v\mp v_s}, \]
+dove $v$ è la velocità del suono. Al numeratore il segno $+$ se l'osservatore va verso la sorgente; al denominatore il segno $-$ se la sorgente va verso l'osservatore. L'avvicinamento fa sempre \emph{aumentare} la frequenza percepita.
+Si muovono entrambi nello stesso verso; l'auto è dietro e più veloce.
+\begin{itemize}
+    \item La sorgente va verso l'osservatore: al denominatore $v-v_s$.
+    \item L'osservatore va nello stesso verso del suono che lo raggiunge, cioè si allontana dalla sorgente: al numeratore $v-v_o$.
+\end{itemize}
+\[\begin{aligned}
+f' &= 800\cdot\dfrac{340-10}{340-30}=800\cdot\dfrac{330}{310}\approx852\ \text{Hz}
+\end{aligned}\]
+Conta di fatto la velocità relativa: la sorgente si avvicina a $20\ \text{m/s}$, e la frequenza aumenta.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=3.5, subtitle={Treno in arrivo: ricavare la velocità del suono dai battimenti}, tags={doppler, avvicinamento e allontanamento}, difficulty=media]
 Un treno si muove a $v = 20\ \mathrm{m/s}$ ed emette un fischio di frequenza propria $f = 850\ \mathrm{Hz}$. Dopo che il treno è passato e si allontana, un osservatore fermo percepisce la frequenza scendere a $800\ \mathrm{Hz}$. Ricava da questi dati la velocità del suono nell'aria.
 \begin{solution}
-Quando la sorgente si allontana dall'osservatore fermo, la frequenza percepita è
-\[
-f'' = f\cdot\frac{v_{suono}}{v_{suono}+v} = 800\ \mathrm{Hz}.
-\]
-Sostituiamo i valori noti e risolviamo rispetto a $v_{suono}$:
-\[
-\frac{v_{suono}}{v_{suono}+20} = \frac{800}{850} = \frac{16}{17}
-\;\Rightarrow\;
-17\,v_{suono} = 16\,v_{suono} + 320
-\;\Rightarrow\;
-v_{suono} = \mathbf{320\ \mathrm{m/s}}.
-\]
+$v_{\text{suono}}=320\ \text{m/s}$
 \end{solution}
+\begin{explanation}
+\textbf{Effetto Doppler} (sorgente e osservatore lungo la stessa retta):
+\[ f'=f\cdot\dfrac{v\pm v_o}{v\mp v_s}, \]
+dove $v$ è la velocità del suono. Al numeratore il segno $+$ se l'osservatore va verso la sorgente; al denominatore il segno $-$ se la sorgente va verso l'osservatore. L'avvicinamento fa sempre \emph{aumentare} la frequenza percepita.
+Dopo il passaggio il treno (sorgente) si allontana dall'osservatore fermo: al denominatore $v+v_s$. L'incognita è ora la velocità del suono $v$.
+\[\begin{aligned}
+800 &= 850\cdot\dfrac{v}{v+20}\\
+\dfrac{v}{v+20} &= \dfrac{800}{850}=\dfrac{16}{17}\\
+17\,v &= 16\,(v+20) && \textcolor{gray}{\text{moltiplico in croce}}\\
+v &= 320\ \text{m/s}
+\end{aligned}\]
+(Valore un po' basso per l'aria, che corrisponde a una temperatura molto fredda: i dati sono scelti per avere numeri semplici.)
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -263,12 +366,29 @@ Un'auto si avvicina a una parete a $v_{auto} = 43{,}2\ \mathrm{km/h} = 12\ \math
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Sorgente (auto) si avvicina a parete ferma: $f_1 = f\cdot v/(v-v_{auto}) = 200\cdot340/328 \approx \mathbf{207{,}3\ \mathrm{Hz}}$.
-\item $\lambda = (v-v_{auto})/f = 328/200 = \mathbf{1{,}64\ \mathrm{m}}$.
-\item La parete riflette con $f_1 = 207{,}3\ \mathrm{Hz}$; l'autista (osservatore) si avvicina: $f_{ris} = f_1(v+v_{aut})/v = 207{,}3\cdot352/340 \approx \mathbf{214{,}6\ \mathrm{Hz}}$.
-\item $f_{bat} = |f_{ris} - f| = 214{,}6 - 200 \approx \mathbf{14{,}6\ \mathrm{Hz}}$.
+    \item $f_1\approx207{,}3\ \text{Hz}$
+    \item $\lambda=1{,}64\ \text{m}$
+    \item $f_{\text{rifl}}\approx214{,}6\ \text{Hz}$
+    \item $f_{\text{bat}}\approx14{,}6\ \text{Hz}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Effetto Doppler} (sorgente e osservatore lungo la stessa retta):
+\[ f'=f\cdot\dfrac{v\pm v_o}{v\mp v_s}, \]
+dove $v$ è la velocità del suono. Al numeratore il segno $+$ se l'osservatore va verso la sorgente; al denominatore il segno $-$ se la sorgente va verso l'osservatore. L'avvicinamento fa sempre \emph{aumentare} la frequenza percepita.
+Il problema si risolve in due passaggi: prima la parete fa da \emph{osservatore} fermo, poi diventa una \emph{sorgente} ferma che rimanda il suono all'autista in moto.
+\begin{enumerate}
+    \item Sorgente (auto) che si avvicina alla parete ferma:
+    \[\begin{aligned} f_1 &= 200\cdot\dfrac{340}{340-12}=200\cdot\dfrac{340}{328}\approx207{,}3\ \text{Hz} \end{aligned}\]
+    \item Davanti all'auto le creste sono più ravvicinate: in un periodo il suono avanza di $v\,T$ ma la sorgente lo insegue di $v_s\,T$.
+    \[\begin{aligned} \lambda &= \dfrac{v-v_s}{f}=\dfrac{340-12}{200}=1{,}64\ \text{m} \end{aligned}\]
+    Controllo: $\dfrac{v}{\lambda}=\dfrac{340}{1{,}64}\approx207{,}3\ \text{Hz}=f_1$. \checkmark
+    \item La parete riemette $f_1$; l'autista è un osservatore che le va incontro.
+    \[\begin{aligned} f_{\text{rifl}} &= f_1\cdot\dfrac{340+12}{340}=207{,}3\cdot\dfrac{352}{340}\approx214{,}6\ \text{Hz} \end{aligned}\]
+    \item L'autista sente insieme il clacson ($200\ \text{Hz}$) e il suono riflesso.
+    \[\begin{aligned} f_{\text{bat}} &= 214{,}6-200\approx14{,}6\ \text{Hz} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -283,46 +403,72 @@ Due diapason producono $f_1 = 440\ \mathrm{Hz}$ e $f_2 = 445\ \mathrm{Hz}$.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Due suoni di frequenza vicina danno battimenti la cui frequenza è il valore assoluto della differenza: $f_{bat} = |f_2 - f_1| = \mathbf{5\ \mathrm{Hz}}$.
-\item Ogni battimento corrisponde a un massimo di intensità; in $10\ \mathrm{s}$ se ne contano $N = f_{bat}\cdot t = 5\cdot 10 = \mathbf{50}$.
+    \item $f_{\text{bat}}=5\ \text{Hz}$
+    \item $50$ massimi
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Due suoni di frequenze vicine $f_1$ e $f_2$ sovrapposti producono \textbf{battimenti}: l'intensità aumenta e diminuisce periodicamente con frequenza $f_{\text{bat}}=|f_1-f_2|$.
+\begin{enumerate}
+    \item \[\begin{aligned} f_{\text{bat}} &= |445-440|=5\ \text{Hz} \end{aligned}\]
+    \item A ogni battimento corrisponde un massimo di intensità:
+    \[\begin{aligned} N &= f_{\text{bat}}\cdot t=5\cdot10=50 \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=4.3, subtitle={Onda risultante da due frequenze quasi uguali}, tags={battimenti, fase}, difficulty=media]
 Due onde con $A = 2{,}0\ \mathrm{mm}$, $f_1 = 500\ \mathrm{Hz}$ e $f_2 = 503\ \mathrm{Hz}$. Scrivi l'onda risultante e la frequenza della modulazione d'ampiezza.
 \begin{solution}
-Sommando due onde di uguale ampiezza e frequenze vicine, con le formule di prostaferesi si ottiene il prodotto di una rapida oscillazione alla frequenza media $\bar{f}$ per una lenta modulazione d'ampiezza alla frequenza $\Delta f/2$. Con $\Delta f = 3\ \mathrm{Hz}$ e $\bar{f} = 501{,}5\ \mathrm{Hz}$:
-\[
-y_{ris}(t) = 2A\cos(\pi\Delta f\,t)\sin(2\pi\bar{f}\,t) = 4{,}0\,\mathrm{mm}\cdot\cos(3\pi t)\cdot\sin(1003\pi t).
-\]
-La modulazione d'ampiezza ha quindi frequenza $f_{mod} = \Delta f/2 = \mathbf{1{,}5\ \mathrm{Hz}}$ (mentre i battimenti udibili, che corrispondono ai massimi di volume, hanno frequenza $\Delta f = 3\ \mathrm{Hz}$).
+$y(t)=4{,}0\ \text{mm}\cdot\cos(3\pi t)\cdot\sin(1003\pi t)$; la modulazione d'ampiezza ha frequenza $1{,}5\ \text{Hz}$ (i battimenti udibili hanno frequenza $3\ \text{Hz}$).
 \end{solution}
+\begin{explanation}
+Due suoni di frequenze vicine $f_1$ e $f_2$ sovrapposti producono \textbf{battimenti}: l'intensità aumenta e diminuisce periodicamente con frequenza $f_{\text{bat}}=|f_1-f_2|$.
+Prendo le due onde con la stessa fase iniziale, $y_1=A\sin(2\pi f_1t)$ e $y_2=A\sin(2\pi f_2t)$, e le sommo con la formula di prostaferesi $\sin\alpha+\sin\beta=2\sin\dfrac{\alpha+\beta}{2}\cos\dfrac{\alpha-\beta}{2}$.
+\[\begin{aligned}
+y &= A\left[\sin(2\pi f_1t)+\sin(2\pi f_2t)\right]\\
+&= 2A\cos\!\left(2\pi\dfrac{f_2-f_1}{2}t\right)\sin\!\left(2\pi\dfrac{f_1+f_2}{2}t\right) && \textcolor{gray}{\text{prostaferesi}}\\
+&= 4{,}0\ \text{mm}\cdot\cos(3\pi t)\cdot\sin(1003\pi t) && \textcolor{gray}{\text{$\dfrac{f_2-f_1}2=1{,}5$, $\dfrac{f_1+f_2}2=501{,}5$}}
+\end{aligned}\]
+È un'oscillazione rapida a $501{,}5\ \text{Hz}$ con ampiezza che varia lentamente come $\cos(3\pi t)$, cioè con frequenza $1{,}5\ \text{Hz}$. L'orecchio però sente un massimo di volume sia quando il coseno vale $+1$ sia quando vale $-1$: i massimi si ripetono con frequenza doppia, $3\ \text{Hz}=|f_2-f_1|$, che è la frequenza dei battimenti.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=4.4, subtitle={Corda del pianoforte leggermente scordato rispetto al diapason}, tags={battimenti, strumenti musicali}, difficulty=media]
 Un diapason da $440\ \mathrm{Hz}$ produce $3$ battimenti al secondo con una corda del pianoforte. Determina le due possibili frequenze della corda.
 \begin{solution}
-La frequenza dei battimenti è il valore assoluto della differenza tra le due frequenze, quindi la corda può essere $3\ \mathrm{Hz}$ sopra o sotto il diapason. Senza ulteriori informazioni entrambe le possibilità sono valide:
-\[
-f_{corda} = 440 \pm 3 \;\Rightarrow\; \mathbf{437\ \mathrm{Hz}} \ \text{oppure}\ \mathbf{443\ \mathrm{Hz}}.
-\]
-Per distinguere i due casi si potrebbe tendere leggermente la corda e osservare se i battimenti aumentano o diminuiscono.
+$437\ \text{Hz}$ oppure $443\ \text{Hz}$
 \end{solution}
+\begin{explanation}
+Due suoni di frequenze vicine $f_1$ e $f_2$ sovrapposti producono \textbf{battimenti}: l'intensità aumenta e diminuisce periodicamente con frequenza $f_{\text{bat}}=|f_1-f_2|$.
+\[\begin{aligned}
+|f_{\text{corda}}-440| &= 3\\
+f_{\text{corda}} &= 440\pm3 && \textcolor{gray}{\text{il valore assoluto ammette due soluzioni}}
+\end{aligned}\]
+Con i soli battimenti non si può dire se la corda è calante o crescente. Per decidere si tende un po' la corda (alzandone la frequenza): se i battimenti rallentano era a $437\ \text{Hz}$, se accelerano era a $443\ \text{Hz}$.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=4.5, subtitle={Battimenti con effetto Doppler per osservatore in moto}, tags={battimenti, superposizione}, difficulty=difficile]
 Due altoparlanti emettono rispettivamente $f_1 = 680\ \mathrm{Hz}$ e $f_2 = 684\ \mathrm{Hz}$. Un ascoltatore si muove a $v_o = 1{,}0\ \mathrm{m/s}$ verso di essi, con velocità del suono $v = 340\ \mathrm{m/s}$. Determina la frequenza dei battimenti che percepisce.
 \begin{solution}
-A causa del moto dell'ascoltatore, per effetto Doppler ogni frequenza si sposta dello stesso fattore $(v+v_o)/v$:
-\[
-f_1' = 680\cdot\frac{341}{340} \approx 682\ \mathrm{Hz};\quad f_2' = 684\cdot\frac{341}{340} \approx 686\ \mathrm{Hz}.
-\]
-$f_{bat} = f_2' - f_1' = (f_2-f_1)\cdot\frac{v+v_o}{v} = 4\cdot\frac{341}{340} \approx \mathbf{4{,}01\ \mathrm{Hz}}$.
+$f_{\text{bat}}\approx4{,}01\ \text{Hz}$
 \end{solution}
+\begin{explanation}
+\textbf{Effetto Doppler} (sorgente e osservatore lungo la stessa retta):
+\[ f'=f\cdot\dfrac{v\pm v_o}{v\mp v_s}, \]
+dove $v$ è la velocità del suono. Al numeratore il segno $+$ se l'osservatore va verso la sorgente; al denominatore il segno $-$ se la sorgente va verso l'osservatore. L'avvicinamento fa sempre \emph{aumentare} la frequenza percepita.
+Due suoni di frequenze vicine $f_1$ e $f_2$ sovrapposti producono \textbf{battimenti}: l'intensità aumenta e diminuisce periodicamente con frequenza $f_{\text{bat}}=|f_1-f_2|$.
+L'ascoltatore va verso i due altoparlanti (sorgenti ferme): entrambe le frequenze vengono moltiplicate per lo stesso fattore $\dfrac{v+v_o}{v}$.
+\[\begin{aligned}
+f_1' &= 680\cdot\dfrac{341}{340}=682\ \text{Hz}, \qquad f_2'=684\cdot\dfrac{341}{340}\approx686{,}01\ \text{Hz}\\
+f_{\text{bat}} &= f_2'-f_1'=(f_2-f_1)\,\dfrac{v+v_o}{v}=4\cdot\dfrac{341}{340}\approx4{,}01\ \text{Hz}
+\end{aligned}\]
+Anche i battimenti aumentano dello stesso fattore, ma la differenza (circa $0{,}3\%$) è impercettibile.
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -337,20 +483,29 @@ Una corda di violino: massa $100{,}0\ \mathrm{g}$, lunghezza $50{,}0\ \mathrm{cm
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Invertendo la relazione $v = \sqrt{F_T/\mu}$ si ricava la tensione $F_T = v^2\mu$; la densità lineare è $\mu = m/L = 0{,}2\ \mathrm{kg/m}$:
-\[
-F_T = v^2\mu = 1\cdot 0{,}2 = \mathbf{0{,}2\ \mathrm{N}}.
-\]
-\item L'intensità di una sorgente puntiforme si distribuisce su una sfera, $I = P/(4\pi r^2)$; invertendo rispetto a $r$:
-\[
-r = \sqrt{\frac{P}{4\pi I}} = \sqrt{\frac{0{,}15}{18{,}85\times10^{-6}}} \approx \mathbf{89\ \mathrm{m}}.
-\]
-\item Il livello sonoro è il logaritmo del rapporto tra intensità e soglia di riferimento $I_0 = 10^{-12}\ \mathrm{W/m^2}$:
-\[
-L_{dB} = 10\log_{10}\frac{I}{I_0} = 10\log_{10}(1{,}5\times10^6) \approx \mathbf{61{,}8\ \mathrm{dB}}.
-\]
+    \item $F_T=0{,}2\ \text{N}$
+    \item $r\approx89\ \text{m}$
+    \item $L\approx61{,}8\ \text{dB}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Su una corda $v=\sqrt{F_T/\mu}$: elevando al quadrato si ricava la tensione. La densità lineare è massa diviso lunghezza.
+    \[\begin{aligned}
+    \mu &= \dfrac{0{,}100\ \text{kg}}{0{,}500\ \text{m}}=0{,}2\ \text{kg/m}\\
+    F_T &= \mu\,v^2=0{,}2\cdot1^2=0{,}2\ \text{N}
+    \end{aligned}\]
+    \item Il \textbf{livello sonoro} si misura in decibel: $L=10\log_{10}\dfrac{I}{I_0}$, con $I_0=10^{-12}\ \text{W/m}^2$ (soglia di udibilità). Per tornare all'intensità: $I=I_0\cdot10^{L/10}$. Per una sorgente puntiforme che emette in tutte le direzioni $I=\dfrac{P}{4\pi r^2}$.
+\[\begin{aligned}
+    I &= \dfrac{P}{4\pi r^2} \;\Rightarrow\; r=\sqrt{\dfrac{P}{4\pi I}}\\
+    r &= \sqrt{\dfrac{0{,}15}{4\pi\cdot1{,}5\times10^{-6}}}=\sqrt{7958}\approx89\ \text{m}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    L &= 10\log_{10}\dfrac{1{,}5\times10^{-6}}{10^{-12}}=10\log_{10}(1{,}5\times10^{6})\\
+    &= 10\,(6+\log_{10}1{,}5)\approx10\cdot6{,}18=61{,}8\ \text{dB}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -363,55 +518,60 @@ Una sorgente puntiforme emette $P = 1{,}5\ \mathrm{W}$ in modo isotropo.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Per una sorgente isotropa la potenza si ripartisce sulla superficie di una sfera, $I = P/(4\pi r^2)$:
-\[
-I = \frac{1{,}5}{4\pi\cdot 25} \approx \mathbf{4{,}77\times10^{-3}\ \mathrm{W/m^2}}.
-\]
-\item Il livello sonoro corrispondente è
-\[
-L = 10\log_{10}\frac{I}{I_0} = 10\log_{10}(4{,}77\times10^9) \approx \mathbf{96{,}8\ \mathrm{dB}}.
-\]
-\item Poiché $I \propto 1/r^2$, ridurre l'intensità di un fattore 100 richiede di aumentare la distanza di un fattore $\sqrt{100} = 10$:
-\[
-r' = r\sqrt{100} = 5\cdot 10 = \mathbf{50\ \mathrm{m}}.
-\]
+    \item $I\approx4{,}77\times10^{-3}\ \text{W/m}^2$
+    \item $L\approx96{,}8\ \text{dB}$
+    \item $r'=50\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il \textbf{livello sonoro} si misura in decibel: $L=10\log_{10}\dfrac{I}{I_0}$, con $I_0=10^{-12}\ \text{W/m}^2$ (soglia di udibilità). Per tornare all'intensità: $I=I_0\cdot10^{L/10}$. Per una sorgente puntiforme che emette in tutte le direzioni $I=\dfrac{P}{4\pi r^2}$.
+\begin{enumerate}
+    \item \[\begin{aligned} I &= \dfrac{1{,}5}{4\pi\cdot5^2}=\dfrac{1{,}5}{314{,}2}\approx4{,}77\times10^{-3}\ \text{W/m}^2 \end{aligned}\]
+    \item \[\begin{aligned} L &= 10\log_{10}\dfrac{4{,}77\times10^{-3}}{10^{-12}}=10\log_{10}(4{,}77\times10^{9})\approx96{,}8\ \text{dB} \end{aligned}\]
+    \item L'intensità è inversamente proporzionale al quadrato della distanza.
+    \[\begin{aligned}
+    \dfrac{I}{I'} &= \left(\dfrac{r'}{r}\right)^2=100\\
+    \dfrac{r'}{r} &= \sqrt{100}=10 \;\Rightarrow\; r'=50\ \text{m}
+    \end{aligned}\]
+    Ridurre l'intensità di $100$ volte significa perdere $20\ \text{dB}$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=5.3, subtitle={Macchina a 90 dB: intensità a 10 m e a 1 m}, tags={livello sonoro, logaritmi}, difficulty=difficile]
 Una macchina produce un livello sonoro $L = 90\ \mathrm{dB}$ alla distanza $r = 10\ \mathrm{m}$. Assumendo intensità di riferimento $I_0 = 10^{-12}\ \mathrm{W/m^2}$ e propagazione sferica, determina l'intensità sonora a $10\ \mathrm{m}$ e a $1\ \mathrm{m}$ dalla sorgente.
 \begin{solution}
-Invertendo la definizione di livello sonoro $L = 10\log_{10}(I/I_0)$ ricaviamo l'intensità a $10\ \mathrm{m}$:
-\[
-I(10\ \mathrm{m}) = I_0\cdot 10^{L/10} = 10^{-12}\cdot 10^{9} = \mathbf{10^{-3}\ \mathrm{W/m^2}}.
-\]
-Poiché l'intensità di un'onda sferica decresce con il quadrato della distanza ($I \propto 1/r^2$), avvicinandosi da $10\ \mathrm{m}$ a $1\ \mathrm{m}$ essa aumenta di un fattore $(10/1)^2 = 100$:
-\[
-I(1\ \mathrm{m}) = I(10\ \mathrm{m})\cdot\left(\frac{10}{1}\right)^2 = 10^{-3}\cdot 100 = \mathbf{0{,}1\ \mathrm{W/m^2}}.
-\]
+$I(10\ \text{m})=10^{-3}\ \text{W/m}^2$; \ $I(1\ \text{m})=0{,}1\ \text{W/m}^2$
 \end{solution}
+\begin{explanation}
+Il \textbf{livello sonoro} si misura in decibel: $L=10\log_{10}\dfrac{I}{I_0}$, con $I_0=10^{-12}\ \text{W/m}^2$ (soglia di udibilità). Per tornare all'intensità: $I=I_0\cdot10^{L/10}$. Per una sorgente puntiforme che emette in tutte le direzioni $I=\dfrac{P}{4\pi r^2}$.
+\[\begin{aligned}
+I(10) &= I_0\cdot10^{L/10}=10^{-12}\cdot10^{9}=10^{-3}\ \text{W/m}^2 && \textcolor{gray}{\text{$90/10=9$}}\\
+\dfrac{I(1)}{I(10)} &= \left(\dfrac{10}{1}\right)^2=100 && \textcolor{gray}{\text{$I\propto1/r^2$}}\\
+I(1) &= 100\cdot10^{-3}=0{,}1\ \text{W/m}^2
+\end{aligned}\]
+A $1\ \text{m}$ il livello sonoro è $110\ \text{dB}$: vicino alla soglia del dolore.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=5.4, subtitle={Due altoparlanti uguali — livello sonoro combinato}, tags={sorgenti multiple, intensità}, difficulty=difficile]
 Due altoparlanti identici, posti vicini, producono ciascuno un livello sonoro $L = 75\ \mathrm{dB}$ a $2\ \mathrm{m}$. Determina il livello sonoro complessivo quando suonano insieme ($I_0 = 10^{-12}\ \mathrm{W/m^2}$).
 \begin{solution}
-I livelli in dB non si sommano direttamente: vanno sommate le \emph{intensità}. L'intensità di un singolo altoparlante è
-\[
-I_{singola} = I_0\cdot 10^{L/10} = 10^{-12}\cdot 10^{7{,}5} = 3{,}162\times10^{-5}\ \mathrm{W/m^2}.
-\]
-Con due sorgenti uguali l'intensità totale raddoppia:
-\[
-I_{tot} = 2\,I_{singola} = 6{,}324\times10^{-5}\ \mathrm{W/m^2}.
-\]
-Riconvertendo in decibel:
-\[
-L_{tot} = 10\log_{10}\!\frac{I_{tot}}{I_0} = 10\log_{10}(6{,}324\times10^{7}) \approx \mathbf{78{,}0\ \mathrm{dB}}.
-\]
-Raddoppiare le sorgenti aumenta il livello di soli $3\ \mathrm{dB}$, non lo raddoppia.
+$L_{\text{tot}}\approx78{,}0\ \text{dB}$
 \end{solution}
+\begin{explanation}
+Il \textbf{livello sonoro} si misura in decibel: $L=10\log_{10}\dfrac{I}{I_0}$, con $I_0=10^{-12}\ \text{W/m}^2$ (soglia di udibilità). Per tornare all'intensità: $I=I_0\cdot10^{L/10}$. Per una sorgente puntiforme che emette in tutte le direzioni $I=\dfrac{P}{4\pi r^2}$.
+I decibel non si sommano: si sommano le \emph{intensità}.
+\[\begin{aligned}
+I_1 &= 10^{-12}\cdot10^{7{,}5}\approx3{,}16\times10^{-5}\ \text{W/m}^2 && \textcolor{gray}{\text{un altoparlante}}\\
+I_{\text{tot}} &= 2I_1\approx6{,}32\times10^{-5}\ \text{W/m}^2 && \textcolor{gray}{\text{due altoparlanti}}\\
+L_{\text{tot}} &= 10\log_{10}\dfrac{2I_1}{I_0}=10\log_{10}2+10\log_{10}\dfrac{I_1}{I_0} && \textcolor{gray}{\text{proprietà dei logaritmi}}\\
+&= 3{,}0+75=78{,}0\ \text{dB}
+\end{aligned}\]
+Raddoppiare l'intensità aggiunge sempre circa $3\ \text{dB}$, qualunque sia il livello di partenza.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -423,16 +583,23 @@ Un rumore ha intensità $I = 2{,}0\times10^{-7}\ \mathrm{W/m^2}$.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Il livello sonoro è $L = 10\log_{10}(I/I_0)$ con $I_0 = 10^{-12}\ \mathrm{W/m^2}$:
-\[
-L = 10\log_{10}(2\times10^5) = 10\,(5 + \log_{10}2) \approx \mathbf{53{,}0\ \mathrm{dB}}.
-\]
-\item Raddoppiando l'intensità il livello aumenta di una quantità indipendente dal valore iniziale, perché conta solo il rapporto:
-\[
-\Delta L = 10\log_{10}(2) \approx \mathbf{3{,}0\ \mathrm{dB}}.
-\]
+    \item $L\approx53{,}0\ \text{dB}$
+    \item $+3{,}0\ \text{dB}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il \textbf{livello sonoro} si misura in decibel: $L=10\log_{10}\dfrac{I}{I_0}$, con $I_0=10^{-12}\ \text{W/m}^2$ (soglia di udibilità). Per tornare all'intensità: $I=I_0\cdot10^{L/10}$. Per una sorgente puntiforme che emette in tutte le direzioni $I=\dfrac{P}{4\pi r^2}$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    L &= 10\log_{10}\dfrac{2{,}0\times10^{-7}}{10^{-12}}=10\log_{10}(2\times10^{5})\\
+    &= 10\,(\log_{10}2+5)\approx10\cdot5{,}30=53{,}0\ \text{dB} && \textcolor{gray}{\text{$\log(ab)=\log a+\log b$}}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    \Delta L &= 10\log_{10}\dfrac{2I}{I_0}-10\log_{10}\dfrac{I}{I_0}=10\log_{10}2\approx3{,}0\ \text{dB}
+    \end{aligned}\]
+    Conta solo il rapporto fra le intensità, non il loro valore.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -442,12 +609,17 @@ I livelli di intensità di due suoni differiscono di $4{,}0\ \mathrm{dB}$.
 \item Calcola il rapporto tra le due intensità.
 \end{enumerate}
 \begin{solution}
-La differenza di livello sonoro è legata al rapporto delle intensità da $\Delta L = 10\log_{10}(I_2/I_1)$. Invertendo questa relazione:
-\[
-\frac{I_2}{I_1} = 10^{\Delta L/10} = 10^{0{,}4} \approx \mathbf{2{,}51}.
-\]
-Una differenza di $4\ \mathrm{dB}$ corrisponde quindi a un'intensità circa due volte e mezzo maggiore.
+$\dfrac{I_2}{I_1}=10^{0{,}4}\approx2{,}51$
 \end{solution}
+\begin{explanation}
+Il \textbf{livello sonoro} si misura in decibel: $L=10\log_{10}\dfrac{I}{I_0}$, con $I_0=10^{-12}\ \text{W/m}^2$ (soglia di udibilità). Per tornare all'intensità: $I=I_0\cdot10^{L/10}$. Per una sorgente puntiforme che emette in tutte le direzioni $I=\dfrac{P}{4\pi r^2}$.
+La differenza di due livelli è legata al \emph{rapporto} delle intensità:
+\[\begin{aligned}
+L_2-L_1 &= 10\log_{10}\dfrac{I_2}{I_0}-10\log_{10}\dfrac{I_1}{I_0}=10\log_{10}\dfrac{I_2}{I_1}\\
+4{,}0 &= 10\log_{10}\dfrac{I_2}{I_1}\\
+\dfrac{I_2}{I_1} &= 10^{0{,}4}\approx2{,}51 && \textcolor{gray}{\text{passo all'esponenziale}}
+\end{aligned}\]
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -462,16 +634,21 @@ Una corda tesa: $L = 0{,}80\ \mathrm{m}$, $\mu = 0{,}01\ \mathrm{kg/m}$, tension
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item La velocità dell'onda sulla corda è $v = \sqrt{F_T/\mu}$; la frequenza fondamentale di una corda fissata agli estremi corrisponde a mezza lunghezza d'onda uguale a $L$, cioè $f_1 = v/(2L)$:
-\[
-v = \sqrt{\frac{F_T}{\mu}} = \sqrt{6400} = 80\ \mathrm{m/s}, \qquad f_1 = \frac{v}{2L} = \frac{80}{1{,}6} = \mathbf{50\ \mathrm{Hz}}.
-\]
-\item Le armoniche superiori sono multipli interi della fondamentale ($f_n = n f_1$):
-\[
-f_2 = 2f_1 = \mathbf{100\ \mathrm{Hz}}, \qquad f_3 = 3f_1 = \mathbf{150\ \mathrm{Hz}}.
-\]
+    \item $v=80\ \text{m/s}$, \ $f_1=50\ \text{Hz}$
+    \item $f_2=100\ \text{Hz}$, \ $f_3=150\ \text{Hz}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+In una corda fissata ai due estremi (e in un tubo aperto ai due estremi) le onde stazionarie possibili hanno $L=n\dfrac{\lambda}{2}$, quindi $f_n=n\dfrac{v}{2L}$ con $n=1,2,3,\dots$ In un tubo chiuso a un estremo $L=n\dfrac\lambda4$ con $n$ \emph{dispari}: $f_n=n\dfrac{v}{4L}$, $n=1,3,5,\dots$
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v &= \sqrt{\dfrac{F_T}{\mu}}=\sqrt{\dfrac{64}{0{,}01}}=\sqrt{6400}=80\ \text{m/s}\\
+    f_1 &= \dfrac{v}{2L}=\dfrac{80}{2\cdot0{,}80}=50\ \text{Hz} && \textcolor{gray}{\text{modo fondamentale: $L=\lambda/2$}}
+    \end{aligned}\]
+    \item Le armoniche sono multipli interi della fondamentale.
+    \[\begin{aligned} f_2 &= 2f_1=100\ \text{Hz}, \qquad f_3=3f_1=150\ \text{Hz} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -483,23 +660,40 @@ Un tubo chiuso a un'estremità: $L = 0{,}6\ \mathrm{m}$.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item $f_1 = v/(4L) = 343/(4\cdot0{,}6) \approx \mathbf{142{,}9\ \mathrm{Hz}}$.
-Terza armonica (tubo chiuso, $n=3$): $f_3 = 3f_1 \approx \mathbf{428{,}8\ \mathrm{Hz}}$.
-\item Con $L' = L/2 = 0{,}3\ \mathrm{m}$: $f_1' = 343/(4\cdot0{,}3) \approx 285{,}8\ \mathrm{Hz}$; $f_3' \approx 857{,}5\ \mathrm{Hz}$ (tutte le frequenze raddoppiano).
+    \item $f_1\approx142{,}9\ \text{Hz}$, \ $f_3=3f_1\approx428{,}8\ \text{Hz}$
+    \item Con l'acqua a metà la colonna d'aria è lunga $0{,}3\ \text{m}$: tutte le frequenze raddoppiano ($f_1'\approx285{,}8\ \text{Hz}$, $f_3'\approx857{,}5\ \text{Hz}$).
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+In una corda fissata ai due estremi (e in un tubo aperto ai due estremi) le onde stazionarie possibili hanno $L=n\dfrac{\lambda}{2}$, quindi $f_n=n\dfrac{v}{2L}$ con $n=1,2,3,\dots$ In un tubo chiuso a un estremo $L=n\dfrac\lambda4$ con $n$ \emph{dispari}: $f_n=n\dfrac{v}{4L}$, $n=1,3,5,\dots$
+\begin{enumerate}
+    \item Nel tubo chiuso all'estremo chiuso c'è un nodo e all'estremo aperto un ventre: il modo fondamentale ha $L=\lambda/4$.
+    \[\begin{aligned}
+    f_1 &= \dfrac{v}{4L}=\dfrac{343}{4\cdot0{,}6}\approx142{,}9\ \text{Hz}\\
+    f_3 &= 3f_1\approx428{,}8\ \text{Hz} && \textcolor{gray}{\text{le armoniche pari mancano}}
+    \end{aligned}\]
+    \item L'acqua chiude il tubo più in alto: la colonna d'aria che vibra è lunga la metà, e la frequenza è inversamente proporzionale alla lunghezza.
+    \[\begin{aligned}
+    f_1' &= \dfrac{343}{4\cdot0{,}3}\approx285{,}8\ \text{Hz}, \qquad f_3'=3f_1'\approx857{,}5\ \text{Hz}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=6.3, subtitle={Identificazione dell'armonica con λ = 2L/5}, tags={armoniche, lunghezza d'onda}, difficulty=facile]
 Una corda tesa di lunghezza $L$, fissata alle due estremità, vibra con lunghezza d'onda pari a $2L/5$. Stabilisci a quale armonica corrisponde questa configurazione.
 \begin{solution}
-Per una corda fissata a entrambi gli estremi le lunghezze d'onda permesse sono $\lambda_n = \dfrac{2L}{n}$, con $n$ intero positivo che indica l'ordine dell'armonica. Confrontando con il dato:
-\[
-\frac{2L}{n} = \frac{2L}{5} \;\Rightarrow\; n = \mathbf{5}.
-\]
-La corda vibra quindi nella \textbf{quinta armonica}.
+È la \textbf{quinta} armonica ($n=5$).
 \end{solution}
+\begin{explanation}
+In una corda fissata ai due estremi (e in un tubo aperto ai due estremi) le onde stazionarie possibili hanno $L=n\dfrac{\lambda}{2}$, quindi $f_n=n\dfrac{v}{2L}$ con $n=1,2,3,\dots$ In un tubo chiuso a un estremo $L=n\dfrac\lambda4$ con $n$ \emph{dispari}: $f_n=n\dfrac{v}{4L}$, $n=1,3,5,\dots$
+Per la corda fissata ai due estremi le lunghezze d'onda possibili sono $\lambda_n=\dfrac{2L}{n}$.
+\[\begin{aligned}
+\dfrac{2L}{n} &= \dfrac{2L}{5} \;\Rightarrow\; n=5
+\end{aligned}\]
+Lungo la corda stanno $5$ mezze lunghezze d'onda: si vedono $5$ ventri e $6$ nodi (estremi compresi).
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -511,27 +705,39 @@ Un tubo aperto alle due estremità: $L = 1{,}0\ \mathrm{m}$.
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Un tubo aperto a entrambe le estremità ha frequenze proprie $f_n = nv/(2L)$ (tutti i multipli interi), analogo a una corda fissata agli estremi:
-\[
-f_2 = \frac{2\cdot 343}{2} = \mathbf{343\ \mathrm{Hz}}, \qquad f_3 = \frac{3\cdot 343}{2} = \mathbf{514{,}5\ \mathrm{Hz}}.
-\]
-\item Imponiamo che la seconda armonica valga $600\ \mathrm{Hz}$ e ricaviamo la lunghezza:
-\[
-f_2 = \frac{2v}{2L_{min}} = 600 \;\Rightarrow\; L_{min} = \frac{v}{600} = \frac{343}{600} \approx \mathbf{0{,}572\ \mathrm{m}}.
-\]
+    \item $f_2=343\ \text{Hz}$, \ $f_3\approx514{,}5\ \text{Hz}$
+    \item $L\approx0{,}572\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+In una corda fissata ai due estremi (e in un tubo aperto ai due estremi) le onde stazionarie possibili hanno $L=n\dfrac{\lambda}{2}$, quindi $f_n=n\dfrac{v}{2L}$ con $n=1,2,3,\dots$ In un tubo chiuso a un estremo $L=n\dfrac\lambda4$ con $n$ \emph{dispari}: $f_n=n\dfrac{v}{4L}$, $n=1,3,5,\dots$
+Il tubo aperto ha ventri a entrambi gli estremi e si comporta come la corda: $f_n=n\dfrac{v}{2L}$ ($v=343\ \text{m/s}$).
+\begin{enumerate}
+    \item \[\begin{aligned}
+    f_1 &= \dfrac{343}{2\cdot1{,}0}=171{,}5\ \text{Hz}\\
+    f_2 &= 2f_1=343\ \text{Hz}, \qquad f_3=3f_1=514{,}5\ \text{Hz}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    f_2 &= \dfrac{2v}{2L}=\dfrac vL=600\\
+    L &= \dfrac{343}{600}\approx0{,}572\ \text{m}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
 \begin{question}[ID=6.5, subtitle={Terza armonica di una corda tesa con v = 880 m/s}, tags={onde stazionarie, armoniche}, difficulty=facile]
 Una corda tesa di lunghezza $L = 1\ \mathrm{m}$ è fissata alle due estremità; la velocità di propagazione dell'impulso lungo la corda è $v = 880\ \mathrm{m/s}$. Determina la frequenza della terza armonica.
 \begin{solution}
-Le frequenze proprie di una corda fissata a entrambi gli estremi sono $f_n = \dfrac{nv}{2L}$. Per la terza armonica ($n = 3$):
-\[
-f_3 = \frac{3v}{2L} = \frac{3\cdot 880}{2\cdot 1} = \mathbf{1320\ \mathrm{Hz}}.
-\]
+$f_3=1320\ \text{Hz}$
 \end{solution}
+\begin{explanation}
+In una corda fissata ai due estremi (e in un tubo aperto ai due estremi) le onde stazionarie possibili hanno $L=n\dfrac{\lambda}{2}$, quindi $f_n=n\dfrac{v}{2L}$ con $n=1,2,3,\dots$ In un tubo chiuso a un estremo $L=n\dfrac\lambda4$ con $n$ \emph{dispari}: $f_n=n\dfrac{v}{4L}$, $n=1,3,5,\dots$
+\[\begin{aligned}
+f_3 &= \dfrac{3v}{2L}=\dfrac{3\cdot880}{2\cdot1}=1320\ \text{Hz}
+\end{aligned}\]
+La fondamentale è $440\ \text{Hz}$ (il La); la terza armonica è il triplo.
+\end{explanation}
 \end{question}
 
 
@@ -547,17 +753,17 @@ f_3 = \frac{3v}{2L} = \frac{3\cdot 880}{2\cdot 1} = \mathbf{1320\ \mathrm{Hz}}.
 \]
 Un'onda emessa a $\lambda_S = 400\ \mathrm{nm}$ viene ricevuta come $\lambda_O = 515\ \mathrm{nm}$. Calcolare la velocità della stella.
 \begin{solution}
-La luce ricevuta è spostata verso lunghezze d'onda maggiori (redshift), segno che la stella si allontana. Poniamo $\beta = v/c$ e partiamo dal rapporto tra lunghezza d'onda osservata ed emessa:
-\[
-\frac{\lambda_O}{\lambda_S} = \sqrt{\frac{1+\beta}{1-\beta}} = \frac{515}{400} = 1{,}2875.
-\]
-Eleviamo al quadrato e risolviamo rispetto a $\beta$:
-\[
-1{,}2875^2 = \frac{1+\beta}{1-\beta} = 1{,}6577 \;\Rightarrow\; \beta = \frac{1{,}6577-1}{1{,}6577+1} \approx 0{,}2475.
-\]
-La velocità di allontanamento è quindi una frazione apprezzabile della velocità della luce:
-\[
-v = \beta c \approx 0{,}2475\cdot 3\times10^8 \approx \mathbf{7{,}43\times10^7\ \mathrm{m/s}}.
-\]
+$v\approx0{,}247\,c\approx7{,}42\times10^{7}\ \text{m/s}$, in allontanamento
 \end{solution}
+\begin{explanation}
+La lunghezza d'onda ricevuta è maggiore di quella emessa (spostamento verso il rosso): la stella si allontana. Chiamo $\beta=\dfrac vc$.
+\[\begin{aligned}
+\dfrac{\lambda_O}{\lambda_S} &= \sqrt{\dfrac{1+\beta}{1-\beta}}=\dfrac{515}{400}=1{,}2875\\
+\dfrac{1+\beta}{1-\beta} &= 1{,}2875^2\approx1{,}6577 && \textcolor{gray}{\text{elevo al quadrato}}\\
+1+\beta &= 1{,}6577-1{,}6577\,\beta && \textcolor{gray}{\text{moltiplico per $1-\beta$}}\\
+\beta &= \dfrac{1{,}6577-1}{1{,}6577+1}\approx0{,}2475\\
+v &= \beta c\approx0{,}2475\cdot3\times10^{8}\approx7{,}42\times10^{7}\ \text{m/s}
+\end{aligned}\]
+Circa un quarto della velocità della luce.
+\end{explanation}
 \end{question}

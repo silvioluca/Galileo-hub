@@ -9,19 +9,23 @@ Un pallone da calcio di massa \(m = 0{,}4 \, \text{kg}\) si muove con una veloci
     \item Determina la forza impressa sul pallone dal giocatore.
 \end{enumerate}
 \begin{solution}
-    Scegliamo positivo il verso del calcio (direzione di \(v'\)).
-    La velocità iniziale del pallone è \(v_i = -10 \, \text{m/s}\), quella finale \(v_f = +15 \, \text{m/s}\).
-    \begin{enumerate}
-        \item Variazione della quantità di moto:
-        \[
-            \Delta p = m(v_f - v_i) = 0{,}4 \cdot \bigl(15 - (-10)\bigr) = 0{,}4 \cdot 25 = 10 \, \text{N·s}.
-        \]
-        \item Per il teorema impulso-quantità di moto, \(\vec{F}_{\text{med}} = \Delta p / \Delta t\):
-        \[
-            F = \frac{10}{0{,}1} = 100 \, \text{N}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\Delta p=10\ \text{N}\cdot\text{s}$ (nel verso del calcio)
+    \item $F_{\text{med}}=100\ \text{N}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'impulso}: l'impulso di una forza, $\vec J=\vec F_{\text{med}}\,\Delta t$, è uguale alla variazione della quantità di moto del corpo, $\vec J=\Delta\vec p=m\,\Delta\vec v$.
+La quantità di moto è un vettore: scelgo positivo il verso del calcio, quindi la velocità iniziale (che va verso il giocatore) è negativa.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v_i &= -10\ \text{m/s}, \qquad v_f=+15\ \text{m/s}\\
+    \Delta p &= m\,(v_f-v_i)=0{,}4\cdot(15-(-10))=0{,}4\cdot25=10\ \text{N}\cdot\text{s}
+    \end{aligned}\]
+    Errore tipico: fare $15-10=5$ dimenticando che il pallone cambia verso.
+    \item \[\begin{aligned} F_{\text{med}} &= \dfrac{\Delta p}{\Delta t}=\dfrac{10}{0{,}1}=100\ \text{N} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -35,29 +39,29 @@ Viene colpito da una mazza che imprime un impulso \(\vec{J} = (-1{,}6\,\hat{\ima
     \item Qual è l'angolo tra le direzioni iniziale e finale della velocità?
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item La velocità finale si ottiene da \(\vec{J} = m\Delta\vec{v}\):
-        \[
-            \vec{v}_f = \vec{v}_i + \frac{\vec{J}}{m}
-            = (8\,\hat{\imath}+3\,\hat{\jmath}) + \frac{-1{,}6\,\hat{\imath}+0{,}8\,\hat{\jmath}}{0{,}16}
-            = (8-10)\,\hat{\imath} + (3+5)\,\hat{\jmath}
-            = (-2\,\hat{\imath} + 8\,\hat{\jmath}) \, \text{m/s}.
-        \]
-        \item Il modulo della variazione di quantità di moto coincide con \(|\vec{J}|\):
-        \[
-            |\Delta\vec{p}| = |\vec{J}| = \sqrt{(-1{,}6)^2 + 0{,}8^2} = \sqrt{2{,}56 + 0{,}64} = \sqrt{3{,}2} \approx 1{,}79 \, \text{N·s}.
-        \]
-        \item L'angolo tra \(\vec{v}_i\) e \(\vec{v}_f\):
-        \[
-            \cos\theta = \frac{\vec{v}_i \cdot \vec{v}_f}{|\vec{v}_i||\vec{v}_f|}
-            = \frac{(8)(-2)+(3)(8)}{\sqrt{73}\cdot\sqrt{68}}
-            = \frac{8}{\sqrt{4964}} \approx \frac{8}{70{,}46} \approx 0{,}114,
-        \]
-        \[
-            \theta \approx \arccos(0{,}114) \approx 83{,}5^\circ.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\vec v_f=(-2\,\hat\imath+8\,\hat\jmath)\ \text{m/s}$
+    \item $|\Delta\vec p|=\sqrt{3{,}2}\approx1{,}79\ \text{N}\cdot\text{s}$
+    \item $\theta\approx83{,}5^\circ$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'impulso}: l'impulso di una forza, $\vec J=\vec F_{\text{med}}\,\Delta t$, è uguale alla variazione della quantità di moto del corpo, $\vec J=\Delta\vec p=m\,\Delta\vec v$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    \Delta\vec v &= \dfrac{\vec J}{m}=\dfrac{-1{,}6\,\hat\imath+0{,}8\,\hat\jmath}{0{,}16}=-10\,\hat\imath+5\,\hat\jmath\ \text{m/s}\\
+    \vec v_f &= \vec v_i+\Delta\vec v=(8-10)\,\hat\imath+(3+5)\,\hat\jmath=-2\,\hat\imath+8\,\hat\jmath\ \text{m/s}
+    \end{aligned}\]
+    \item La variazione di quantità di moto è proprio l'impulso.
+    \[\begin{aligned} |\Delta\vec p| &= |\vec J|=\sqrt{1{,}6^2+0{,}8^2}=\sqrt{3{,}2}\approx1{,}79\ \text{N}\cdot\text{s} \end{aligned}\]
+    \item L'angolo fra due vettori si ricava dal prodotto scalare: $\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta$.
+    \[\begin{aligned}
+    \vec v_i\cdot\vec v_f &= 8\cdot(-2)+3\cdot8=8\\
+    |\vec v_i| &= \sqrt{73}\approx8{,}54, \qquad |\vec v_f|=\sqrt{68}\approx8{,}25\\
+    \cos\theta &= \dfrac{8}{8{,}54\cdot8{,}25}\approx0{,}114 \;\Rightarrow\; \theta\approx83{,}5^\circ
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -69,17 +73,20 @@ Un corpo di massa \(2 \, \text{kg}\) riceve una forza variabile nel tempo descri
     \item Calcola la variazione di velocità del corpo.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item L'impulso è uguale all'area sotto il grafico \(F(t)\): un triangolo isoscele di base \(0{,}4 \, \text{s}\) e altezza \(10 \, \text{N}\):
-        \[
-            J = \frac{1}{2} \cdot 0{,}4 \cdot 10 = 2 \, \text{N·s}.
-        \]
-        \item Per il teorema impulso-quantità di moto:
-        \[
-            \Delta v = \frac{J}{m} = \frac{2}{2} = 1 \, \text{m/s}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $J=2\ \text{N}\cdot\text{s}$
+    \item $\Delta v=1\ \text{m/s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'impulso}: l'impulso di una forza, $\vec J=\vec F_{\text{med}}\,\Delta t$, è uguale alla variazione della quantità di moto del corpo, $\vec J=\Delta\vec p=m\,\Delta\vec v$.
+\begin{enumerate}
+    \item Se la forza varia nel tempo, l'impulso è l'\textbf{area sotto il grafico} $F(t)$. Qui il grafico è un triangolo di base $0{,}4\ \text{s}$ e altezza $10\ \text{N}$.
+    \[\begin{aligned} J &= \dfrac12\cdot0{,}4\cdot10=2\ \text{N}\cdot\text{s} \end{aligned}\]
+    Equivale a una forza media di $5\ \text{N}$ (metà del picco) applicata per $0{,}4\ \text{s}$.
+    \item \[\begin{aligned} \Delta v &= \dfrac Jm=\dfrac22=1\ \text{m/s} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -91,25 +98,24 @@ Una pallina di massa \(0{,}05 \, \text{kg}\) colpisce una parete liscia con velo
     \item Determina la forza media esercitata dalla parete se il contatto dura \(0{,}01 \, \text{s}\).
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Prendiamo \(x\) perpendicolare alla parete (verso di incidenza) e \(y\) parallela.
-        La componente tangenziale è invariata; la componente normale si inverte:
-        \[
-            v_x^{(i)} = v\cos30^\circ = 10 \cdot \tfrac{\sqrt{3}}{2} = 5\sqrt{3} \, \text{m/s},
-            \qquad v_y^{(i)} = v\sin30^\circ = 5 \, \text{m/s}.
-        \]
-        \[
-            \Delta v_x = -2v\cos30^\circ = -10\sqrt{3} \, \text{m/s}, \qquad \Delta v_y = 0.
-        \]
-        \[
-            |\Delta\vec{p}| = m \cdot 2v\cos30^\circ = 0{,}05 \cdot 10\sqrt{3} = 0{,}5\sqrt{3} \approx 0{,}866 \, \text{N·s}.
-        \]
-        \item Forza media (diretta perpendicolarmente alla parete, verso l'esterno):
-        \[
-            F = \frac{|\Delta\vec{p}|}{\Delta t} = \frac{0{,}866}{0{,}01} = 86{,}6 \, \text{N}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\Delta\vec p$ perpendicolare alla parete, uscente; $|\Delta\vec p|=0{,}5\sqrt3\approx0{,}866\ \text{N}\cdot\text{s}$
+    \item $F_{\text{med}}\approx86{,}6\ \text{N}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'impulso}: l'impulso di una forza, $\vec J=\vec F_{\text{med}}\,\Delta t$, è uguale alla variazione della quantità di moto del corpo, $\vec J=\Delta\vec p=m\,\Delta\vec v$.
+Prendo l'asse $x$ perpendicolare alla parete (verso la parete) e $y$ parallelo. La parete è liscia: non può esercitare forze parallele a sé, quindi la componente $y$ della velocità non cambia; essendo l'urto elastico, la componente $x$ si inverte.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v_x &= 10\cos30^\circ=5\sqrt3\ \text{m/s}, \qquad v_y=10\sin30^\circ=5\ \text{m/s}\\
+    \Delta v_x &= (-5\sqrt3)-5\sqrt3=-10\sqrt3\ \text{m/s}, \qquad \Delta v_y=0 && \textcolor{gray}{\text{solo la componente normale cambia}}\\
+    |\Delta\vec p| &= m\,|\Delta v_x|=0{,}05\cdot10\sqrt3\approx0{,}866\ \text{N}\cdot\text{s}
+    \end{aligned}\]
+    \item \[\begin{aligned} F_{\text{med}} &= \dfrac{|\Delta\vec p|}{\Delta t}=\dfrac{0{,}866}{0{,}01}\approx86{,}6\ \text{N} \end{aligned}\]
+    La forza è diretta perpendicolarmente alla parete, verso l'esterno.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -121,25 +127,30 @@ Un blocco di massa \(m = 1 \, \text{kg}\) scivola su un piano orizzontale con ve
     \item Determina il tempo necessario al blocco per fermarsi dopo la fase di impulso.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Nella fase di impulso \(\vec{J} = -F\Delta t\) (opposto al moto):
-        \[
-            \Delta v = -\frac{F \Delta t}{m} = -\frac{6 \cdot 0{,}3}{1} = -1{,}8 \, \text{m/s}.
-        \]
-        La velocità dopo l'impulso:
-        \[
-            v_1 = 5 - 1{,}8 = 3{,}2 \, \text{m/s}.
-        \]
-        \item Decelerazione per attrito:
-        \[
-            a = -\mu g = -0{,}2 \cdot 9{,}81 = -1{,}962 \, \text{m/s}^2.
-        \]
-        Tempo per fermarsi:
-        \[
-            t = \frac{v_1}{|a|} = \frac{3{,}2}{1{,}962} \approx 1{,}63 \, \text{s}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_1=3{,}2\ \text{m/s}$
+    \item $t\approx1{,}63\ \text{s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'impulso}: l'impulso di una forza, $\vec J=\vec F_{\text{med}}\,\Delta t$, è uguale alla variazione della quantità di moto del corpo, $\vec J=\Delta\vec p=m\,\Delta\vec v$.
+Nei primi $0{,}4\ \text{s}$ il blocco scivola senza forze orizzontali e mantiene $5\ \text{m/s}$.
+\begin{enumerate}
+    \item La forza di $6\ \text{N}$ è opposta al moto, quindi il suo impulso è negativo.
+    \[\begin{aligned}
+    J &= -F\,\Delta t=-6\cdot0{,}3=-1{,}8\ \text{N}\cdot\text{s}\\
+    \Delta v &= \dfrac Jm=-1{,}8\ \text{m/s}\\
+    v_1 &= 5-1{,}8=3{,}2\ \text{m/s}
+    \end{aligned}\]
+    \item Sul tratto scabro agisce l'attrito $f=\mu mg$, che decelera il blocco con $a=-\mu g$ costante.
+    \[\begin{aligned}
+    a &= -0{,}2\cdot9{,}81=-1{,}962\ \text{m/s}^2\\
+    0 &= v_1+a\,t && \textcolor{gray}{\text{il blocco si ferma}}\\
+    t &= \dfrac{3{,}2}{1{,}962}\approx1{,}63\ \text{s}
+    \end{aligned}\]
+    Lo stesso risultato si ottiene con l'impulso: $\mu mg\,t=m\,v_1$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -151,17 +162,22 @@ Un pallone da calcio di massa \(m = 0{,}45 \, \text{kg}\) è inizialmente fermo.
     \item Qual è la velocità finale del pallone subito dopo il calcio?
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Impulso ricevuto:
-        \[
-            J = F \cdot \Delta t = 120 \cdot 0{,}05 = 6 \, \text{N·s}.
-        \]
-        \item Poiché il pallone era fermo, \(\Delta p = J\):
-        \[
-            v_f = \frac{J}{m} = \frac{6}{0{,}45} \approx 13{,}3 \, \text{m/s}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $J=6\ \text{N}\cdot\text{s}$
+    \item $v_f\approx13{,}3\ \text{m/s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'impulso}: l'impulso di una forza, $\vec J=\vec F_{\text{med}}\,\Delta t$, è uguale alla variazione della quantità di moto del corpo, $\vec J=\Delta\vec p=m\,\Delta\vec v$.
+\begin{enumerate}
+    \item \[\begin{aligned} J &= F\,\Delta t=120\cdot0{,}05=6\ \text{N}\cdot\text{s} \end{aligned}\]
+    \item Il pallone è fermo all'inizio, quindi tutta la quantità di moto finale viene dall'impulso.
+    \[\begin{aligned}
+    m\,v_f-0 &= J\\
+    v_f &= \dfrac{6}{0{,}45}\approx13{,}3\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -175,27 +191,29 @@ Una pallina di massa \(m_1 = 4 \, \text{kg}\) si muove con velocità \(v_{1i} = 
     \item Calcola l'energia cinetica del sistema prima e dopo l'urto e verifica la conservazione.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Formule per urto elastico 1D:
-        \[
-            v_{1f} = \frac{m_1 - m_2}{m_1 + m_2}v_{1i} + \frac{2m_2}{m_1+m_2}v_{2i}
-            = \frac{-2}{10}(6) + \frac{12}{10}(-4) = -1{,}2 - 4{,}8 = -6 \, \text{m/s}.
-        \]
-        \[
-            v_{2f} = \frac{2m_1}{m_1+m_2}v_{1i} + \frac{m_2 - m_1}{m_1+m_2}v_{2i}
-            = \frac{8}{10}(6) + \frac{2}{10}(-4) = 4{,}8 - 0{,}8 = 4 \, \text{m/s}.
-        \]
-        \item Energia cinetica prima:
-        \[
-            E_{ki} = \tfrac{1}{2}(4)(6^2) + \tfrac{1}{2}(6)(4^2) = 72 + 48 = 120 \, \text{J}.
-        \]
-        Energia cinetica dopo:
-        \[
-            E_{kf} = \tfrac{1}{2}(4)(6^2) + \tfrac{1}{2}(6)(4^2) = 72 + 48 = 120 \, \text{J}.
-        \]
-        L'energia cinetica si conserva: \(E_{ki} = E_{kf} = 120 \, \text{J}\). \checkmark
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_{1f}=-6\ \text{m/s}$ (verso sinistra), \ $v_{2f}=+4\ \text{m/s}$ (verso destra)
+    \item $E_{k,i}=E_{k,f}=120\ \text{J}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+Nell'urto \textbf{elastico} si conserva anche l'energia cinetica. In una dimensione le due leggi danno
+\[ v_{1f}=\dfrac{m_1-m_2}{m_1+m_2}v_{1i}+\dfrac{2m_2}{m_1+m_2}v_{2i}, \qquad v_{2f}=\dfrac{2m_1}{m_1+m_2}v_{1i}+\dfrac{m_2-m_1}{m_1+m_2}v_{2i}. \]
+Verso positivo a destra: $v_{1i}=+6\ \text{m/s}$, $v_{2i}=-4\ \text{m/s}$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v_{1f} &= \dfrac{4-6}{10}\cdot6+\dfrac{2\cdot6}{10}\cdot(-4)=-1{,}2-4{,}8=-6\ \text{m/s}\\
+    v_{2f} &= \dfrac{2\cdot4}{10}\cdot6+\dfrac{6-4}{10}\cdot(-4)=4{,}8-0{,}8=4\ \text{m/s}
+    \end{aligned}\]
+    Controllo con la quantità di moto: prima $4\cdot6+6\cdot(-4)=0$, dopo $4\cdot(-6)+6\cdot4=0$. \checkmark
+    \item \[\begin{aligned}
+    E_{k,i} &= \dfrac12\cdot4\cdot6^2+\dfrac12\cdot6\cdot4^2=72+48=120\ \text{J}\\
+    E_{k,f} &= \dfrac12\cdot4\cdot(-6)^2+\dfrac12\cdot6\cdot4^2=72+48=120\ \text{J}
+    \end{aligned}\]
+    Le due palline si sono semplicemente scambiate i moduli delle velocità invertendo il verso: succede perché la quantità di moto totale è nulla.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -207,21 +225,27 @@ Due carrelli su un binario privo d'attrito hanno masse \(m_1 = 0{,}8 \, \text{kg
     \item Verifica la conservazione dell'energia cinetica.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Poniamo positivo verso destra, quindi \(v_{2i} = -1 \, \text{m/s}\):
-        \[
-            v_{1f} = \frac{m_1 - m_2}{m_1+m_2}v_{1i} + \frac{2m_2}{m_1+m_2}v_{2i}
-            = \frac{-0{,}4}{2}(3) + \frac{2{,}4}{2}(-1) = -0{,}6 - 1{,}2 = -1{,}8 \, \text{m/s}.
-        \]
-        \[
-            v_{2f} = \frac{2m_1}{m_1+m_2}v_{1i} + \frac{m_2-m_1}{m_1+m_2}v_{2i}
-            = \frac{1{,}6}{2}(3) + \frac{0{,}4}{2}(-1) = 2{,}4 - 0{,}2 = 2{,}2 \, \text{m/s}.
-        \]
-        \item Energia cinetica prima: \(E_{ki} = \tfrac{1}{2}(0{,}8)(9) + \tfrac{1}{2}(1{,}2)(1) = 3{,}6 + 0{,}6 = 4{,}2 \, \text{J}\).
-
-        Energia cinetica dopo: \(E_{kf} = \tfrac{1}{2}(0{,}8)(3{,}24) + \tfrac{1}{2}(1{,}2)(4{,}84) = 1{,}296 + 2{,}904 = 4{,}2 \, \text{J}\). \checkmark
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_{1f}=-1{,}8\ \text{m/s}$ (verso sinistra), \ $v_{2f}=+2{,}2\ \text{m/s}$ (verso destra)
+    \item $E_{k,i}=E_{k,f}=4{,}2\ \text{J}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+Nell'urto \textbf{elastico} si conserva anche l'energia cinetica. In una dimensione le due leggi danno
+\[ v_{1f}=\dfrac{m_1-m_2}{m_1+m_2}v_{1i}+\dfrac{2m_2}{m_1+m_2}v_{2i}, \qquad v_{2f}=\dfrac{2m_1}{m_1+m_2}v_{1i}+\dfrac{m_2-m_1}{m_1+m_2}v_{2i}. \]
+Verso positivo a destra: $v_{1i}=+3\ \text{m/s}$, $v_{2i}=-1\ \text{m/s}$; $m_1+m_2=2\ \text{kg}$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v_{1f} &= \dfrac{0{,}8-1{,}2}{2}\cdot3+\dfrac{2\cdot1{,}2}{2}\cdot(-1)=-0{,}6-1{,}2=-1{,}8\ \text{m/s}\\
+    v_{2f} &= \dfrac{2\cdot0{,}8}{2}\cdot3+\dfrac{1{,}2-0{,}8}{2}\cdot(-1)=2{,}4-0{,}2=2{,}2\ \text{m/s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    E_{k,i} &= \dfrac12\cdot0{,}8\cdot9+\dfrac12\cdot1{,}2\cdot1=3{,}6+0{,}6=4{,}2\ \text{J}\\
+    E_{k,f} &= \dfrac12\cdot0{,}8\cdot3{,}24+\dfrac12\cdot1{,}2\cdot4{,}84=1{,}296+2{,}904=4{,}2\ \text{J}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -233,18 +257,28 @@ Un corpo di massa \(m_1 = 1 \, \text{kg}\) si muove a \(5 \, \text{m/s}\) e urta
     \item La velocità finale di \(m_2\).
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Se \(v_{1f} = 0\), dalla formula delle velocità finali elastiche:
-        \[
-            v_{1f} = \frac{m_1 - m_2}{m_1 + m_2} v_{1i} = 0 \implies m_1 = m_2.
-        \]
-        Quindi \(m_2 = 1 \, \text{kg}\).
-        \item Dalla conservazione della quantità di moto:
-        \[
-            m_1 v_{1i} = m_2 v_{2f} \implies v_{2f} = \frac{m_1}{m_2} v_{1i} = 5 \, \text{m/s}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $m_2=1\ \text{kg}$
+    \item $v_{2f}=5\ \text{m/s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+Nell'urto \textbf{elastico} si conserva anche l'energia cinetica. In una dimensione le due leggi danno
+\[ v_{1f}=\dfrac{m_1-m_2}{m_1+m_2}v_{1i}+\dfrac{2m_2}{m_1+m_2}v_{2i}, \qquad v_{2f}=\dfrac{2m_1}{m_1+m_2}v_{1i}+\dfrac{m_2-m_1}{m_1+m_2}v_{2i}. \]
+\begin{enumerate}
+    \item Il secondo corpo è fermo ($v_{2i}=0$), quindi nella formula di $v_{1f}$ resta solo il primo termine:
+    \[\begin{aligned}
+    v_{1f} &= \dfrac{m_1-m_2}{m_1+m_2}\,v_{1i}=0 && \textcolor{gray}{\text{impongo che il primo si fermi}}\\
+    m_1-m_2 &= 0 \;\Rightarrow\; m_2=m_1=1\ \text{kg}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    m_1v_{1i} &= m_2v_{2f} && \textcolor{gray}{\text{conservazione di $p$, con $v_{1f}=0$}}\\
+    v_{2f} &= \dfrac{1\cdot5}{1}=5\ \text{m/s}
+    \end{aligned}\]
+    Con masse uguali le velocità si scambiano (come nelle bocce o nel pendolo di Newton).
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -255,18 +289,22 @@ Tre sfere identiche su un piano privo d'attrito sono disposte in fila. La prima 
     \item Determina la velocità di ciascuna sfera dopo tutti gli urti.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Per due sfere identiche in urto elastico \(1\)D, il corpo che si muove si ferma e l'altro parte con la stessa velocità (scambio completo).
-
-        \textbf{Primo urto} (sfera~1 colpisce sfera~2):
-        sfera~1 \(\to 0\), sfera~2 \(\to 6 \, \text{m/s}\).
-
-        \textbf{Secondo urto} (sfera~2 colpisce sfera~3):
-        sfera~2 \(\to 0\), sfera~3 \(\to 6 \, \text{m/s}\).
-
-        \textbf{Risultato finale}: sfera~1 e sfera~2 ferme; sfera~3 si muove a \(6 \, \text{m/s}\).
-    \end{enumerate}
+Sfere 1 e 2 ferme; sfera 3 a $6\ \text{m/s}$.
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+Nell'urto \textbf{elastico} si conserva anche l'energia cinetica. In una dimensione le due leggi danno
+\[ v_{1f}=\dfrac{m_1-m_2}{m_1+m_2}v_{1i}+\dfrac{2m_2}{m_1+m_2}v_{2i}, \qquad v_{2f}=\dfrac{2m_1}{m_1+m_2}v_{1i}+\dfrac{m_2-m_1}{m_1+m_2}v_{2i}. \]
+Per due masse \textbf{uguali}, con il bersaglio fermo, le formule danno
+\[\begin{aligned}
+v_{1f} &= \dfrac{m-m}{2m}\,v=0, \qquad v_{2f}=\dfrac{2m}{2m}\,v=v && \textcolor{gray}{\text{le velocità si scambiano}}
+\end{aligned}\]
+\begin{itemize}
+    \item \textbf{Primo urto} (1 contro 2): la sfera 1 si ferma, la 2 parte a $6\ \text{m/s}$.
+    \item \textbf{Secondo urto} (2 contro 3): la sfera 2 si ferma, la 3 parte a $6\ \text{m/s}$.
+\end{itemize}
+Non ci sono altri urti: le sfere 1 e 2 sono ferme e la 3 si allontana. Quantità di moto ed energia iniziali si ritrovano tutte nella sfera 3.
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -278,27 +316,27 @@ Nel laboratorio, una particella di massa \(m\) e velocità \(v\) urta elasticame
     \item Determina le velocità e l'angolo di deviazione nel laboratorio per un urto frontale nel sistema del CM.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Velocità del CM: \(v_{CM} = v/2\).
-
-        Nel sistema CM prima dell'urto:
-        \[
-            u_1 = v - v_{CM} = \tfrac{v}{2}, \qquad u_2 = 0 - v_{CM} = -\tfrac{v}{2}.
-        \]
-        In un urto elastico 1D nel CM le velocità si invertono:
-        \[
-            u_1' = -\tfrac{v}{2}, \qquad u_2' = +\tfrac{v}{2}.
-        \]
-        \item Riportando nel laboratorio (aggiungendo \(v_{CM} = v/2\)):
-        \[
-            v_{1f} = u_1' + v_{CM} = -\tfrac{v}{2} + \tfrac{v}{2} = 0.
-        \]
-        \[
-            v_{2f} = u_2' + v_{CM} = +\tfrac{v}{2} + \tfrac{v}{2} = v.
-        \]
-        La prima particella si ferma e la seconda acquisisce tutta la velocità iniziale (deviazione \(0^\circ\), moto in avanti). Questo è coerente con il risultato dell'esercizio 2.3 per masse identiche.
-    \end{enumerate}
+\begin{enumerate}
+    \item Nel CM ($v_{CM}=v/2$): prima $u_1=+\tfrac v2$, $u_2=-\tfrac v2$; dopo $u_1'=-\tfrac v2$, $u_2'=+\tfrac v2$.
+    \item Nel laboratorio: $v_{1f}=0$, $v_{2f}=v$ nella direzione iniziale (deviazione $0^\circ$).
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel sistema del centro di massa la quantità di moto totale è nulla: le due particelle si avvicinano con velocità opposte e, in un urto elastico frontale, si allontanano con velocità invertite.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v_{CM} &= \dfrac{m\,v+m\cdot0}{2m}=\dfrac v2\\
+    u_1 &= v-v_{CM}=\dfrac v2, \qquad u_2=0-v_{CM}=-\dfrac v2 && \textcolor{gray}{\text{sottraggo $v_{CM}$}}\\
+    u_1' &= -\dfrac v2, \qquad u_2'=+\dfrac v2 && \textcolor{gray}{\text{urto frontale elastico: si invertono}}
+    \end{aligned}\]
+    \item Per tornare al laboratorio si somma di nuovo $v_{CM}$.
+    \[\begin{aligned}
+    v_{1f} &= u_1'+v_{CM}=-\dfrac v2+\dfrac v2=0\\
+    v_{2f} &= u_2'+v_{CM}=\dfrac v2+\dfrac v2=v
+    \end{aligned}\]
+    La prima particella si ferma, la seconda prosegue nella stessa direzione con velocità $v$: è lo stesso risultato dell'esercizio 2.3.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -319,24 +357,27 @@ Un vagone ferroviario di massa \(m_1 = 8000 \, \text{kg}\) viaggia con velocità
     \item Calcola la perdita di energia cinetica.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Conservazione della quantità di moto:
-        \[
-            m_1 v_1 = (m_1 + m_2) v_f \implies v_f = \frac{8000 \cdot 20}{16000} = 10 \, \text{m/s}.
-        \]
-        \item Energie cinetiche:
-        \[
-            E_{ki} = \tfrac{1}{2}(8000)(20^2) = 1{,}60 \times 10^6 \, \text{J},
-        \]
-        \[
-            E_{kf} = \tfrac{1}{2}(16000)(10^2) = 8{,}00 \times 10^5 \, \text{J}.
-        \]
-        Perdita di energia:
-        \[
-            \Delta E_k = E_{ki} - E_{kf} = 1{,}60 \times 10^6 - 8{,}00 \times 10^5 = 8{,}00 \times 10^5 \, \text{J} = 800 \, \text{kJ}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_f=10\ \text{m/s}$
+    \item $\Delta E_k=8{,}00\times10^{5}\ \text{J}=800\ \text{kJ}$ (metà dell'energia iniziale)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+Nell'urto \textbf{completamente anelastico} i corpi restano uniti e hanno la stessa velocità finale; l'energia cinetica \emph{non} si conserva (parte diventa calore e deformazione).
+\begin{enumerate}
+    \item \[\begin{aligned}
+    m_1v_1 &= (m_1+m_2)\,v_f\\
+    v_f &= \dfrac{8000\cdot20}{16\,000}=10\ \text{m/s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    E_{k,i} &= \dfrac12\cdot8000\cdot20^2=1{,}60\times10^{6}\ \text{J}\\
+    E_{k,f} &= \dfrac12\cdot16\,000\cdot10^2=8{,}00\times10^{5}\ \text{J}\\
+    \Delta E_k &= 1{,}60\times10^{6}-8{,}00\times10^{5}=8{,}00\times10^{5}\ \text{J}
+    \end{aligned}\]
+    Con due masse uguali (una ferma) si perde sempre metà dell'energia cinetica.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -348,17 +389,28 @@ Un proiettile di massa \(m_p = 0{,}02 \, \text{kg}\) si conficca in un blocco di
     \item Calcola di quanto si solleva il blocco.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Conservazione della quantità di moto nell'urto:
-        \[
-            v_f = \frac{m_p \, v_0}{m_p + M} = \frac{0{,}02 \cdot 300}{2{,}02} = \frac{6}{2{,}02} \approx 2{,}97 \, \text{m/s}.
-        \]
-        \item Conservazione dell'energia meccanica dopo l'urto (\(E_k \to E_p\)):
-        \[
-            h = \frac{v_f^2}{2g} = \frac{(2{,}97)^2}{2 \cdot 9{,}81} = \frac{8{,}82}{19{,}62} \approx 0{,}45 \, \text{m}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_f\approx2{,}97\ \text{m/s}$
+    \item $h\approx0{,}45\ \text{m}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il pendolo balistico si risolve in \textbf{due fasi} distinte:
+\begin{itemize}
+    \item l'urto, brevissimo e completamente anelastico: si conserva la \emph{quantità di moto} (non l'energia);
+    \item la salita del blocco con il proiettile: si conserva l'\emph{energia meccanica}, $\tfrac12(m+M)v^2=(m+M)gh$.
+\end{itemize}
+\begin{enumerate}
+    \item \[\begin{aligned}
+    m_pv_0 &= (m_p+M)\,v_f && \textcolor{gray}{\text{urto anelastico}}\\
+    v_f &= \dfrac{0{,}02\cdot300}{2{,}02}=\dfrac{6}{2{,}02}\approx2{,}97\ \text{m/s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    \dfrac12(m_p+M)\,v_f^2 &= (m_p+M)\,g\,h && \textcolor{gray}{\text{salita del blocco}}\\
+    h &= \dfrac{v_f^2}{2g}=\dfrac{2{,}97^2}{19{,}62}\approx0{,}45\ \text{m}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -370,29 +422,28 @@ Un proiettile di massa \(m = 0{,}01 \, \text{kg}\) e velocità \(v_0 = 200 \, \t
     \item Calcola la perdita di energia cinetica.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Conservazione del momento angolare rispetto al centro del disco:
-        \[
-            L_i = m v_0 R, \qquad L_f = I_{\text{tot}}\,\omega,
-        \]
-        \[
-            I_{\text{tot}} = \tfrac{1}{2}MR^2 + mR^2 = R^2\!\left(\tfrac{M}{2} + m\right) = (0{,}04)\left(1 + 0{,}01\right) = 0{,}0404 \, \text{kg·m}^2.
-        \]
-        \[
-            \omega = \frac{m v_0 R}{I_{\text{tot}}} = \frac{0{,}01 \cdot 200 \cdot 0{,}2}{0{,}0404} = \frac{0{,}4}{0{,}0404} \approx 9{,}9 \, \text{rad/s}.
-        \]
-        \item Energia cinetica iniziale e finale:
-        \[
-            E_{ki} = \tfrac{1}{2}m v_0^2 = \tfrac{1}{2}(0{,}01)(200)^2 = 200 \, \text{J}.
-        \]
-        \[
-            E_{kf} = \tfrac{1}{2} I_{\text{tot}}\,\omega^2 = \tfrac{1}{2}(0{,}0404)(9{,}9)^2 \approx 1{,}98 \, \text{J}.
-        \]
-        \[
-            \Delta E_k = 200 - 1{,}98 \approx 198 \, \text{J}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\omega\approx9{,}9\ \text{rad/s}$
+    \item $\Delta E_k\approx198\ \text{J}$ (il $99\%$ dell'energia iniziale)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il disco è vincolato al suo asse: il perno esercita una forza durante l'urto, quindi la quantità di moto \emph{non} si conserva. Però quella forza passa per il centro e non ha momento rispetto ad esso: si conserva il \textbf{momento angolare} rispetto al centro.
+\begin{enumerate}
+    \item Il proiettile arriva tangente al bordo, a distanza $R$ dal centro: $L_i=m\,v_0\,R$.
+    \[\begin{aligned}
+    I_{\text{tot}} &= \dfrac12MR^2+mR^2 && \textcolor{gray}{\text{disco + proiettile sul bordo}}\\
+    &= 0{,}04\cdot(1+0{,}01)=0{,}0404\ \text{kg}\cdot\text{m}^2\\
+    m\,v_0\,R &= I_{\text{tot}}\,\omega && \textcolor{gray}{\text{$L_i=L_f$}}\\
+    \omega &= \dfrac{0{,}01\cdot200\cdot0{,}2}{0{,}0404}=\dfrac{0{,}4}{0{,}0404}\approx9{,}9\ \text{rad/s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    E_{k,i} &= \dfrac12\cdot0{,}01\cdot200^2=200\ \text{J}\\
+    E_{k,f} &= \dfrac12\,I_{\text{tot}}\,\omega^2=\dfrac12\cdot0{,}0404\cdot9{,}9^2\approx1{,}98\ \text{J}\\
+    \Delta E_k &= 200-1{,}98\approx198\ \text{J}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -404,23 +455,29 @@ Due automobili di masse \(m_1 = 900 \, \text{kg}\) e \(m_2 = 1200 \, \text{kg}\)
     \item Calcola la percentuale di energia cinetica dissipata.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Conservazione della quantità di moto:
-        \[
-            v_f = \frac{m_1 v_1 + m_2 v_2}{m_1+m_2} = \frac{900 \cdot 25 + 1200 \cdot 15}{2100} = \frac{22500 + 18000}{2100} = \frac{40500}{2100} \approx 19{,}3 \, \text{m/s}.
-        \]
-        \item Energia cinetica prima e dopo:
-        \[
-            E_{ki} = \tfrac{1}{2}(900)(625) + \tfrac{1}{2}(1200)(225) = 281250 + 135000 = 416250 \, \text{J}.
-        \]
-        \[
-            E_{kf} = \tfrac{1}{2}(2100)(19{,}3)^2 \approx \tfrac{1}{2}(2100)(372{,}5) \approx 390750 \, \text{J}.
-        \]
-        \[
-            \eta = \frac{E_{ki} - E_{kf}}{E_{ki}} \times 100 \approx \frac{25500}{416250} \times 100 \approx 6{,}1\%.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_f\approx19{,}3\ \text{m/s}$
+    \item circa il $6{,}2\%$ ($\Delta E_k\approx25{,}7\ \text{kJ}$)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+Nell'urto \textbf{completamente anelastico} i corpi restano uniti e hanno la stessa velocità finale; l'energia cinetica \emph{non} si conserva (parte diventa calore e deformazione).
+Le due auto vanno nello stesso verso: entrambe le velocità sono positive.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v_f &= \dfrac{m_1v_1+m_2v_2}{m_1+m_2}=\dfrac{900\cdot25+1200\cdot15}{2100}=\dfrac{40\,500}{2100}\approx19{,}29\ \text{m/s}
+    \end{aligned}\]
+    \item Conviene non arrotondare troppo $v_f$, perché la differenza fra le energie è piccola rispetto alle energie stesse.
+    \[\begin{aligned}
+    E_{k,i} &= \dfrac12\cdot900\cdot25^2+\dfrac12\cdot1200\cdot15^2=281\,250+135\,000=416\,250\ \text{J}\\
+    E_{k,f} &= \dfrac12\cdot2100\cdot19{,}286^2\approx390\,536\ \text{J}\\
+    \Delta E_k &\approx 25\,714\ \text{J}\\
+    \dfrac{\Delta E_k}{E_{k,i}} &= \dfrac{25\,714}{416\,250}\approx0{,}062=6{,}2\%
+    \end{aligned}\]
+    La perdita è piccola perché le auto avevano velocità simili: conta solo la velocità \emph{relativa} ($10\ \text{m/s}$).
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -432,27 +489,28 @@ Un vagone di massa \(m_1 = 5000 \, \text{kg}\) in movimento a \(5 \, \text{m/s}\
     \item Calcola la perdita complessiva di energia cinetica.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item \textbf{Primo urto} (\(m_1\) su \(m_2\)):
-        \[
-            v_1 = \frac{5000 \cdot 5}{5000 + 3000} = \frac{25000}{8000} = 3{,}125 \, \text{m/s}.
-        \]
-        \textbf{Secondo urto} (\(m_1 + m_2\) su \(m_3\)):
-        \[
-            v_f = \frac{8000 \cdot 3{,}125}{8000 + 2000} = \frac{25000}{10000} = 2{,}5 \, \text{m/s}.
-        \]
-        \item Energia cinetica iniziale e finale:
-        \[
-            E_{ki} = \tfrac{1}{2}(5000)(5^2) = 62500 \, \text{J}.
-        \]
-        \[
-            E_{kf} = \tfrac{1}{2}(10000)(2{,}5^2) = 31250 \, \text{J}.
-        \]
-        \[
-            \Delta E_k = 62500 - 31250 = 31250 \, \text{J} = 31{,}25 \, \text{kJ}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_f=2{,}5\ \text{m/s}$
+    \item $\Delta E_k=31\,250\ \text{J}\approx31{,}3\ \text{kJ}$ (metà dell'energia iniziale)
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+Nell'urto \textbf{completamente anelastico} i corpi restano uniti e hanno la stessa velocità finale; l'energia cinetica \emph{non} si conserva (parte diventa calore e deformazione).
+\begin{enumerate}
+    \item Si applica la conservazione della quantità di moto a ciascun urto.
+    \[\begin{aligned}
+    v_1 &= \dfrac{5000\cdot5}{5000+3000}=3{,}125\ \text{m/s} && \textcolor{gray}{\text{primo aggancio}}\\
+    v_f &= \dfrac{8000\cdot3{,}125}{8000+2000}=2{,}5\ \text{m/s} && \textcolor{gray}{\text{secondo aggancio}}
+    \end{aligned}\]
+    Si poteva fare in un solo passaggio: la quantità di moto iniziale $25\,000\ \text{kg}\cdot\text{m/s}$ si ritrova alla fine nei $10\,000\ \text{kg}$ dei tre vagoni.
+    \item \[\begin{aligned}
+    E_{k,i} &= \dfrac12\cdot5000\cdot5^2=62\,500\ \text{J}\\
+    E_{k,f} &= \dfrac12\cdot10\,000\cdot2{,}5^2=31\,250\ \text{J}\\
+    \Delta E_k &= 62\,500-31\,250=31\,250\ \text{J}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -473,24 +531,29 @@ In una partita a biliardo, una palla di massa \(m = 100 \, \text{g}\) si muove c
     \item Calcola le velocità delle due palle dopo l'urto.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Per un urto elastico tra masse uguali, i vettori velocità finali sono \textbf{perpendicolari}. Se la prima si muove a \(30^\circ\), la seconda si muove a:
-        \[
-            \theta_2 = 30^\circ - 90^\circ = -60^\circ \quad \text{(ossia } 60^\circ \text{ sotto l'asse } x\text{)}.
-        \]
-        \item Dalla conservazione dell'energia e della quantità di moto lungo \(y\):
-        \[
-            0 = v_{1f}\sin30^\circ - v_{2f}\sin60^\circ \implies \frac{v_{1f}}{2} = \frac{v_{2f}\sqrt{3}}{2} \implies v_{1f} = v_{2f}\sqrt{3}.
-        \]
-        Conservazione dell'energia (\(m\) si semplifica):
-        \[
-            v_{1f}^2 + v_{2f}^2 = v_{1i}^2 = 16 \implies 3v_{2f}^2 + v_{2f}^2 = 16 \implies v_{2f} = 2 \, \text{m/s}.
-        \]
-        \[
-            v_{1f} = 2\sqrt{3} \approx 3{,}46 \, \text{m/s}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $\theta_2=-60^\circ$ ($60^\circ$ sotto l'asse $x$)
+    \item $v_{1f}=2\sqrt3\approx3{,}46\ \text{m/s}$, \ $v_{2f}=2\ \text{m/s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Si conservano sia la quantità di moto (vettore) sia l'energia cinetica. Con masse uguali e bersaglio fermo:
+\[\begin{aligned}
+\vec v_{1i} &= \vec v_{1f}+\vec v_{2f} && \textcolor{gray}{\text{quantità di moto, $m$ si semplifica}}\\
+v_{1i}^2 &= v_{1f}^2+v_{2f}^2 && \textcolor{gray}{\text{energia cinetica}}
+\end{aligned}\]
+La seconda relazione è il teorema di Pitagora applicato al triangolo formato dai tre vettori della prima: quindi $\vec v_{1f}\perp\vec v_{2f}$.
+\begin{enumerate}
+    \item La prima palla va a $+30^\circ$; la seconda deve formare $90^\circ$ con essa, dall'altra parte dell'asse $x$ (altrimenti la quantità di moto lungo $y$ non sarebbe nulla): $\theta_2=30^\circ-90^\circ=-60^\circ$.
+    \item \[\begin{aligned}
+    v_{1f}\sin30^\circ &= v_{2f}\sin60^\circ && \textcolor{gray}{\text{quantità di moto lungo $y$ nulla}}\\
+    v_{1f} &= \sqrt3\,v_{2f}\\
+    3v_{2f}^2+v_{2f}^2 &= 16 && \textcolor{gray}{\text{sostituisco nell'energia}}\\
+    v_{2f} &= 2\ \text{m/s}, \qquad v_{1f}=2\sqrt3\approx3{,}46\ \text{m/s}
+    \end{aligned}\]
+    Controllo lungo $x$: $2\sqrt3\cos30^\circ+2\cos60^\circ=3+1=4$. \checkmark
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -501,37 +564,27 @@ Due sfere identiche di massa \(0{,}1 \, \text{kg}\) si urtano elasticamente. La 
     \item Determina le velocità finali delle due sfere.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Sia \(v_{2f}\) il modulo della velocità finale della sfera 2, con direzione \(45^\circ\):
-        \(\vec{v}_{2f} = \frac{v_{2f}}{\sqrt{2}}(\hat{\imath}+\hat{\jmath})\).
-
-        Conservazione della quantità di moto (le masse si semplificano):
-        \[
-            v_{1fx} = 4 - \frac{v_{2f}}{\sqrt{2}}, \qquad v_{1fy} = 3 - \frac{v_{2f}}{\sqrt{2}}.
-        \]
-        Conservazione dell'energia:
-        \[
-            v_{1fx}^2 + v_{1fy}^2 + v_{2f}^2 = 4^2 + 3^2 = 25.
-        \]
-        Sostituendo:
-        \[
-            \left(4 - \frac{v_{2f}}{\sqrt{2}}\right)^2 + \left(3 - \frac{v_{2f}}{\sqrt{2}}\right)^2 + v_{2f}^2 = 25,
-        \]
-        \[
-            25 - \frac{14\,v_{2f}}{\sqrt{2}} + v_{2f}^2 + v_{2f}^2 = 25 \implies 2v_{2f}^2 = \frac{14\,v_{2f}}{\sqrt{2}},
-        \]
-        \[
-            v_{2f} = \frac{7}{\sqrt{2}} = \frac{7\sqrt{2}}{2} \approx 4{,}95 \, \text{m/s}.
-        \]
-        Le componenti della sfera 1:
-        \[
-            v_{1fx} = 4 - \tfrac{7}{2} = 0{,}5 \, \text{m/s}, \qquad v_{1fy} = 3 - \tfrac{7}{2} = -0{,}5 \, \text{m/s},
-        \]
-        \[
-            v_{1f} = \sqrt{0{,}5^2 + 0{,}5^2} = \frac{1}{\sqrt{2}} \approx 0{,}71 \, \text{m/s} \quad \text{a } -45^\circ \text{ rispetto a } x.
-        \]
-    \end{enumerate}
+$\vec v_{2f}=\tfrac72(\hat\imath+\hat\jmath)$, modulo $\tfrac{7\sqrt2}{2}\approx4{,}95\ \text{m/s}$ a $45^\circ$; \ $\vec v_{1f}=(0{,}5\,\hat\imath-0{,}5\,\hat\jmath)\ \text{m/s}$, modulo $\approx0{,}71\ \text{m/s}$ a $-45^\circ$.
 \end{solution}
+\begin{explanation}
+Le masse sono uguali e si semplificano. Chiamo $w$ il modulo di $\vec v_{2f}$: essendo a $45^\circ$, le sue componenti sono uguali, $w/\sqrt2$ ciascuna.
+\[\begin{aligned}
+v_{1fx} &= 4-\dfrac{w}{\sqrt2}, \qquad v_{1fy}=3-\dfrac{w}{\sqrt2} && \textcolor{gray}{\text{conservazione di $p$ lungo $x$ e $y$}}\\
+v_{1fx}^2+v_{1fy}^2+w^2 &= 4^2+3^2=25 && \textcolor{gray}{\text{conservazione dell'energia}}
+\end{aligned}\]
+Sostituisco e sviluppo i quadrati:
+\[\begin{aligned}
+16-\dfrac{8w}{\sqrt2}+\dfrac{w^2}{2}+9-\dfrac{6w}{\sqrt2}+\dfrac{w^2}{2}+w^2 &= 25\\
+2w^2-\dfrac{14\,w}{\sqrt2} &= 0 && \textcolor{gray}{\text{semplifico 25}}\\
+w &= \dfrac{7}{\sqrt2}=\dfrac{7\sqrt2}{2}\approx4{,}95\ \text{m/s} && \textcolor{gray}{\text{scarto $w=0$}}
+\end{aligned}\]
+Ora le componenti della prima sfera:
+\[\begin{aligned}
+\dfrac{w}{\sqrt2} &= \dfrac72\\
+v_{1fx} &= 4-3{,}5=0{,}5\ \text{m/s}, \qquad v_{1fy}=3-3{,}5=-0{,}5\ \text{m/s}\\
+v_{1f} &= \sqrt{0{,}25+0{,}25}=\dfrac{1}{\sqrt2}\approx0{,}71\ \text{m/s}
+\end{aligned}\]
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -543,31 +596,29 @@ Una pallina di massa \(m\) si muove orizzontalmente con \(v = 6 \, \text{m/s}\) 
     \item Calcola la variazione vettoriale della quantità di moto.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item La normale alla parete è orientata a \(45^\circ\) rispetto all'orizzontale.
-        Decomponiamo \(\vec{v}_i = (6,\,0)\) nelle componenti normale (\(\hat{n}\)) e tangenziale (\(\hat{t}\)):
-        \[
-            \hat{n} = (-\tfrac{1}{\sqrt{2}},\,\tfrac{1}{\sqrt{2}}), \qquad \hat{t} = (\tfrac{1}{\sqrt{2}},\,\tfrac{1}{\sqrt{2}}).
-        \]
-        \[
-            v_n = (\vec{v}_i \cdot \hat{n}) = -\frac{6}{\sqrt{2}} = -3\sqrt{2}, \qquad v_t = (\vec{v}_i \cdot \hat{t}) = \frac{6}{\sqrt{2}} = 3\sqrt{2}.
-        \]
-        Nell'urto elastico la componente normale si inverte, quella tangenziale è invariata:
-        \[
-            \vec{v}_f = v_t\,\hat{t} - v_n\,\hat{n}
-            = 3\sqrt{2}\,(\tfrac{1}{\sqrt{2}},\tfrac{1}{\sqrt{2}}) + 3\sqrt{2}\,(-\tfrac{1}{\sqrt{2}},\tfrac{1}{\sqrt{2}})
-            = (3,3) + (-3,3) = (0,6).
-        \]
-        La pallina rimbalza \textbf{verticalmente} verso l'alto con \(|\vec{v}_f| = 6 \, \text{m/s}\). \checkmark
-        \item
-        \[
-            \Delta\vec{p} = m(\vec{v}_f - \vec{v}_i) = m\bigl((0-6),\,(6-0)\bigr) = m(-6,\,6).
-        \]
-        \[
-            |\Delta\vec{p}| = m\sqrt{36+36} = 6m\sqrt{2} \, \text{N·s}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item La pallina rimbalza in verticale con $|\vec v_f|=6\ \text{m/s}$ (deviata di $90^\circ$).
+    \item $\Delta\vec p=m\,(-6;\ 6)$, \ $|\Delta\vec p|=6\sqrt2\,m\ \text{N}\cdot\text{s}$, perpendicolare alla parete.
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+La parete è liscia: esercita solo una forza perpendicolare a sé stessa. Quindi la componente della velocità \textbf{parallela} alla parete non cambia; essendo l'urto elastico, quella \textbf{perpendicolare} si inverte (come la luce in uno specchio).
+\begin{enumerate}
+    \item Scompongo $\vec v_i=(6;\,0)$ lungo la normale $\hat n$ e la tangente $\hat t$ alla parete, entrambe a $45^\circ$ dagli assi.
+    \[\begin{aligned}
+    \hat n &= \left(-\dfrac{1}{\sqrt2};\ \dfrac{1}{\sqrt2}\right), \qquad \hat t=\left(\dfrac{1}{\sqrt2};\ \dfrac{1}{\sqrt2}\right)\\
+    v_n &= \vec v_i\cdot\hat n=-3\sqrt2, \qquad v_t=\vec v_i\cdot\hat t=3\sqrt2 && \textcolor{gray}{\text{componenti}}\\
+    \vec v_f &= v_t\,\hat t-v_n\,\hat n && \textcolor{gray}{\text{inverto solo la normale}}\\
+    &= (3;\,3)+(-3;\,3)=(0;\,6)
+    \end{aligned}\]
+    La pallina esce verticale, con lo stesso modulo $6\ \text{m/s}$: angolo di incidenza e di riflessione sono entrambi $45^\circ$.
+    \item \[\begin{aligned}
+    \Delta\vec p &= m\,(\vec v_f-\vec v_i)=m\,(0-6;\ 6-0)=m\,(-6;\ 6)\\
+    |\Delta\vec p| &= m\sqrt{36+36}=6\sqrt2\,m
+    \end{aligned}\]
+    $\Delta\vec p$ è parallelo a $\hat n$: come deve essere, la parete agisce solo in direzione normale.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -579,30 +630,28 @@ Una palla da biliardo di massa \(m\) si muove con \(v_i = 4 \, \text{m/s}\) lung
     \item Verifica la conservazione dell'energia.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Conservazione della quantità di moto (le masse si semplificano):
-        \[
-            \vec{v}_{2f} = \vec{v}_{1i} - \vec{v}_{1f}
-            = (4,\,0) - (2{,}4\cos37^\circ,\;2{,}4\sin37^\circ)
-            = (4 - 1{,}92,\;0 - 1{,}44)
-            = (2{,}08,\;-1{,}44) \, \text{m/s}.
-        \]
-        \[
-            v_{2f} = \sqrt{2{,}08^2 + 1{,}44^2} = \sqrt{4{,}326 + 2{,}074} = \sqrt{6{,}4} \approx 2{,}53 \, \text{m/s}.
-        \]
-        \[
-            \theta_2 = \arctan\!\left(\frac{-1{,}44}{2{,}08}\right) \approx -34{,}7^\circ \text{ rispetto a } x.
-        \]
-        \item Verifica dell'energia:
-        \[
-            E_{ki} = \tfrac{1}{2}m(4^2) = 8m \, \text{J}.
-        \]
-        \[
-            E_{kf} = \tfrac{1}{2}m(2{,}4^2 + 2{,}53^2) = \tfrac{1}{2}m(5{,}76 + 6{,}40) = 6{,}08m \, \text{J}.
-        \]
-        Poiché \(E_{kf} < E_{ki}\), l'urto è \textbf{anelastico}: energia dissipata \(\approx 1{,}92m \, \text{J}\).
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_{2f}\approx2{,}53\ \text{m/s}$ a $-34{,}7^\circ$ ($34{,}7^\circ$ sotto l'asse $x$)
+    \item L'energia \textbf{non} si conserva: $E_{k,f}\approx6{,}08\,m$ contro $E_{k,i}=8\,m$; l'urto è anelastico.
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+\begin{enumerate}
+    \item Con masse uguali la conservazione della quantità di moto diventa $\vec v_{1i}=\vec v_{1f}+\vec v_{2f}$.
+    \[\begin{aligned}
+    \vec v_{1f} &= (2{,}4\cos37^\circ;\ 2{,}4\sin37^\circ)\approx(1{,}92;\ 1{,}44)\\
+    \vec v_{2f} &= \vec v_{1i}-\vec v_{1f}=(4-1{,}92;\ 0-1{,}44)=(2{,}08;\ -1{,}44)\ \text{m/s}\\
+    v_{2f} &= \sqrt{2{,}08^2+1{,}44^2}=\sqrt{6{,}40}\approx2{,}53\ \text{m/s}\\
+    \theta_2 &= \arctan\dfrac{-1{,}44}{2{,}08}\approx-34{,}7^\circ
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    E_{k,i} &= \dfrac12m\cdot4^2=8\,m\\
+    E_{k,f} &= \dfrac12m\,(2{,}4^2+2{,}53^2)=\dfrac12m\,(5{,}76+6{,}40)\approx6{,}08\,m
+    \end{aligned}\]
+    Circa il $24\%$ dell'energia cinetica è andato perso: l'urto è anelastico. Lo si poteva prevedere: in un urto elastico fra masse uguali le velocità finali sarebbero perpendicolari, mentre qui formano $37^\circ+34{,}7^\circ\approx72^\circ$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -610,25 +659,25 @@ Una palla da biliardo di massa \(m\) si muove con \(v_i = 4 \, \text{m/s}\) lung
 \begin{question}[ID=4.5, subtitle={Angoli di diffusione nel sistema del laboratorio}, tags={urti nel piano, angolo di diffusione}, difficulty=difficile]
 Nel sistema del centro di massa (CM), due particelle identiche si urtano elasticamente con angolo di scattering di \(90^\circ\). Determina le velocità e gli angoli di diffusione nel sistema del laboratorio.
 \begin{solution}
-    Velocità del CM: \(v_{CM} = v/2\) (dove \(v\) è la velocità della particella incidente nel lab).
-
-    Nel CM, prima dell'urto:
-    \[
-        u_1 = v/2 \text{ (destra)}, \qquad u_2 = v/2 \text{ (sinistra)}.
-    \]
-    Dopo uno scattering di \(90^\circ\) nel CM, le particelle si muovono perpendicolarmente alla direzione iniziale:
-    \[
-        \vec{u}_1' = +\tfrac{v}{2}\,\hat{\jmath}, \qquad \vec{u}_2' = -\tfrac{v}{2}\,\hat{\jmath}.
-    \]
-    Riportando nel laboratorio (aggiungendo \(v_{CM}\,\hat{\imath}\)):
-    \[
-        \vec{v}_{1f} = \left(\tfrac{v}{2},\,+\tfrac{v}{2}\right), \quad |\vec{v}_{1f}| = \frac{v}{\sqrt{2}}, \quad \theta_1 = +45^\circ.
-    \]
-    \[
-        \vec{v}_{2f} = \left(\tfrac{v}{2},\,-\tfrac{v}{2}\right), \quad |\vec{v}_{2f}| = \frac{v}{\sqrt{2}}, \quad \theta_2 = -45^\circ.
-    \]
-    Entrambe le particelle si disperdono a \(\pm 45^\circ\) con velocità \(v/\sqrt{2}\).
+Entrambe con velocità $\dfrac{v}{\sqrt2}$, deviate di $+45^\circ$ e $-45^\circ$ rispetto alla direzione iniziale (e quindi a $90^\circ$ fra loro).
 \end{solution}
+\begin{explanation}
+Chiamo $v$ la velocità della particella incidente nel laboratorio (la seconda è ferma).
+\[\begin{aligned}
+v_{CM} &= \dfrac v2\\
+\vec u_1 &= +\dfrac v2\,\hat\imath, \qquad \vec u_2=-\dfrac v2\,\hat\imath && \textcolor{gray}{\text{nel CM, prima dell'urto}}
+\end{aligned}\]
+Nel CM un urto elastico ruota le velocità senza cambiarne il modulo. Con uno scattering di $90^\circ$ le particelle escono perpendicolari alla direzione iniziale:
+\[\begin{aligned}
+\vec u_1' &= +\dfrac v2\,\hat\jmath, \qquad \vec u_2'=-\dfrac v2\,\hat\jmath
+\end{aligned}\]
+Nel laboratorio si aggiunge $v_{CM}\,\hat\imath$:
+\[\begin{aligned}
+\vec v_{1f} &= \left(\dfrac v2;\ \dfrac v2\right) && \textcolor{gray}{\text{modulo $\dfrac{v}{\sqrt2}$, angolo $+45^\circ$}}\\
+\vec v_{2f} &= \left(\dfrac v2;\ -\dfrac v2\right) && \textcolor{gray}{\text{modulo $\dfrac{v}{\sqrt2}$, angolo $-45^\circ$}}
+\end{aligned}\]
+Le direzioni finali sono perpendicolari, come previsto per un urto elastico fra masse uguali con bersaglio fermo; gli angoli nel laboratorio sono la metà di quello nel CM.
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -641,17 +690,19 @@ Il blocco di un pendolo balistico ha massa \(M = 3{,}9 \, \text{kg}\). Un proiet
     \item Di quanto si alza il pendolo balistico a seguito dell'urto?
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item \textbf{Fase 1 — urto anelastico} (conservazione della quantità di moto):
-        \[
-            v_f = \frac{m\, v_0}{m + M} = \frac{0{,}01 \cdot 830}{3{,}91} = \frac{8{,}3}{3{,}91} \approx 2{,}12 \, \text{m/s}.
-        \]
-        \textbf{Fase 2 — moto del pendolo} (conservazione dell'energia meccanica):
-        \[
-            h = \frac{v_f^2}{2g} = \frac{(2{,}12)^2}{2 \cdot 9{,}81} = \frac{4{,}49}{19{,}62} \approx 0{,}229 \, \text{m} \approx 23 \, \text{cm}.
-        \]
-    \end{enumerate}
+$h\approx0{,}23\ \text{m}=23\ \text{cm}$
 \end{solution}
+\begin{explanation}
+Il pendolo balistico si risolve in \textbf{due fasi} distinte:
+\begin{itemize}
+    \item l'urto, brevissimo e completamente anelastico: si conserva la \emph{quantità di moto} (non l'energia);
+    \item la salita del blocco con il proiettile: si conserva l'\emph{energia meccanica}, $\tfrac12(m+M)v^2=(m+M)gh$.
+\end{itemize}
+\[\begin{aligned}
+v_f &= \dfrac{m\,v_0}{m+M}=\dfrac{0{,}01\cdot830}{3{,}91}\approx2{,}12\ \text{m/s} && \textcolor{gray}{\text{urto}}\\
+h &= \dfrac{v_f^2}{2g}=\dfrac{2{,}12^2}{19{,}62}\approx0{,}23\ \text{m} && \textcolor{gray}{\text{salita}}
+\end{aligned}\]
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -663,17 +714,29 @@ Un proiettile di massa \(m_p = 0{,}02 \, \text{kg}\) penetra in un blocco di mas
     \item Determina la velocità iniziale del proiettile.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Conservazione dell'energia meccanica dopo l'urto:
-        \[
-            v_f = \sqrt{2gh} = \sqrt{2 \cdot 9{,}81 \cdot 0{,}05} = \sqrt{0{,}981} \approx 0{,}990 \, \text{m/s}.
-        \]
-        \item Conservazione della quantità di moto nell'urto:
-        \[
-            v_0 = \frac{(m_p + M)\,v_f}{m_p} = \frac{4{,}02 \cdot 0{,}990}{0{,}02} \approx 199 \, \text{m/s}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_f\approx0{,}990\ \text{m/s}$
+    \item $v_0\approx199\ \text{m/s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il pendolo balistico si risolve in \textbf{due fasi} distinte:
+\begin{itemize}
+    \item l'urto, brevissimo e completamente anelastico: si conserva la \emph{quantità di moto} (non l'energia);
+    \item la salita del blocco con il proiettile: si conserva l'\emph{energia meccanica}, $\tfrac12(m+M)v^2=(m+M)gh$.
+\end{itemize}
+Qui si procede al contrario: dall'altezza si risale alla velocità dopo l'urto, e da questa a quella del proiettile.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    \dfrac12v_f^2 &= g\,h && \textcolor{gray}{\text{salita, massa semplificata}}\\
+    v_f &= \sqrt{2gh}=\sqrt{2\cdot9{,}81\cdot0{,}05}\approx0{,}990\ \text{m/s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    m_pv_0 &= (m_p+M)\,v_f && \textcolor{gray}{\text{urto}}\\
+    v_0 &= \dfrac{4{,}02\cdot0{,}990}{0{,}02}\approx199\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -685,31 +748,32 @@ Un proiettile di massa \(m = 10 \, \text{g}\) viene sparato contro un blocco di 
     \item Determina la percentuale di energia meccanica dissipata nell'urto.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Altezza raggiunta dal pendolo:
-        \[
-            h = l(1-\cos\theta) = 1{,}5\,(1-\cos20^\circ) = 1{,}5 \cdot 0{,}0603 \approx 0{,}0905 \, \text{m}.
-        \]
-        Velocità del sistema dopo l'urto:
-        \[
-            v_f = \sqrt{2gh} = \sqrt{2 \cdot 9{,}81 \cdot 0{,}0905} \approx 1{,}332 \, \text{m/s}.
-        \]
-        Velocità del proiettile (conservazione quantità di moto):
-        \[
-            v_0 = \frac{(m+M)\,v_f}{m} = \frac{2{,}01 \cdot 1{,}332}{0{,}01} \approx 268 \, \text{m/s}.
-        \]
-        \item Energia cinetica iniziale (solo proiettile) e finale (sistema):
-        \[
-            E_{ki} = \tfrac{1}{2}(0{,}01)(268^2) \approx 358 \, \text{J}.
-        \]
-        \[
-            E_{kf} = \tfrac{1}{2}(2{,}01)(1{,}332^2) \approx 1{,}78 \, \text{J}.
-        \]
-        \[
-            \eta = \frac{E_{ki} - E_{kf}}{E_{ki}} \times 100 \approx \frac{356{,}2}{358} \times 100 \approx 99{,}5\%.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $v_0\approx268\ \text{m/s}$
+    \item circa il $99{,}5\%$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il pendolo balistico si risolve in \textbf{due fasi} distinte:
+\begin{itemize}
+    \item l'urto, brevissimo e completamente anelastico: si conserva la \emph{quantità di moto} (non l'energia);
+    \item la salita del blocco con il proiettile: si conserva l'\emph{energia meccanica}, $\tfrac12(m+M)v^2=(m+M)gh$.
+\end{itemize}
+\begin{enumerate}
+    \item Quando il filo forma un angolo $\theta$ con la verticale, il blocco è salito di $h=l-l\cos\theta$.
+    \[\begin{aligned}
+    h &= l\,(1-\cos20^\circ)=1{,}5\cdot0{,}0603\approx0{,}0905\ \text{m}\\
+    v_f &= \sqrt{2gh}=\sqrt{2\cdot9{,}81\cdot0{,}0905}\approx1{,}332\ \text{m/s} && \textcolor{gray}{\text{salita}}\\
+    v_0 &= \dfrac{(m+M)\,v_f}{m}=\dfrac{2{,}01\cdot1{,}332}{0{,}01}\approx268\ \text{m/s} && \textcolor{gray}{\text{urto}}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    E_{k,i} &= \dfrac12\cdot0{,}01\cdot268^2\approx358\ \text{J}\\
+    E_{k,f} &= \dfrac12\cdot2{,}01\cdot1{,}332^2\approx1{,}78\ \text{J}\\
+    \dfrac{E_{k,i}-E_{k,f}}{E_{k,i}} &\approx \dfrac{356}{358}\approx99{,}5\%
+    \end{aligned}\]
+    In generale la frazione conservata è $\dfrac{m}{m+M}=\dfrac{0{,}01}{2{,}01}\approx0{,}5\%$: quasi tutta l'energia del proiettile si dissipa nell'urto.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -721,26 +785,27 @@ Utilizzando i dati dell'esercizio 5.3 (\(m = 0{,}01 \, \text{kg}\), \(M = 2 \, \
     \item Nel punto più alto del moto (angolo massimo \(\theta = 20^\circ\)).
 \end{enumerate}
 \begin{solution}
-    Sia \(m_{\text{tot}} = m + M = 2{,}01 \, \text{kg}\).
-    \begin{enumerate}
-        \item Al punto più basso il moto è circolare con velocità \(v_f = 1{,}332 \, \text{m/s}\).
-        La seconda legge di Newton lungo il filo (verso l'alto):
-        \[
-            T_{\text{basso}} - m_{\text{tot}}\,g = \frac{m_{\text{tot}}\,v_f^2}{l},
-        \]
-        \[
-            T_{\text{basso}} = m_{\text{tot}}\!\left(g + \frac{v_f^2}{l}\right)
-            = 2{,}01\!\left(9{,}81 + \frac{1{,}332^2}{1{,}5}\right)
-            = 2{,}01\,(9{,}81 + 1{,}184) \approx 22{,}1 \, \text{N}.
-        \]
-        \item Al punto più alto (\(\theta = 20^\circ\)) la velocità è zero.
-        La componente del peso lungo il filo è \(m_{\text{tot}}\,g\cos20^\circ\):
-        \[
-            T_{\text{alto}} = m_{\text{tot}}\,g\cos\theta_{\max} = 2{,}01 \cdot 9{,}81 \cdot \cos20^\circ
-            \approx 2{,}01 \cdot 9{,}81 \cdot 0{,}940 \approx 18{,}5 \, \text{N}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $T_{\text{basso}}\approx22{,}1\ \text{N}$
+    \item $T_{\text{alto}}\approx18{,}5\ \text{N}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Il blocco (con il proiettile, $m_{\text{tot}}=2{,}01\ \text{kg}$) si muove su un arco di circonferenza di raggio $l$. Lungo il filo la risultante delle forze deve fornire l'accelerazione centripeta $\dfrac{v^2}{l}$, diretta verso il punto di sospensione.
+\begin{enumerate}
+    \item Nel punto più basso tensione e peso sono sulla stessa retta, opposti.
+    \[\begin{aligned}
+    T-m_{\text{tot}}\,g &= m_{\text{tot}}\dfrac{v_f^2}{l}\\
+    T &= m_{\text{tot}}\left(g+\dfrac{v_f^2}{l}\right)=2{,}01\cdot\left(9{,}81+\dfrac{1{,}332^2}{1{,}5}\right)\\
+    &= 2{,}01\cdot(9{,}81+1{,}18)\approx22{,}1\ \text{N}
+    \end{aligned}\]
+    La tensione supera il peso ($19{,}7\ \text{N}$) perché il blocco sta curvando.
+    \item Nel punto più alto il blocco è fermo: $v=0$, nessuna accelerazione centripeta. Lungo il filo la tensione equilibra la componente del peso in quella direzione.
+    \[\begin{aligned}
+    T &= m_{\text{tot}}\,g\cos20^\circ=2{,}01\cdot9{,}81\cdot0{,}940\approx18{,}5\ \text{N}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -752,29 +817,30 @@ Un proiettile di massa \(m = 0{,}01 \, \text{kg}\) e velocità \(v_0 = 400 \, \t
     \item Calcola la perdita totale di energia cinetica nel processo.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item Il blocco riceve un impulso \(J = m\,v_0/2\):
-        \[
-            V_{\text{blocco}} = \frac{m\,v_0}{2M} = \frac{0{,}01 \cdot 400}{2 \cdot 2} = \frac{4}{4} = 1{,}00 \, \text{m/s}.
-        \]
-        Altezza massima (conservazione dell'energia):
-        \[
-            h = \frac{V_{\text{blocco}}^2}{2g} = \frac{1{,}00^2}{2 \cdot 9{,}81} \approx 0{,}051 \, \text{m} \approx 5{,}1 \, \text{cm}.
-        \]
-        \item Il proiettile cede \(mv_0/2\), quindi la sua quantità di moto finale è \(mv_0/2\) e la sua velocità finale è \(v_0/2 = 200 \, \text{m/s}\).
-        \[
-            E_{ki} = \tfrac{1}{2}m\,v_0^2 = \tfrac{1}{2}(0{,}01)(400)^2 = 800 \, \text{J}.
-        \]
-        \[
-            E_{kf} = \tfrac{1}{2}m\!\left(\frac{v_0}{2}\right)^{\!2} + \tfrac{1}{2}M\,V_{\text{blocco}}^2
-            = \tfrac{1}{2}(0{,}01)(200)^2 + \tfrac{1}{2}(2)(1)^2
-            = 200 + 1 = 201 \, \text{J}.
-        \]
-        \[
-            \Delta E_k = 800 - 201 = 599 \, \text{J}.
-        \]
-    \end{enumerate}
+\begin{enumerate}
+    \item $h\approx0{,}051\ \text{m}\approx5{,}1\ \text{cm}$
+    \item $\Delta E_k=599\ \text{J}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Durante l'urto le forze fra i corpi sono interne e molto più intense di quelle esterne: la \textbf{quantità di moto totale si conserva}.
+\begin{enumerate}
+    \item Il blocco riceve metà della quantità di moto del proiettile.
+    \[\begin{aligned}
+    M\,V &= \dfrac{m\,v_0}{2}\\
+    V &= \dfrac{0{,}01\cdot400}{2\cdot2}=1{,}00\ \text{m/s}\\
+    h &= \dfrac{V^2}{2g}=\dfrac{1}{19{,}62}\approx0{,}051\ \text{m} && \textcolor{gray}{\text{conservazione dell'energia nella salita}}
+    \end{aligned}\]
+    \item Al proiettile resta l'altra metà della quantità di moto, quindi metà della velocità.
+    \[\begin{aligned}
+    v_p &= \dfrac{v_0}{2}=200\ \text{m/s}\\
+    E_{k,i} &= \dfrac12\cdot0{,}01\cdot400^2=800\ \text{J}\\
+    E_{k,f} &= \dfrac12\cdot0{,}01\cdot200^2+\dfrac12\cdot2\cdot1^2=200+1=201\ \text{J}\\
+    \Delta E_k &= 800-201=599\ \text{J}
+    \end{aligned}\]
+    \emph{Osservazione}: con queste ipotesi il proiettile prosegue in avanti a $200\ \text{m/s}$, cioè attraversa il blocco anziché rimbalzare. Se rimbalzasse davvero all'indietro, cederebbe al blocco \emph{più} della propria quantità di moto iniziale.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -797,23 +863,23 @@ La biglia parte con velocità \(v = 2{,}0 \, \text{m/s}\).
 \medskip\noindent
 Calcola la lunghezza \(l\) del pendolo.
 \begin{solution}
-    \textbf{Fase 1 — Velocità della sferetta alla posizione verticale.}
-
-    Per la conservazione dell'energia meccanica (il pendolo scende di \(h = l\)):
-    \[
-        \frac{1}{2}m\,v_0^2 = m\,g\,l \implies v_0 = \sqrt{2gl}.
-    \]
-
-    \textbf{Fase 2 — Urto elastico sferetta–biglia.}
-
-    Dalla formula per la velocità finale del secondo corpo in un urto elastico 1D:
-    \[
-        v = \frac{2m}{m+M}\,v_0 \implies v_0 = \frac{(m+M)\,v}{2m} = \frac{(1{,}0 + 2{,}13)\cdot 2{,}0}{2 \cdot 1{,}0} = \frac{3{,}13 \cdot 2{,}0}{2} = 3{,}13 \, \text{m/s}.
-    \]
-
-    \textbf{Fase 3 — Ricavo di \(l\).}
-    \[
-        v_0 = \sqrt{2gl} \implies l = \frac{v_0^2}{2g} = \frac{(3{,}13)^2}{2 \cdot 9{,}81} = \frac{9{,}797}{19{,}62} \approx 0{,}50 \, \text{m}.
-    \]
+$l\approx0{,}50\ \text{m}$
 \end{solution}
+\begin{explanation}
+Il problema si risolve a ritroso, in tre fasi.
+
+\textbf{1. Discesa del pendolo} (conservazione dell'energia): partendo da fermo in orizzontale, la sferetta scende di $l$.
+\[\begin{aligned}
+mgl &= \dfrac12mv_0^2 \;\Rightarrow\; v_0=\sqrt{2gl}
+\end{aligned}\]
+\textbf{2. Urto elastico} con la biglia ferma: dalla formula dell'urto elastico unidimensionale
+\[\begin{aligned}
+v &= \dfrac{2m}{m+M}\,v_0\\
+v_0 &= \dfrac{(m+M)\,v}{2m}=\dfrac{(1{,}0+2{,}13)\cdot2{,}0}{2\cdot1{,}0}=3{,}13\ \text{m/s} && \textcolor{gray}{\text{ricavo $v_0$}}
+\end{aligned}\]
+\textbf{3. Lunghezza del pendolo}
+\[\begin{aligned}
+l &= \dfrac{v_0^2}{2g}=\dfrac{3{,}13^2}{19{,}62}\approx0{,}50\ \text{m}
+\end{aligned}\]
+\end{explanation}
 \end{question}

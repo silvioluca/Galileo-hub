@@ -8,18 +8,24 @@ Un satellite orbita intorno alla Terra in un'orbita circolare di raggio $r = 7{,
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Il periodo è il tempo di un giro completo, convertito in secondi: $T = 24\cdot 3600 = 86\,400\ \mathrm{s}$.
-\item La frequenza è il numero di giri al secondo, cioè l'inverso del periodo: $f = 1/T \approx 1{,}16\times10^{-5}\ \mathrm{Hz}$.
-\item La velocità tangenziale è la lunghezza dell'orbita ($2\pi r$) divisa per il periodo:
-\[
-v = \frac{2\pi r}{T} = \frac{2\pi\cdot 7{,}5\times10^6}{86\,400} \approx \mathbf{545\ \mathrm{m/s}}.
-\]
-\item L'accelerazione centripeta, diretta verso il centro, vale $a_c = v^2/r$:
-\[
-a_c = \frac{v^2}{r} = \frac{545^2}{7{,}5\times10^6} \approx \mathbf{0{,}0397\ \mathrm{m/s^2}}.
-\]
+    \item $T=86\,400\ \text{s}$
+    \item $f\approx1{,}16\times10^{-5}\ \text{Hz}$
+    \item $v\approx545\ \text{m/s}$
+    \item $a_c\approx0{,}0397\ \text{m/s}^2$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+\begin{enumerate}
+    \item Il periodo è il tempo di un giro: $24$ ore, da convertire in secondi.
+    \[\begin{aligned} T &= 24\cdot3600\ \text{s}=86\,400\ \text{s} && \textcolor{gray}{\text{1 h = 3600 s}} \end{aligned}\]
+    \item \[\begin{aligned} f &= \dfrac1T=\dfrac{1}{86\,400}\approx1{,}16\times10^{-5}\ \text{Hz} && \textcolor{gray}{\text{giri al secondo}} \end{aligned}\]
+    \item In un periodo il satellite percorre una circonferenza intera.
+    \[\begin{aligned} v &= \dfrac{2\pi r}{T}=\dfrac{2\pi\cdot7{,}5\times10^{6}}{86\,400}\approx545\ \text{m/s} \end{aligned}\]
+    \item \[\begin{aligned} a_c &= \dfrac{v^2}{r}=\dfrac{545^2}{7{,}5\times10^{6}}\approx0{,}0397\ \text{m/s}^2 && \textcolor{gray}{\text{diretta verso il centro}} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -33,17 +39,26 @@ L'ISS di massa $419\,455\ \mathrm{kg}$ orbita a $r = 6700\ \mathrm{km}$ con peri
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Convertiamo il periodo in secondi: $T = 92{,}7\cdot 60 = 5562\ \mathrm{s}$.
-\item La velocità tangenziale è il perimetro dell'orbita diviso il periodo:
-\[
-v = \frac{2\pi r}{T} = \frac{2\pi\cdot 6{,}7\times10^6}{5562} \approx \mathbf{7565\ \mathrm{m/s}}.
-\]
-\item La forza centripeta è quella che mantiene l'ISS in orbita, $F_c = m a_c = mv^2/r$:
-\[
-F_c = \frac{mv^2}{r} = \frac{419\,455\cdot 7565^2}{6{,}7\times10^6} \approx \mathbf{3{,}58\times10^6\ \mathrm{N}}.
-\]
+    \item $T=5562\ \text{s}$
+    \item $v\approx7{,}57\times10^{3}\ \text{m/s}$
+    \item $F_c\approx3{,}59\times10^{6}\ \text{N}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+\begin{enumerate}
+    \item \[\begin{aligned} T &= 92{,}7\cdot60\ \text{s}=5562\ \text{s} \end{aligned}\]
+    \item Il raggio va in metri: $r=6700\ \text{km}=6{,}7\times10^{6}\ \text{m}$.
+    \[\begin{aligned} v &= \dfrac{2\pi r}{T}=\dfrac{2\pi\cdot6{,}7\times10^{6}}{5562}\approx7569\ \text{m/s} \end{aligned}\]
+    \item Per il secondo principio della dinamica, la forza che mantiene l'ISS in orbita è massa per accelerazione centripeta.
+    \[\begin{aligned}
+    F_c &= m\,a_c=\dfrac{m v^2}{r} && \textcolor{gray}{\text{$a_c=v^2/r$}}\\
+    &= \dfrac{419\,455\cdot7569^2}{6{,}7\times10^{6}}\approx3{,}59\times10^{6}\ \text{N}
+    \end{aligned}\]
+    Questa forza è l'attrazione gravitazionale della Terra.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -64,17 +79,25 @@ Una centrifuga per insalata ha raggio $R = 25\ \mathrm{cm}$ e ruota $3$ volte al
 \end{minipage}
 \begin{solution}
 \begin{enumerate}
-\item Il periodo è l'inverso della frequenza ($f = 3\ \mathrm{Hz}$): $T = 1/f = 1/3 \approx 0{,}333\ \mathrm{s}$.
-\item La velocità angolare è $\omega = 2\pi f$ e quella tangenziale $v = \omega R$:
-\[
-\omega = 2\pi f = 6\pi \approx 18{,}85\ \mathrm{rad/s}, \qquad v = \omega R = 18{,}85\cdot 0{,}25 \approx \mathbf{4{,}71\ \mathrm{m/s}}.
-\]
-\item L'accelerazione centripeta che «schiaccia» la goccia contro la parete è $a_c = \omega^2 R$:
-\[
-a_c = \omega^2 R = (6\pi)^2\cdot 0{,}25 = 9\pi^2 \approx \mathbf{88{,}8\ \mathrm{m/s^2}}.
-\]
+    \item $T\approx0{,}333\ \text{s}$
+    \item $v\approx4{,}71\ \text{m/s}$; \ $\omega=6\pi\approx18{,}8\ \text{rad/s}$
+    \item $a_c\approx88{,}8\ \text{m/s}^2$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+«3 volte al secondo» è la frequenza: $f=3\ \text{Hz}$. Il raggio in metri è $R=0{,}25\ \text{m}$.
+\begin{enumerate}
+    \item \[\begin{aligned} T &= \dfrac1f=\dfrac13\ \text{s}\approx0{,}333\ \text{s} \end{aligned}\]
+    \item \[\begin{aligned}
+    \omega &= 2\pi f=6\pi\approx18{,}85\ \text{rad/s}\\
+    v &= \omega R=18{,}85\cdot0{,}25\approx4{,}71\ \text{m/s}
+    \end{aligned}\]
+    \item \[\begin{aligned} a_c &= \omega^2 R=(6\pi)^2\cdot0{,}25=9\pi^2\approx88{,}8\ \text{m/s}^2 \end{aligned}\]
+    È circa nove volte l'accelerazione di gravità: per questo l'acqua si stacca dalle foglie.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -87,13 +110,20 @@ Un disco ruota attorno a un asse passante per il centro e compie $250\ \mathrm{g
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Convertiamo la frequenza in velocità angolare ($\omega = 2\pi\cdot\text{giri al secondo}$); l'angolo descritto nel moto uniforme è $\theta = \omega t$:
-\[
-\omega = \frac{250\cdot 2\pi}{60} = 26{,}18\ \mathrm{rad/s}, \qquad \theta = \omega\,t = 26{,}18\cdot 0{,}1 \approx \mathbf{2{,}62\ \mathrm{rad}}.
-\]
-\item \textbf{No}: la velocità angolare $\omega$ è la stessa per tutti i punti del disco rigido, quindi tutti descrivono lo stesso angolo, indipendentemente dalla distanza dall'asse (ciò che cambia è la velocità tangenziale $v = \omega r$).
+    \item $\theta\approx2{,}62\ \text{rad}$
+    \item No: è lo stesso per tutti i punti del disco.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Si trasforma la frequenza in velocità angolare: ogni giro vale $2\pi$ radianti e un minuto $60$ secondi. Nel moto uniforme l'angolo cresce come $\theta=\omega t$.
+    \[\begin{aligned}
+    \omega &= \dfrac{250\cdot2\pi\ \text{rad}}{60\ \text{s}}\approx26{,}18\ \text{rad/s}\\
+    \theta &= \omega\,t=26{,}18\cdot0{,}1\approx2{,}62\ \text{rad} && \textcolor{gray}{\text{circa 150°}}
+    \end{aligned}\]
+    \item In un corpo rigido tutti i punti compiono un giro nello stesso tempo, quindi hanno la stessa $\omega$ e descrivono lo stesso angolo. Ciò che dipende dalla distanza $r$ dall'asse è la velocità tangenziale $v=\omega r$ (e quindi l'arco percorso $\theta r$).
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -106,18 +136,41 @@ Un orologio ha lancetta delle ore lunga $1\ \mathrm{cm}$, dei minuti $1{,}4\ \ma
 \item Calcola le rispettive accelerazioni centripete.
 \end{enumerate}
 \begin{solution}
-Ogni lancetta percorre un giro completo in un tempo diverso (12 h, 1 h, 1 min); da $T$ si ricavano $\omega = 2\pi/T$, $v = \omega r$ e $a_c = \omega^2 r$. Riassumendo i risultati per i tre punti estremi:
-\begin{tabular}{lccc}
- & Ore & Minuti & Secondi \\
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
 \hline
-$T$ & $43\,200\ \mathrm{s}$ & $3600\ \mathrm{s}$ & $60\ \mathrm{s}$ \\
-$\omega\ (\mathrm{rad/s})$ & $1{,}45\times10^{-4}$ & $1{,}75\times10^{-3}$ & $0{,}1047$ \\
-$v\ (\mathrm{m/s})$ & $1{,}45\times10^{-6}$ & $2{,}44\times10^{-5}$ & $1{,}68\times10^{-3}$ \\
-$a_c\ (\mathrm{m/s^2})$ & $2{,}1\times10^{-10}$ & $4{,}3\times10^{-8}$ & $1{,}76\times10^{-4}$ \\
+ & ore & minuti & secondi \\
+\hline
+$T\ (\text{s})$ & $43\,200$ & $3600$ & $60$ \\
+$\omega\ (\text{rad/s})$ & $1{,}45\times10^{-4}$ & $1{,}75\times10^{-3}$ & $0{,}105$ \\
+$v\ (\text{m/s})$ & $1{,}45\times10^{-6}$ & $2{,}44\times10^{-5}$ & $1{,}68\times10^{-3}$ \\
+$a_c\ (\text{m/s}^2)$ & $2{,}1\times10^{-10}$ & $4{,}3\times10^{-8}$ & $1{,}75\times10^{-4}$ \\
+\hline
 \end{tabular}
-
-Si nota come la lancetta dei secondi, pur essendo solo poco più lunga, abbia velocità e accelerazione enormemente maggiori, perché ruota molto più rapidamente.
+\end{center}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+Le lunghezze delle lancette sono i raggi, da convertire in metri: $r_h=0{,}010\ \text{m}$, $r_m=0{,}014\ \text{m}$, $r_s=0{,}016\ \text{m}$.
+\begin{enumerate}
+    \item Il periodo è il tempo per un giro completo: la lancetta delle ore impiega $12$ ore, quella dei minuti un'ora, quella dei secondi un minuto.
+    \[\begin{aligned}
+    T_h &= 12\cdot3600=43\,200\ \text{s}, \qquad T_m=3600\ \text{s}, \qquad T_s=60\ \text{s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    \omega_h &= \dfrac{2\pi}{43\,200}\approx1{,}45\times10^{-4}\ \text{rad/s}, & v_h &= \omega_h r_h\approx1{,}45\times10^{-6}\ \text{m/s}\\
+    \omega_m &= \dfrac{2\pi}{3600}\approx1{,}75\times10^{-3}\ \text{rad/s}, & v_m &= \omega_m r_m\approx2{,}44\times10^{-5}\ \text{m/s}\\
+    \omega_s &= \dfrac{2\pi}{60}\approx0{,}105\ \text{rad/s}, & v_s &= \omega_s r_s\approx1{,}68\times10^{-3}\ \text{m/s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    a_h &= \omega_h^2 r_h\approx2{,}1\times10^{-10}\ \text{m/s}^2\\
+    a_m &= \omega_m^2 r_m\approx4{,}3\times10^{-8}\ \text{m/s}^2\\
+    a_s &= \omega_s^2 r_s\approx1{,}75\times10^{-4}\ \text{m/s}^2
+    \end{aligned}\]
+\end{enumerate}
+Le lunghezze sono simili, ma $\omega$ cambia di un fattore $60$ o $12$ da una lancetta all'altra; poiché $a_c$ dipende da $\omega^2$, le accelerazioni differiscono di milioni di volte.
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -130,13 +183,27 @@ Un satellite TV è a quota $h = 36\,000\ \mathrm{km}$, periodo $T = 24\ \mathrm{
 \item Calcola l'accelerazione centripeta.
 \end{enumerate}
 \begin{solution}
-Il raggio dell'orbita si misura dal centro della Terra, quindi somma il raggio terrestre e la quota: $r = 6370 + 36\,000 = 42\,370\ \mathrm{km} = 4{,}237\times10^7\ \mathrm{m}$.
 \begin{enumerate}
-\item La velocità angolare dipende solo dal periodo: $\omega = 2\pi/T = 2\pi/86\,400 \approx 7{,}27\times10^{-5}\ \mathrm{rad/s}$.
-\item La velocità tangenziale è $v = \omega r \approx \mathbf{3081\ \mathrm{m/s}}$.
-\item L'accelerazione centripeta è $a_c = \omega^2 r \approx \mathbf{0{,}224\ \mathrm{m/s^2}}$.
+    \item $\omega\approx7{,}27\times10^{-5}\ \text{rad/s}$
+    \item $v\approx3{,}08\times10^{3}\ \text{m/s}$
+    \item $a_c\approx0{,}224\ \text{m/s}^2$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+Il raggio dell'orbita si misura dal \textbf{centro} della Terra, non dalla superficie: va sommato il raggio terrestre alla quota.
+\[\begin{aligned}
+r &= R_T+h=6370+36\,000=42\,370\ \text{km}=4{,}237\times10^{7}\ \text{m}\\
+T &= 24\cdot3600=86\,400\ \text{s}
+\end{aligned}\]
+\begin{enumerate}
+    \item \[\begin{aligned} \omega &= \dfrac{2\pi}{T}=\dfrac{2\pi}{86\,400}\approx7{,}27\times10^{-5}\ \text{rad/s} \end{aligned}\]
+    \item \[\begin{aligned} v &= \omega r=7{,}27\times10^{-5}\cdot4{,}237\times10^{7}\approx3081\ \text{m/s} \end{aligned}\]
+    \item \[\begin{aligned} a_c &= \omega^2 r=(7{,}27\times10^{-5})^2\cdot4{,}237\times10^{7}\approx0{,}224\ \text{m/s}^2 \end{aligned}\]
+\end{enumerate}
+Il satellite ha lo stesso periodo di rotazione della Terra: per questo appare fermo nel cielo (geostazionario).
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -147,12 +214,19 @@ Il cestello di una lavatrice ha diametro $40\ \mathrm{cm}$ e ruota a $500\ \math
 \item Calcola l'accelerazione centripeta della biancheria.
 \end{enumerate}
 \begin{solution}
-Il raggio è metà del diametro ($r = 0{,}20\ \mathrm{m}$) e la velocità angolare si ottiene convertendo i giri al minuto in rad/s ($\omega = 500\cdot 2\pi/60 = 52{,}36\ \mathrm{rad/s}$). L'accelerazione centripeta è allora
-\[
-a_c = \omega^2 r = 52{,}36^2\cdot 0{,}20 \approx \mathbf{548\ \mathrm{m/s^2}} \approx 56\,g.
-\]
-È questo valore elevatissimo, decine di volte $g$, a strizzare l'acqua dalla biancheria.
+$a_c\approx548\ \text{m/s}^2$ \ (circa $56\,g$)
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+\[\begin{aligned}
+r &= \dfrac{40\ \text{cm}}{2}=20\ \text{cm}=0{,}20\ \text{m} && \textcolor{gray}{\text{il raggio è metà del diametro}}\\
+\omega &= \dfrac{500\cdot2\pi}{60}\approx52{,}36\ \text{rad/s} && \textcolor{gray}{\text{da giri/min a rad/s}}\\
+a_c &= \omega^2 r=52{,}36^2\cdot0{,}20\approx548\ \text{m/s}^2\\
+\dfrac{a_c}{g} &= \dfrac{548}{9{,}81}\approx56 && \textcolor{gray}{\text{confronto con $g$}}
+\end{aligned}\]
+Un'accelerazione decine di volte $g$ è ciò che spinge l'acqua fuori dai fori del cestello durante la centrifuga.
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -165,13 +239,28 @@ Una ruota di bicicletta ha diametro $40\ \mathrm{cm}$ e velocità tangenziale $v
 \item Qual è l'angolo descritto dalla valvola in $0{,}2\ \mathrm{s}$?
 \end{enumerate}
 \begin{solution}
-Dalla velocità tangenziale ricaviamo velocità angolare e periodo: $\omega = v/r = 1{,}4/0{,}20 = 7\ \mathrm{rad/s}$ e $T = 2\pi/\omega = 0{,}898\ \mathrm{s}$.
 \begin{enumerate}
-\item In $2\ \mathrm{min} = 120\ \mathrm{s}$ il numero di giri è il tempo diviso il periodo: $n = 120/T \approx \mathbf{133{,}7\ \mathrm{giri}}$.
-\item La frequenza è l'inverso del periodo: $f = 1/T \approx \mathbf{1{,}11\ \mathrm{Hz}}$.
-\item L'angolo descritto nel moto uniforme è $\theta = \omega t = 7\cdot 0{,}2 = \mathbf{1{,}4\ \mathrm{rad}}$.
+    \item circa $134$ giri ($133{,}7$)
+    \item $f\approx1{,}11\ \text{Hz}$
+    \item $\theta=1{,}4\ \text{rad}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+Dal raggio e dalla velocità tangenziale ricavo $\omega$ e il periodo.
+\[\begin{aligned}
+r &= 0{,}20\ \text{m} && \textcolor{gray}{\text{metà del diametro}}\\
+\omega &= \dfrac{v}{r}=\dfrac{1{,}4}{0{,}20}=7\ \text{rad/s}\\
+T &= \dfrac{2\pi}{\omega}=\dfrac{2\pi}{7}\approx0{,}898\ \text{s}
+\end{aligned}\]
+\begin{enumerate}
+    \item Il numero di giri è il tempo totale diviso la durata di un giro.
+    \[\begin{aligned} n &= \dfrac{120\ \text{s}}{0{,}898\ \text{s}}\approx133{,}7 && \textcolor{gray}{\text{$2\ \text{min}=120\ \text{s}$}} \end{aligned}\]
+    \item \[\begin{aligned} f &= \dfrac1T=\dfrac{\omega}{2\pi}=\dfrac{7}{2\pi}\approx1{,}11\ \text{Hz} \end{aligned}\]
+    \item \[\begin{aligned} \theta &= \omega\,t=7\cdot0{,}2=1{,}4\ \text{rad} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -185,14 +274,29 @@ Titano orbita a $r = 1\,222\,000\ \mathrm{km}$ con periodo $T = 15\ \mathrm{d}\ 
 \item Calcola la frequenza in Hz.
 \end{enumerate}
 \begin{solution}
-Convertiamo periodo e raggio in unità SI: $T = (15\cdot 24 + 23)\cdot 3600 = 1\,378\,800\ \mathrm{s}$ e $r = 1{,}222\times10^9\ \mathrm{m}$.
 \begin{enumerate}
-\item Velocità angolare: $\omega = 2\pi/T \approx 4{,}56\times10^{-6}\ \mathrm{rad/s}$.
-\item Velocità tangenziale: $v = \omega r \approx \mathbf{5569\ \mathrm{m/s}}$.
-\item Accelerazione centripeta: $a_c = \omega^2 r \approx \mathbf{0{,}0254\ \mathrm{m/s^2}}$.
-\item Frequenza: $f = \omega/(2\pi) \approx 7{,}26\times10^{-7}\ \mathrm{Hz}$ (un'orbita ogni 16 giorni circa).
+    \item $\omega\approx4{,}56\times10^{-6}\ \text{rad/s}$
+    \item $v\approx5{,}57\times10^{3}\ \text{m/s}$
+    \item $a_c\approx0{,}0254\ \text{m/s}^2$
+    \item $f\approx7{,}25\times10^{-7}\ \text{Hz}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+Prima si convertono periodo e raggio in unità SI.
+\[\begin{aligned}
+T &= (15\cdot24+23)\ \text{h}=383\ \text{h} && \textcolor{gray}{\text{giorni in ore}}\\
+&= 383\cdot3600=1\,378\,800\ \text{s}\\
+r &= 1\,222\,000\ \text{km}=1{,}222\times10^{9}\ \text{m}
+\end{aligned}\]
+\begin{enumerate}
+    \item \[\begin{aligned} \omega &= \dfrac{2\pi}{T}=\dfrac{2\pi}{1\,378\,800}\approx4{,}56\times10^{-6}\ \text{rad/s} \end{aligned}\]
+    \item \[\begin{aligned} v &= \omega r\approx4{,}56\times10^{-6}\cdot1{,}222\times10^{9}\approx5569\ \text{m/s} \end{aligned}\]
+    \item \[\begin{aligned} a_c &= \omega^2 r\approx0{,}0254\ \text{m/s}^2 \end{aligned}\]
+    \item \[\begin{aligned} f &= \dfrac1T=\dfrac{1}{1\,378\,800}\approx7{,}25\times10^{-7}\ \text{Hz} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -203,12 +307,15 @@ Un corpo gira con frequenza $f = 10\ \mathrm{Hz}$.
 \item Quale angolo descrive il raggio in $1\ \mathrm{s}$?
 \end{enumerate}
 \begin{solution}
-La velocità angolare è $\omega = 2\pi f = 20\pi\ \mathrm{rad/s}$ e nel moto uniforme l'angolo cresce come $\theta = \omega t$:
-\[
-\theta = \omega t = 20\pi\cdot 1 = \mathbf{20\pi \approx 62{,}8\ \mathrm{rad}}.
-\]
-Equivale a 10 giri completi, coerentemente con una frequenza di 10 Hz mantenuta per un secondo.
+$\theta=20\pi\ \text{rad}\approx62{,}8\ \text{rad}$ \ (10 giri)
 \end{solution}
+\begin{explanation}
+Una frequenza di $10\ \text{Hz}$ significa $10$ giri al secondo, e ogni giro corrisponde a $2\pi$ radianti.
+\[\begin{aligned}
+\omega &= 2\pi f=2\pi\cdot10=20\pi\ \text{rad/s}\\
+\theta &= \omega\,t=20\pi\cdot1\approx62{,}8\ \text{rad} && \textcolor{gray}{\text{angolo in 1 s}}
+\end{aligned}\]
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -221,10 +328,17 @@ Un punto mobile descrive una traiettoria circolare di raggio $r = 12\ \mathrm{cm
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item La frequenza si ottiene dalla velocità angolare dividendo per $2\pi$: $f = \omega/(2\pi) = 2{,}4/(2\pi) \approx \mathbf{0{,}382\ \mathrm{Hz}}$.
-\item La velocità tangenziale è il prodotto della velocità angolare per il raggio: $v = \omega r = 2{,}4\cdot 0{,}12 = \mathbf{0{,}288\ \mathrm{m/s}}$.
+    \item $f\approx0{,}382\ \text{Hz}$
+    \item $v=0{,}288\ \text{m/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Da $\omega=2\pi f$ si ricava la frequenza dividendo per $2\pi$.
+    \[\begin{aligned} f &= \dfrac{\omega}{2\pi}=\dfrac{2{,}4}{2\pi}\approx0{,}382\ \text{Hz} \end{aligned}\]
+    \item \[\begin{aligned} v &= \omega r=2{,}4\cdot0{,}12=0{,}288\ \text{m/s} && \textcolor{gray}{\text{$r=12\ \text{cm}=0{,}12\ \text{m}$}} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -239,12 +353,27 @@ Una pallina gira su una circonferenza di raggio $r = 20\ \mathrm{cm}$ con accele
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Invertendo $a_c = v^2/r$ ricaviamo la velocità tangenziale: $v = \sqrt{a_c\,r} = \sqrt{5\cdot 0{,}20} = \mathbf{1\ \mathrm{m/s}}$.
-\item Il periodo è il perimetro diviso la velocità: $T = 2\pi r/v = 2\pi\cdot 0{,}20/1 \approx \mathbf{1{,}257\ \mathrm{s}}$.
-\item La frequenza è l'inverso del periodo: $f = 1/T \approx \mathbf{0{,}795\ \mathrm{Hz}}$.
-\item La velocità angolare è $\omega = v/r = 1/0{,}20 = \mathbf{5\ \mathrm{rad/s}}$.
+    \item $v=1\ \text{m/s}$
+    \item $T\approx1{,}26\ \text{s}$
+    \item $f\approx0{,}796\ \text{Hz}$
+    \item $\omega=5\ \text{rad/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto circolare uniforme valgono le relazioni
+\[ f=\dfrac1T, \qquad \omega=\dfrac{2\pi}{T}=2\pi f, \qquad v=\dfrac{2\pi r}{T}=\omega r, \qquad a_c=\dfrac{v^2}{r}=\omega^2 r. \]
+Il raggio in metri è $r=0{,}20\ \text{m}$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    a_c &= \dfrac{v^2}{r}\\
+    v &= \sqrt{a_c\,r} && \textcolor{gray}{\text{formula inversa}}\\
+    &= \sqrt{5\cdot0{,}20}=\sqrt1=1\ \text{m/s}
+    \end{aligned}\]
+    \item \[\begin{aligned} T &= \dfrac{2\pi r}{v}=\dfrac{2\pi\cdot0{,}20}{1}\approx1{,}26\ \text{s} && \textcolor{gray}{\text{circonferenza / velocità}} \end{aligned}\]
+    \item \[\begin{aligned} f &= \dfrac1T\approx0{,}796\ \text{Hz} \end{aligned}\]
+    \item \[\begin{aligned} \omega &= \dfrac{v}{r}=\dfrac{1}{0{,}20}=5\ \text{rad/s} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -257,17 +386,18 @@ Il raggio medio della Terra è $R = 6370\ \mathrm{km}$; un giro completo in $T =
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-\item Un punto all'equatore percorre l'intera circonferenza terrestre in un giorno, quindi $v = 2\pi R/T$:
-\[
-v = \frac{2\pi\cdot 6{,}37\times10^6}{86\,400} \approx \mathbf{463\ \mathrm{m/s}}.
-\]
-\item L'accelerazione centripeta è $a_c = v^2/R$:
-\[
-a_c = \frac{463^2}{6{,}37\times10^6} \approx \mathbf{0{,}0337\ \mathrm{m/s^2}},
-\]
-piccolissima rispetto a $g$: per questo la rotazione terrestre influisce solo lievemente sul peso apparente.
+    \item $v\approx463\ \text{m/s}$
+    \item $a_c\approx0{,}0337\ \text{m/s}^2$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Un punto dell'equatore percorre in un giorno ($T=86\,400\ \text{s}$) una circonferenza di raggio $R=6{,}37\times10^{6}\ \text{m}$.
+\begin{enumerate}
+    \item \[\begin{aligned} v &= \dfrac{2\pi R}{T}=\dfrac{2\pi\cdot6{,}37\times10^{6}}{86\,400}\approx463\ \text{m/s} && \textcolor{gray}{\text{circa 1670 km/h}} \end{aligned}\]
+    \item \[\begin{aligned} a_c &= \dfrac{v^2}{R}=\dfrac{463^2}{6{,}37\times10^{6}}\approx0{,}0337\ \text{m/s}^2 \end{aligned}\]
+    È circa lo $0{,}3\%$ di $g$: la rotazione terrestre modifica appena il peso apparente all'equatore.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 
@@ -277,12 +407,23 @@ piccolissima rispetto a $g$: per questo la rotazione terrestre influisce solo li
 \begin{question}[ID=fac, subtitle={Sovrapposizione delle lancette in 12 ore}, tags={moto circolare}, difficulty=difficile]
 \textbf{FAC)} Quante volte si sovrappongono le lancette delle ore e dei minuti in 12 ore, e a che orari?
 \begin{solution}
-La lancetta dei minuti compie 1 giro/h, quella delle ore 1/12 giro/h. Le due si sovrappongono quando l'angolo percorso in più dalla lancetta dei minuti è un numero intero di giri:
-\[
-\frac{t}{60} - \frac{t}{720} = k \;\Rightarrow\; t = \frac{720k}{11}\ \text{minuti}, \quad k = 0,1,2,\ldots,10.
-\]
-In 12 ore si hanno quindi $\mathbf{11}$ sovrapposizioni (i casi $k = 0$ e $k = 11$ coincidono entrambi a mezzanotte/mezzogiorno).
-
-Orari approssimativi: 12:00, 1:05, 2:11, 3:16, 4:22, 5:27, 6:33, 7:38, 8:44, 9:49, 10:55.
+$11$ volte, agli orari $t_k=\dfrac{720k}{11}$ minuti dopo le 12 ($k=0,\dots,10$):
+\[ 12{:}00,\ 1{:}05,\ 2{:}11,\ 3{:}16,\ 4{:}22,\ 5{:}27,\ 6{:}33,\ 7{:}38,\ 8{:}44,\ 9{:}49,\ 10{:}55 \ \text{(circa)} \]
 \end{solution}
+\begin{explanation}
+Si misurano gli angoli in giri e il tempo $t$ in minuti a partire dalle 12:00, quando le lancette sono sovrapposte.
+\[\begin{aligned}
+\theta_{\text{min}} &= \dfrac{t}{60} && \textcolor{gray}{\text{1 giro ogni 60 min}}\\
+\theta_{\text{ore}} &= \dfrac{t}{720} && \textcolor{gray}{\text{1 giro ogni 12 h = 720 min}}
+\end{aligned}\]
+Le lancette si sovrappongono quando la lancetta dei minuti ha fatto esattamente $k$ giri in più di quella delle ore ($k$ intero):
+\[\begin{aligned}
+\dfrac{t}{60}-\dfrac{t}{720} &= k\\
+\dfrac{12t-t}{720} &= k && \textcolor{gray}{\text{denominatore comune}}\\
+t &= \dfrac{720\,k}{11}\ \text{min}\approx65{,}45\,k\ \text{min}
+\end{aligned}\]
+In $12$ ore ($t<720$) vanno bene $k=0,1,\dots,10$: per $k=11$ si ottiene $t=720$, cioè di nuovo mezzogiorno/mezzanotte. Le sovrapposizioni sono quindi $11$, distanziate di $1\ \text{h}\ 5\ \text{min}\ 27\ \text{s}$ circa.
+
+Per esempio $k=1$: $t=65{,}45\ \text{min}$, cioè $1{:}05$ e $27$ secondi.
+\end{explanation}
 \end{question}

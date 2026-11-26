@@ -8,6 +8,33 @@ const path = require('path');
 
 // ── Utilities ──────────────────────────────────────────────────────
 
+// Percorsi delle immagini: in LaTeX \includegraphics{images/tubo_U} funziona anche senza
+// estensione e (con \graphicspath) senza la cartella; il browser invece vuole il file esatto.
+// Qui si cerca il file reale e si riscrive il percorso solo nel testo per l'app (i .tex non cambiano).
+const IMG_DIRS = ['', 'images'];
+const IMG_EXTS = ['', '.png', '.jpg', '.jpeg', '.svg', '.gif', '.webp', '.pdf'];
+const missingImages = new Set();
+
+function resolveImage(p) {
+  for (const dir of IMG_DIRS) {
+    for (const ext of IMG_EXTS) {
+      const rel = path.posix.join(dir, p + ext);
+      const abs = path.join(__dirname, rel);
+      if (fs.existsSync(abs) && fs.statSync(abs).isFile()) return rel;
+    }
+  }
+  return null;
+}
+
+function fixImagePaths(tex, where) {
+  if (!tex) return tex;
+  return tex.replace(/(\\includegraphics\s*(?:\[[^\]]*\])?\s*\{)([^}]+)\}/g, (m, head, p) => {
+    const found = resolveImage(p.trim());
+    if (!found) { missingImages.add(`${p.trim()}  (${where})`); return m; }
+    return `${head}${found}}`;
+  });
+}
+
 function toTopicName(filename) {
   return path.basename(filename, '.tex')
     .split(' ')
@@ -242,9 +269,9 @@ function parseTex(rawContent, topic, subject, category) {
       code: makeCode(topic, sourceId ?? String(exercises.length + 1)),
       tags,
       subtitle: headerTitle ?? makeTitleFrom(body, sourceId),
-      text:     body,
-      solution: normalizeSolution(solutionText),
-      ...(explanationText ? { explanation: explanationText } : {}),
+      text:     fixImagePaths(body, `${topic} ${sourceId}`),
+      solution: fixImagePaths(normalizeSolution(solutionText), `${topic} ${sourceId}`),
+      ...(explanationText ? { explanation: fixImagePaths(explanationText, `${topic} ${sourceId}`) } : {}),
     });
   }
 
@@ -331,3 +358,8 @@ const TOPICS = ${JSON.stringify(topics, null, 2)};
 
 fs.writeFileSync(path.join(ROOT, 'exercises.js'), output, 'utf-8');
 console.log(`\nGenerati ${allExercises.length} esercizi — ${catCount} categorie, ${topicCount} argomenti → exercises.js`);
+
+if (missingImages.size) {
+  console.warn(`\nATTENZIONE: ${missingImages.size} immagini non trovate (non saranno visibili nell'app):`);
+  for (const m of missingImages) console.warn(`  - ${m}`);
+}

@@ -7,19 +7,38 @@ Un cacciatore spara un proiettile alla velocità di $300\ \mathrm{m/s}$ con ango
 \end{enumerate}
 
 \begin{solution}
-Nel moto parabolico il moto orizzontale è uniforme e quello verticale è uniformemente accelerato: i due si studiano separatamente.
 \begin{enumerate}
-\item Il tempo di volo si ricava dal moto verticale: il proiettile torna alla quota di partenza quando la velocità verticale ha invertito completamente il segno. Con $v_{0y} = 300\sin 60^\circ = 259{,}8\ \mathrm{m/s}$:
-\[
-t = \frac{2v_{0y}}{g} = \frac{2\cdot 259{,}8}{9{,}81} \approx \mathbf{53{,}0\ \mathrm{s}}.
-\]
-\item La gittata è lo spazio percorso orizzontalmente in questo tempo; usando la formula compatta $R = v_0^2\sin(2\theta)/g$:
-\[
-R = \frac{v_0^2\sin(2\cdot 60^\circ)}{g} = \frac{300^2\cdot\sin 120^\circ}{9{,}81} \approx \mathbf{7954\ \mathrm{m}}.
-\]
-\item Poiché $\sin(2\cdot 30^\circ) = \sin 60^\circ = \sin 120^\circ$, la gittata a $30^\circ$ è \textbf{identica} a quella a $60^\circ$: angoli complementari danno la stessa gittata.
+    \item $t\approx53{,}0\ \text{s}$
+    \item $R\approx7{,}95\times10^{3}\ \text{m}$ (circa $7945\ \text{m}$)
+    \item la stessa: $R\approx7945\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il moto parabolico si studia come \textbf{due moti indipendenti}: lungo $x$ un moto rettilineo uniforme ($x=v_{0x}t$), lungo $y$ un moto uniformemente accelerato con $a=-g$ ($y=y_0+v_{0y}t-\tfrac12gt^2$). Il tempo $t$ è lo stesso per entrambi.
+Si scompone la velocità iniziale:
+\[\begin{aligned}
+v_{0x} &= 300\cos60^\circ=150\ \text{m/s}\\
+v_{0y} &= 300\sin60^\circ\approx259{,}8\ \text{m/s}
+\end{aligned}\]
+\begin{enumerate}
+    \item Il proiettile torna a terra quando $y=0$:
+    \[\begin{aligned}
+    v_{0y}\,t-\dfrac12 g t^2 &= 0\\
+    t\,(v_{0y}-\dfrac12 g t) &= 0 && \textcolor{gray}{\text{raccolgo $t$}}\\
+    t &= \dfrac{2v_{0y}}{g}=\dfrac{2\cdot259{,}8}{9{,}81}\approx53{,}0\ \text{s} && \textcolor{gray}{\text{scarto $t=0$ (partenza)}}
+    \end{aligned}\]
+    \item Nel tempo di volo il moto orizzontale è uniforme:
+    \[\begin{aligned}
+    R &= v_{0x}\,t=150\cdot52{,}97\approx7945\ \text{m}
+    \end{aligned}\]
+    Lo stesso risultato si ottiene con la formula della gittata $R=\dfrac{v_0^2\sin2\theta}{g}=\dfrac{300^2\sin120^\circ}{9{,}81}$.
+    \item \[\begin{aligned}
+    R_{30^\circ} &= \dfrac{v_0^2\sin60^\circ}{g} && \textcolor{gray}{\text{$2\theta=60^\circ$}}\\
+    \sin60^\circ &= \sin120^\circ && \textcolor{gray}{\text{angoli supplementari}}
+    \end{aligned}\]
+    Quindi $R_{30^\circ}=R_{60^\circ}$: angoli \textbf{complementari} ($30^\circ+60^\circ=90^\circ$) danno la stessa gittata. A $30^\circ$ il volo è più breve ma più veloce in orizzontale.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -33,16 +52,27 @@ Un aereo vola orizzontalmente a $500\ \mathrm{km/h}$ a una quota di $1000\ \math
 
 \begin{solution}
 \begin{enumerate}
-\item Il tempo di caduta dipende solo dal moto verticale, che è una caduta libera da fermo (la velocità iniziale è orizzontale). Da $h = \tfrac{1}{2}gt^2$:
-\[
-t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2000}{9{,}81}} \approx \mathbf{14{,}3\ \mathrm{s}}.
-\]
-\item Orizzontalmente l'oggetto mantiene la velocità dell'aereo (moto uniforme). Convertendo $500\ \mathrm{km/h} = 138{,}9\ \mathrm{m/s}$:
-\[
-x = v_x\,t = 138{,}9\cdot 14{,}3 \approx \mathbf{1986\ \mathrm{m}} \approx 2{,}0\ \mathrm{km}.
-\]
+    \item $t\approx14{,}3\ \text{s}$
+    \item $x\approx1{,}98\times10^{3}\ \text{m}\approx2{,}0\ \text{km}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il moto parabolico si studia come \textbf{due moti indipendenti}: lungo $x$ un moto rettilineo uniforme ($x=v_{0x}t$), lungo $y$ un moto uniformemente accelerato con $a=-g$ ($y=y_0+v_{0y}t-\tfrac12gt^2$). Il tempo $t$ è lo stesso per entrambi.
+L'oggetto ha inizialmente la stessa velocità dell'aereo, tutta orizzontale: $v_{0x}=500\ \text{km/h}$, $v_{0y}=0$.
+\begin{enumerate}
+    \item In verticale è una caduta libera da ferma da $h=1000\ \text{m}$.
+    \[\begin{aligned}
+    h &= \dfrac12 g t^2\\
+    t &= \sqrt{\dfrac{2h}{g}}=\sqrt{\dfrac{2\cdot1000}{9{,}81}}\approx14{,}3\ \text{s}
+    \end{aligned}\]
+    \item In orizzontale l'oggetto continua alla velocità dell'aereo.
+    \[\begin{aligned}
+    v_x &= \dfrac{500}{3{,}6}\approx138{,}9\ \text{m/s} && \textcolor{gray}{\text{da km/h a m/s}}\\
+    x &= v_x\,t=138{,}9\cdot14{,}28\approx1983\ \text{m}
+    \end{aligned}\]
+    L'oggetto tocca terra circa $2\ \text{km}$ più avanti del punto di sgancio, sempre esattamente sotto l'aereo.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -56,16 +86,19 @@ Una pallina è lanciata orizzontalmente da $h = 10\ \mathrm{m}$ con velocità in
 
 \begin{solution}
 \begin{enumerate}
-\item Come in ogni lancio orizzontale, il moto verticale è una caduta libera indipendente dalla velocità iniziale:
-\[
-t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{20}{9{,}81}} \approx \mathbf{1{,}43\ \mathrm{s}}.
-\]
-\item La gittata è la distanza orizzontale coperta a velocità costante in quel tempo:
-\[
-R = v_0\,t = 8{,}5\cdot 1{,}43 \approx \mathbf{12{,}1\ \mathrm{m}}.
-\]
+    \item $t\approx1{,}43\ \text{s}$
+    \item $R\approx12{,}1\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il moto parabolico si studia come \textbf{due moti indipendenti}: lungo $x$ un moto rettilineo uniforme ($x=v_{0x}t$), lungo $y$ un moto uniformemente accelerato con $a=-g$ ($y=y_0+v_{0y}t-\tfrac12gt^2$). Il tempo $t$ è lo stesso per entrambi.
+Nel lancio orizzontale $v_{0y}=0$ e $v_{0x}=v_0=8{,}5\ \text{m/s}$.
+\begin{enumerate}
+    \item La velocità orizzontale non influisce sulla caduta: il tempo è quello di una caduta libera da $10\ \text{m}$.
+    \[\begin{aligned} t &= \sqrt{\dfrac{2h}{g}}=\sqrt{\dfrac{20}{9{,}81}}\approx1{,}43\ \text{s} \end{aligned}\]
+    \item \[\begin{aligned} R &= v_0\,t=8{,}5\cdot1{,}428\approx12{,}1\ \text{m} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -80,21 +113,34 @@ Un cannone posto a $h_0 = 1\ \mathrm{m}$ spara una palla con $v_0 = 4\ \mathrm{m
 
 \begin{solution}
 \begin{enumerate}
-\item Scomponiamo la velocità iniziale lungo gli assi:
-\[
-v_{0x} = v_0\cos 30^\circ = 3{,}46\ \mathrm{m/s}, \qquad v_{0y} = v_0\sin 30^\circ = 2{,}00\ \mathrm{m/s}.
-\]
-\item L'equazione della traiettoria si ottiene ricavando $t = x/v_{0x}$ dal moto orizzontale e sostituendolo nella legge oraria verticale $y = h_0 + v_{0y}t - \tfrac{1}{2}gt^2$:
-\[
-y = 1 + \frac{2{,}00}{3{,}46}\,x - \frac{9{,}81}{2\cdot 3{,}46^2}\,x^2 \approx 1 + 0{,}578\,x - 0{,}410\,x^2.
-\]
-È una parabola con la concavità verso il basso, come atteso.
-\item L'altezza massima si raggiunge quando la velocità verticale si annulla; il dislivello salito è $v_{0y}^2/(2g)$, da sommare alla quota di partenza:
-\[
-h_{max} = h_0 + \frac{v_{0y}^2}{2g} = 1 + \frac{4}{19{,}62} \approx \mathbf{1{,}20\ \mathrm{m}}.
-\]
+    \item $v_{0x}\approx3{,}46\ \text{m/s}$, \ $v_{0y}=2{,}00\ \text{m/s}$
+    \item $y\approx1+0{,}577\,x-0{,}409\,x^2$ \ ($x,y$ in metri)
+    \item $h_{\max}\approx1{,}20\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il moto parabolico si studia come \textbf{due moti indipendenti}: lungo $x$ un moto rettilineo uniforme ($x=v_{0x}t$), lungo $y$ un moto uniformemente accelerato con $a=-g$ ($y=y_0+v_{0y}t-\tfrac12gt^2$). Il tempo $t$ è lo stesso per entrambi.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    v_{0x} &= v_0\cos30^\circ=4\cdot\dfrac{\sqrt3}{2}\approx3{,}46\ \text{m/s}\\
+    v_{0y} &= v_0\sin30^\circ=4\cdot\dfrac12=2{,}00\ \text{m/s}
+    \end{aligned}\]
+    \item La traiettoria è la relazione fra $y$ e $x$: si ricava $t$ dalla legge orizzontale e lo si sostituisce in quella verticale.
+    \[\begin{aligned}
+    x &= v_{0x}\,t \;\Rightarrow\; t=\dfrac{x}{v_{0x}} && \textcolor{gray}{\text{moto orizzontale}}\\
+    y &= h_0+v_{0y}\,\dfrac{x}{v_{0x}}-\dfrac{g}{2}\,\dfrac{x^2}{v_{0x}^2} && \textcolor{gray}{\text{sostituisco $t$}}\\
+    &= 1+\dfrac{2}{3{,}46}\,x-\dfrac{9{,}81}{2\cdot3{,}46^2}\,x^2\\
+    &\approx 1+0{,}577\,x-0{,}409\,x^2
+    \end{aligned}\]
+    È una parabola con la concavità verso il basso (coefficiente di $x^2$ negativo).
+    \item Nel punto più alto la componente verticale della velocità si annulla.
+    \[\begin{aligned}
+    0 &= v_{0y}^2-2g\,\Delta y && \textcolor{gray}{\text{$v_y^2=v_{0y}^2-2g\Delta y$}}\\
+    \Delta y &= \dfrac{v_{0y}^2}{2g}=\dfrac{4}{19{,}62}\approx0{,}20\ \text{m} && \textcolor{gray}{\text{salita sopra il cannone}}\\
+    h_{\max} &= h_0+\Delta y=1+0{,}20=1{,}20\ \text{m}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -103,15 +149,22 @@ h_{max} = h_0 + \frac{v_{0y}^2}{2g} = 1 + \frac{4}{19{,}62} \approx \mathbf{1{,}
 Una pallina è lanciata orizzontalmente da $h = 12\ \mathrm{m}$; il modulo della velocità al suolo è il doppio della velocità iniziale. Determina la velocità iniziale.
 
 \begin{solution}
-Al suolo la velocità ha due componenti: quella orizzontale resta $v_x = v_0$, mentre quella verticale è quella acquisita nella caduta libera:
-\[
-v_y = \sqrt{2gh} = \sqrt{2\cdot 9{,}81\cdot 12} = 15{,}34\ \mathrm{m/s}.
-\]
-Imponiamo la condizione che la velocità finale (modulo) sia doppia di quella iniziale, $\sqrt{v_0^2 + v_y^2} = 2v_0$, ed eleviamo al quadrato:
-\[
-v_0^2 + 235{,}4 = 4v_0^2 \;\Rightarrow\; v_0 = \sqrt{\frac{235{,}4}{3}} \approx \mathbf{8{,}86\ \mathrm{m/s}}.
-\]
+$v_0\approx8{,}86\ \text{m/s}$
 \end{solution}
+\begin{explanation}
+Il moto parabolico si studia come \textbf{due moti indipendenti}: lungo $x$ un moto rettilineo uniforme ($x=v_{0x}t$), lungo $y$ un moto uniformemente accelerato con $a=-g$ ($y=y_0+v_{0y}t-\tfrac12gt^2$). Il tempo $t$ è lo stesso per entrambi.
+Al suolo la velocità ha due componenti perpendicolari: quella orizzontale non cambia ($v_x=v_0$), quella verticale è quella acquistata cadendo da $h=12\ \text{m}$.
+\[\begin{aligned}
+v_y^2 &= 2gh=2\cdot9{,}81\cdot12\approx235{,}4\ \text{m}^2/\text{s}^2 && \textcolor{gray}{\text{caduta libera da ferma in verticale}}\\
+v^2 &= v_x^2+v_y^2=v_0^2+235{,}4 && \textcolor{gray}{\text{teorema di Pitagora}}
+\end{aligned}\]
+Ora si impone che il modulo finale sia il doppio di quello iniziale, $v=2v_0$:
+\[\begin{aligned}
+v_0^2+235{,}4 &= (2v_0)^2=4v_0^2\\
+3v_0^2 &= 235{,}4 && \textcolor{gray}{\text{porto $v_0^2$ a destra}}\\
+v_0 &= \sqrt{\dfrac{235{,}4}{3}}\approx8{,}86\ \text{m/s}
+\end{aligned}\]
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -128,20 +181,31 @@ Un ragazzo lancia un sacchetto di sabbia sopra un muro alto $4\ \mathrm{m}$ post
 Quanto dura il volo del sacchetto?
 \end{minipage}
 \begin{solution}
-Scomponiamo la velocità iniziale:
-\[
-v_{0x} = 7{,}5\cos 80^\circ = 1{,}302\ \mathrm{m/s}, \qquad v_{0y} = 7{,}5\sin 80^\circ = 7{,}386\ \mathrm{m/s}.
-\]
-Verifichiamo innanzitutto che il sacchetto superi il muro. Esso raggiunge l'ascissa del muro ($x = 1{,}3\ \mathrm{m}$) all'istante $t_1 = 1{,}3/1{,}302 \approx 1{,}0\ \mathrm{s}$, a una quota
-\[
-y(t_1) = 1{,}5 + 7{,}386\cdot 1 - \tfrac{1}{2}\cdot 9{,}81\cdot 1^2 \approx 3{,}99\ \mathrm{m} \approx 4\ \mathrm{m},
-\]
-quindi passa appena sopra il muro. La durata totale del volo si trova imponendo il ritorno a terra ($y = 0$):
-\[
-1{,}5 + 7{,}386\,t - 4{,}905\,t^2 = 0 \;\Rightarrow\; t \approx \mathbf{1{,}68\ \mathrm{s}},
-\]
-prendendo la soluzione positiva dell'equazione di secondo grado.
+$t\approx1{,}69\ \text{s}$
 \end{solution}
+\begin{explanation}
+Il moto parabolico si studia come \textbf{due moti indipendenti}: lungo $x$ un moto rettilineo uniforme ($x=v_{0x}t$), lungo $y$ un moto uniformemente accelerato con $a=-g$ ($y=y_0+v_{0y}t-\tfrac12gt^2$). Il tempo $t$ è lo stesso per entrambi.
+Con l'origine ai piedi del ragazzo, $y_0=1{,}5\ \text{m}$. Scompongo la velocità iniziale:
+\[\begin{aligned}
+v_{0x} &= 7{,}5\cos80^\circ\approx1{,}302\ \text{m/s}\\
+v_{0y} &= 7{,}5\sin80^\circ\approx7{,}386\ \text{m/s}
+\end{aligned}\]
+\textbf{Il muro.} Prima di tutto controllo dove si trova il sacchetto quando arriva al muro ($x=1{,}3\ \text{m}$).
+\[\begin{aligned}
+t_1 &= \dfrac{1{,}3}{1{,}302}\approx1{,}00\ \text{s} && \textcolor{gray}{\text{dal moto orizzontale}}\\
+y(t_1) &= 1{,}5+7{,}386\cdot1{,}00-4{,}905\cdot1{,}00^2\approx3{,}99\ \text{m}
+\end{aligned}\]
+Il sacchetto arriva praticamente all'altezza della cima del muro ($4\ \text{m}$): lo sfiora. Con i dati arrotondati del testo la differenza di un centimetro non è significativa, quindi si suppone che passi.
+
+\textbf{Durata del volo.} Il sacchetto tocca terra quando $y=0$:
+\[\begin{aligned}
+1{,}5+7{,}386\,t-4{,}905\,t^2 &= 0\\
+4{,}905\,t^2-7{,}386\,t-1{,}5 &= 0 && \textcolor{gray}{\text{cambio segno}}\\
+t &= \dfrac{7{,}386\pm\sqrt{7{,}386^2+4\cdot4{,}905\cdot1{,}5}}{2\cdot4{,}905} && \textcolor{gray}{\text{formula risolutiva}}\\
+&= \dfrac{7{,}386\pm9{,}163}{9{,}81}
+\end{aligned}\]
+La soluzione negativa non ha significato fisico; resta $t\approx\dfrac{16{,}55}{9{,}81}\approx1{,}69\ \text{s}$.
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -154,22 +218,30 @@ David lancia un sasso con la fionda a $45^\circ$ dall'altezza $h_0 = 70\ \mathrm
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Con $\theta = 45^\circ$ le componenti sono uguali, $v_{0x} = v_{0y} = v_0/\sqrt{2}$. Dal moto orizzontale ricaviamo il tempo per raggiungere Golia:
-    \[
-    d = v_{0x}\,t \;\Rightarrow\; t = \frac{d\sqrt{2}}{v_0} = \frac{12\sqrt{2}}{v_0}.
-    \]
-    Sostituiamo nella legge oraria verticale imponendo $y = H$ all'arrivo:
-    \[
-    H = h_0 + v_{0y}t - \tfrac{1}{2}gt^2 \;\Rightarrow\; 1{,}80 = 0{,}70 + \frac{v_0}{\sqrt{2}}\cdot\frac{12\sqrt{2}}{v_0} - \frac{g}{2}\cdot\frac{288}{v_0^2}.
-    \]
-    Il termine lineare si semplifica e l'equazione si risolve rispetto a $v_0^2$:
-    \[
-    1{,}10 = 12 - \frac{1413{,}4}{v_0^2} \;\Rightarrow\; v_0^2 = \frac{1413{,}4}{10{,}90} \approx 129{,}7 \;\Rightarrow\; v_0 \approx \mathbf{11{,}4\ \mathrm{m/s}}.
-    \]
-    \item La velocità di lancio è la velocità tangenziale che la fionda imprime al sasso, $v_0 = \omega r = 2\pi f\,r$. Ricavando la frequenza:
-    \[
-    f = \frac{v_0}{2\pi r} = \frac{11{,}4}{2\pi\cdot 0{,}20} \approx \mathbf{9{,}07\ \mathrm{Hz}}.
-    \]
+    \item $v_0\approx11{,}4\ \text{m/s}$
+    \item $f\approx9{,}06\ \text{Hz}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il moto parabolico si studia come \textbf{due moti indipendenti}: lungo $x$ un moto rettilineo uniforme ($x=v_{0x}t$), lungo $y$ un moto uniformemente accelerato con $a=-g$ ($y=y_0+v_{0y}t-\tfrac12gt^2$). Il tempo $t$ è lo stesso per entrambi.
+\begin{enumerate}
+    \item A $45^\circ$ seno e coseno valgono $\tfrac{\sqrt2}{2}$, quindi $v_{0x}=v_{0y}=\dfrac{v_0}{\sqrt2}$. L'incognita è $v_0$: dal moto orizzontale ricavo il tempo di arrivo in funzione di $v_0$.
+    \[\begin{aligned}
+    d &= \dfrac{v_0}{\sqrt2}\,t \;\Rightarrow\; t=\dfrac{\sqrt2\,d}{v_0}=\dfrac{12\sqrt2}{v_0}
+    \end{aligned}\]
+    In quell'istante il sasso deve trovarsi alla quota dell'occhio, $y=H$:
+    \[\begin{aligned}
+    H &= h_0+v_{0y}\,t-\dfrac12 g t^2\\
+    1{,}80 &= 0{,}70+\dfrac{v_0}{\sqrt2}\cdot\dfrac{12\sqrt2}{v_0}-\dfrac{9{,}81}{2}\cdot\dfrac{288}{v_0^2} && \textcolor{gray}{\text{sostituisco $t$}}\\
+    1{,}80 &= 0{,}70+12-\dfrac{1412{,}6}{v_0^2} && \textcolor{gray}{\text{il secondo termine vale $d=12$}}\\
+    \dfrac{1412{,}6}{v_0^2} &= 10{,}90\\
+    v_0^2 &= \dfrac{1412{,}6}{10{,}90}\approx129{,}6 \;\Rightarrow\; v_0\approx11{,}4\ \text{m/s}
+    \end{aligned}\]
+    \item Prima del lancio il sasso gira nella fionda di moto circolare: al rilascio parte con la velocità tangenziale $v=\omega r=2\pi f r$.
+    \[\begin{aligned}
+    f &= \dfrac{v_0}{2\pi r}=\dfrac{11{,}38}{2\pi\cdot0{,}20}\approx9{,}06\ \text{Hz} && \textcolor{gray}{\text{$r=20\ \text{cm}=0{,}20\ \text{m}$}}
+    \end{aligned}\]
+    Circa nove giri al secondo.
+\end{enumerate}
+\end{explanation}
 \end{question}

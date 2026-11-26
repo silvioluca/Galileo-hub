@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Regole di sicurezza di Firestore per Galileo Hub.
+// Copiale nella Console Firebase → Firestore Database → Regole, poi premi «Pubblica».
+//
+// Solo l'account Google indicato qui sotto può leggere, creare, modificare ed
+// eliminare le verifiche, e solo quelle che ha salvato lui. Tutti gli altri
+// (anche se riescono a fare il login) non vedono nulla.
+// Sostituisci l'indirizzo con quello del tuo account Google.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function proprietario() {
+      return request.auth != null
+        && request.auth.token.email == 'IL_TUO_INDIRIZZO@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /verifiche/{id} {
+      allow read, delete: if proprietario() && resource.data.owner == request.auth.uid;
+      allow create: if proprietario() && request.resource.data.owner == request.auth.uid;
+      // una modifica non può cambiare il proprietario
+      allow update: if proprietario() && resource.data.owner == request.auth.uid
+                    && request.resource.data.owner == request.auth.uid;
+
+      // immagini importate nella verifica dall'editor (una per documento)
+      match /file/{f} {
+        allow read, delete: if proprietario() && resource.data.owner == request.auth.uid;
+        allow create: if proprietario() && request.resource.data.owner == request.auth.uid;
+        allow update: if proprietario() && resource.data.owner == request.auth.uid
+                      && request.resource.data.owner == request.auth.uid;
+      }
+    }
+
+    // tutto il resto del database è chiuso
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

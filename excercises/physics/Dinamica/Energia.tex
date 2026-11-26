@@ -4,12 +4,16 @@
 \begin{question}[ID=1.1, subtitle={Lavoro di una forza costante inclinata di 30°}, tags={lavoro, energia}, difficulty=facile]
 Una forza costante $\vec{F}$ di intensità $F = 15\ \text{N}$ agisce su un corpo, inclinata di $30^\circ$ rispetto allo spostamento, e lo sposta di $s = 4\ \text{m}$. Calcola il lavoro compiuto dalla forza.
 \begin{solution}
-Il lavoro di una forza costante dipende solo dalla componente della forza lungo lo spostamento, cioè da $F\cos\theta$:
-\[
-W = F\,s\,\cos 30^\circ = 15\cdot 4\cdot \frac{\sqrt{3}}{2} = 30\sqrt{3} \approx \mathbf{52{,}0\ \text{J}}.
-\]
-La componente perpendicolare della forza non compie lavoro perché non produce spostamento nella propria direzione.
+$W=30\sqrt3\ \text{J}\approx52{,}0\ \text{J}$
 \end{solution}
+\begin{explanation}
+Il lavoro di una forza costante è $W=F\,s\cos\theta$, dove $\theta$ è l'angolo fra forza e spostamento: conta solo la componente della forza parallela allo spostamento.
+\[\begin{aligned}
+W &= F\,s\cos30^\circ\\
+&= 15\cdot4\cdot\dfrac{\sqrt3}{2}=30\sqrt3\approx52{,}0\ \text{J}
+\end{aligned}\]
+La componente perpendicolare ($F\sin30^\circ$) non compie lavoro.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -22,16 +26,25 @@ Un peso di massa $m = 2\ \text{kg}$ viene sollevato verticalmente fino a un'alte
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Per sollevare il corpo a velocità costante la forza motrice equilibra il peso, quindi il lavoro coincide con l'aumento di energia potenziale gravitazionale:
-    \[
-    W = mgh = 2\cdot 9{,}81\cdot 2{,}5 = \mathbf{49{,}1\ \text{J}}.
-    \]
-    \item Nella caduta libera tutta l'energia potenziale si converte in energia cinetica, $mgh = \tfrac{1}{2}mv^2$, da cui (la massa si semplifica):
-    \[
-    v = \sqrt{2gh} = \sqrt{2\cdot 9{,}81\cdot 2{,}5} \approx \mathbf{7{,}0\ \text{m/s}}.
-    \]
+    \item $W\approx49{,}1\ \text{J}$
+    \item $v\approx7{,}0\ \text{m/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Per sollevare il peso lentamente (a velocità costante) la forza deve equilibrare il peso: $F=mg$, parallela allo spostamento verticale $h$.
+    \[\begin{aligned}
+    W &= F\,h=mgh=2\cdot9{,}81\cdot2{,}5\approx49{,}1\ \text{J}
+    \end{aligned}\]
+    Questo lavoro è immagazzinato come energia potenziale gravitazionale.
+    \item Nella caduta senza attrito l'energia meccanica si conserva: la potenziale diventa cinetica.
+    \[\begin{aligned}
+    mgh &= \dfrac12mv^2\\
+    v &= \sqrt{2gh} && \textcolor{gray}{\text{la massa si semplifica}}\\
+    &= \sqrt{2\cdot9{,}81\cdot2{,}5}\approx7{,}0\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -44,16 +57,25 @@ Una forza variabile $F(x) = 20 - 4x$ (in newton) agisce su una particella che si
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Quando la forza varia con la posizione, il lavoro è l'integrale di $F(x)$ lungo lo spostamento (l'area sotto il grafico $F$-$x$):
-    \[
-    W = \int_0^3 (20 - 4x)\,dx = \bigl[20x - 2x^2\bigr]_0^3 = 60 - 18 = \mathbf{42\ \text{J}}.
-    \]
-    \item Per il teorema dell'energia cinetica il lavoro totale uguaglia la variazione di energia cinetica; partendo da fermo, $W = \tfrac{1}{2}mv^2$:
-    \[
-    v = \sqrt{\frac{2W}{m}} = \sqrt{\frac{2\cdot 42}{1{,}5}} = \sqrt{56} \approx \mathbf{7{,}5\ \text{m/s}}.
-    \]
+    \item $W=42\ \text{J}$
+    \item $v=\sqrt{56}\approx7{,}5\ \text{m/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Se la forza cambia con la posizione, $F\cdot s$ non basta: il lavoro è l'area sotto il grafico $F(x)$, cioè l'integrale.
+    \[\begin{aligned}
+    W &= \int_0^3(20-4x)\,dx\\
+    &= \Big[20x-2x^2\Big]_0^3 && \textcolor{gray}{\text{primitiva}}\\
+    &= 60-18=42\ \text{J}
+    \end{aligned}\]
+    Il grafico è una retta da $F(0)=20\ \text{N}$ a $F(3)=8\ \text{N}$: l'area è un trapezio, $\tfrac{(20+8)\cdot3}{2}=42\ \text{J}$.
+    \item \[\begin{aligned}
+    W &= \dfrac12mv^2-0 && \textcolor{gray}{\text{teorema dell'energia cinetica, parte da ferma}}\\
+    v &= \sqrt{\dfrac{2W}{m}}=\sqrt{\dfrac{2\cdot42}{1{,}5}}=\sqrt{56}\approx7{,}5\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -66,16 +88,23 @@ Una slitta di massa $m = 12\ \text{kg}$, inizialmente ferma, viene trainata su u
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Solo la componente orizzontale della forza compie lavoro lungo lo spostamento:
-    \[
-    W = Fs\cos 25^\circ = 80\cdot 10\cdot 0{,}906 \approx \mathbf{725\ \text{J}}.
-    \]
-    \item In assenza di attrito tutto il lavoro si trasforma in energia cinetica; partendo da ferma, $W = \tfrac{1}{2}mv^2$:
-    \[
-    v = \sqrt{\frac{2W}{m}} = \sqrt{\frac{2\cdot 725}{12}} \approx \mathbf{11{,}0\ \text{m/s}}.
-    \]
+    \item $W\approx725\ \text{J}$
+    \item $v\approx11{,}0\ \text{m/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Lo spostamento è orizzontale: lavora solo la componente orizzontale della forza.
+    \[\begin{aligned}
+    W &= F\,s\cos25^\circ=80\cdot10\cdot0{,}906\approx725\ \text{J}
+    \end{aligned}\]
+    \item Il piano è liscio; peso e reazione del piano sono perpendicolari allo spostamento e non compiono lavoro. Quindi il lavoro totale è quello della forza di traino.
+    \[\begin{aligned}
+    W &= \dfrac12mv^2 && \textcolor{gray}{\text{teorema dell'energia cinetica}}\\
+    v &= \sqrt{\dfrac{2\cdot725}{12}}\approx11{,}0\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -88,22 +117,31 @@ Una particella di massa $m = 0{,}5\ \text{kg}$ si muove secondo la legge oraria 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Esprimiamo lo spostamento infinitesimo $d\vec{r} = \dot{\vec{r}}\,dt$ e calcoliamo il prodotto scalare con la forza:
-    \[
-    d\vec{r} = (4t\,\hat{\imath} + 3t^2\,\hat{\jmath})\,dt, \qquad
-    \vec{F}\cdot d\vec{r} = (6t\cdot 4t + 9t^2\cdot 3t^2)\,dt = (24t^2 + 27t^4)\,dt.
-    \]
-    Integrando lungo il moto:
-    \[
-    W = \int_0^2 (24t^2 + 27t^4)\,dt = \bigl[8t^3 + \tfrac{27}{5}t^5\bigr]_0^2 = 64 + 172{,}8 \approx \mathbf{237\ \text{J}}.
-    \]
-    \item Dalla traiettoria, la velocità al tempo $t = 2$ è $\vec{v}(2) = 8\,\hat{\imath} + 12\,\hat{\jmath}$, quindi
-    \[
-    K = \tfrac{1}{2}m\,|\vec{v}|^2 = \tfrac{1}{2}\cdot 0{,}5\cdot(64 + 144) = 52\ \text{J}.
-    \]
-    Poiché $W_F = 237\ \text{J} \neq \Delta K = 52\ \text{J}$, la forza $\vec{F}$ \emph{non} è l'unica forza agente: le forze vincolari compiono un lavoro $W_{vinc} = \Delta K - W_F = 52 - 237 = -185\ \text{J}$, in accordo con il teorema dell'energia cinetica applicato a \emph{tutte} le forze.
+    \item $W=236{,}8\ \text{J}\approx237\ \text{J}$
+    \item $E_k(2)=52\ \text{J}$: è diverso da $W_F$, quindi sulla particella agiscono anche altre forze, che compiono in totale $-185\ \text{J}$.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Lungo la traiettoria lo spostamento infinitesimo è $d\vec r=\vec v\,dt$, con $\vec v=\dfrac{d\vec r}{dt}$.
+    \[\begin{aligned}
+    \vec v &= 4t\,\hat\imath+3t^2\,\hat\jmath && \textcolor{gray}{\text{derivo $\vec r(t)$}}\\
+    \vec F\cdot\vec v &= 6t\cdot4t+9t^2\cdot3t^2=24t^2+27t^4 && \textcolor{gray}{\text{prodotto scalare}}\\
+    W &= \int_0^2(24t^2+27t^4)\,dt=\Big[8t^3+\dfrac{27}{5}t^5\Big]_0^2\\
+    &= 64+172{,}8=236{,}8\ \text{J}
+    \end{aligned}\]
+    \item L'energia cinetica si ricava direttamente dalla velocità, che è nota dalla legge oraria.
+    \[\begin{aligned}
+    \vec v(2) &= 8\,\hat\imath+12\,\hat\jmath\ \text{m/s}, \qquad |\vec v|^2=64+144=208\\
+    E_k(2) &= \dfrac12\cdot0{,}5\cdot208=52\ \text{J} && \textcolor{gray}{\text{$E_k(0)=0$}}
+    \end{aligned}\]
+    Il teorema dell'energia cinetica vale per il lavoro di \emph{tutte} le forze. Poiché $W_F=236{,}8\ \text{J}\neq\Delta E_k=52\ \text{J}$, la forza $\vec F$ non può essere l'unica: le altre forze (non indicate nel testo) compiono
+    \[\begin{aligned}
+    W_{\text{altre}} &= \Delta E_k-W_F=52-236{,}8\approx-185\ \text{J}.
+    \end{aligned}\]
+    Verifica: la forza risultante è $m\vec a=0{,}5\,(4\,\hat\imath+6t\,\hat\jmath)$ e il suo lavoro $\int_0^2(8t+9t^3)\,dt=16+36=52\ \text{J}$, proprio $\Delta E_k$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -117,16 +155,25 @@ Un uomo di massa $m = 70\ \text{kg}$ guida una motocicletta di massa $M = 200\ \
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item L'energia è il prodotto della potenza (costante) per il tempo:
-    \[
-    E = P\,\Delta t = 11\,000\cdot 10 = \mathbf{110\ \text{kJ}}.
-    \]
-    \item Tutta l'energia erogata aumenta l'energia cinetica del sistema (massa totale $m_{tot} = 270\ \text{kg}$, velocità iniziale $v_0 = 5\ \text{m/s}$). Dal teorema dell'energia cinetica $E = \tfrac{1}{2}m_{tot}v^2 - \tfrac{1}{2}m_{tot}v_0^2$:
-    \[
-    v = \sqrt{v_0^2 + \frac{2E}{m_{tot}}} = \sqrt{25 + \frac{220\,000}{270}} \approx \sqrt{840} \approx \mathbf{29{,}0\ \text{m/s}} \approx 104\ \text{km/h}.
-    \]
+    \item $E=110\ \text{kJ}$
+    \item $v\approx29{,}0\ \text{m/s}\approx104\ \text{km/h}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'energia cinetica} (delle forze vive): il lavoro totale di \emph{tutte} le forze che agiscono su un corpo è uguale alla variazione della sua energia cinetica, $W_{\text{tot}}=\Delta E_k=\tfrac12mv_f^2-\tfrac12mv_i^2$.
+\begin{enumerate}
+    \item La potenza è energia per unità di tempo: con potenza costante $E=P\,\Delta t$.
+    \[\begin{aligned} E &= 11\,000\ \text{W}\cdot10\ \text{s}=110\,000\ \text{J}=110\ \text{kJ} \end{aligned}\]
+    \item Senza attriti tutta questa energia diventa energia cinetica di moto e pilota insieme.
+    \[\begin{aligned}
+    m_{\text{tot}} &= 70+200=270\ \text{kg}, \qquad v_0=\dfrac{18}{3{,}6}=5\ \text{m/s}\\
+    E &= \dfrac12m_{\text{tot}}v^2-\dfrac12m_{\text{tot}}v_0^2\\
+    v &= \sqrt{v_0^2+\dfrac{2E}{m_{\text{tot}}}} && \textcolor{gray}{\text{ricavo $v$}}\\
+    &= \sqrt{25+\dfrac{220\,000}{270}}=\sqrt{839{,}8}\approx29{,}0\ \text{m/s}
+    \end{aligned}\]
+    Moltiplicando per $3{,}6$: circa $104\ \text{km/h}$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -134,12 +181,18 @@ Un uomo di massa $m = 70\ \text{kg}$ guida una motocicletta di massa $M = 200\ \
 \begin{question}[ID=2.2, subtitle={Energia per accelerare una moto da 25 a 50 km/h}, tags={forze vive, energia}, difficulty=facile]
 Una moto (con conducente) di massa $m = 500\ \text{kg}$ accelera da $v_i = 25\ \text{km/h}$ a $v_f = 50\ \text{km/h}$. Calcola l'energia necessaria per ottenere questa variazione di velocità.
 \begin{solution}
-Per il teorema dell'energia cinetica, l'energia richiesta è pari alla variazione di energia cinetica. Convertiamo prima le velocità in m/s: $v_i = 6{,}94\ \text{m/s}$ e $v_f = 13{,}89\ \text{m/s}$. Quindi
-\[
-\Delta E_k = \tfrac{1}{2}m\,(v_f^2 - v_i^2) = \tfrac{1}{2}\cdot 500\cdot(13{,}89^2 - 6{,}94^2) = 250\cdot(192{,}9 - 48{,}2) \approx \mathbf{36{,}2\ \text{kJ}}.
-\]
-Si noti che, pur raddoppiando la velocità, l'energia cresce con il suo quadrato.
+$\Delta E_k\approx36{,}2\ \text{kJ}$
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'energia cinetica} (delle forze vive): il lavoro totale di \emph{tutte} le forze che agiscono su un corpo è uguale alla variazione della sua energia cinetica, $W_{\text{tot}}=\Delta E_k=\tfrac12mv_f^2-\tfrac12mv_i^2$.
+L'energia necessaria è la variazione di energia cinetica. Prima si convertono le velocità in m/s.
+\[\begin{aligned}
+v_i &= \dfrac{25}{3{,}6}\approx6{,}94\ \text{m/s}, \qquad v_f=\dfrac{50}{3{,}6}\approx13{,}89\ \text{m/s}\\
+\Delta E_k &= \dfrac12m\,(v_f^2-v_i^2)\\
+&= \dfrac12\cdot500\cdot(192{,}9-48{,}2)\approx36{,}2\times10^{3}\ \text{J}
+\end{aligned}\]
+La velocità raddoppia, ma l'energia cinetica quadruplica: passare da 25 a 50 km/h costa tre volte l'energia che serve per passare da 0 a 25 km/h.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -152,16 +205,22 @@ Un blocco di massa $m = 3\ \text{kg}$ parte da fermo e scivola lungo un piano in
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Per il teorema dell'energia cinetica, l'energia alla base è la somma del lavoro del peso ($mgh$) e di quello della forza esterna:
-    \[
-    E_k = mgh + W_{est} = 3\cdot 9{,}81\cdot 2{,}5 + 18 = 73{,}6 + 18 = \mathbf{91{,}6\ \text{J}}.
-    \]
-    \item Dalla definizione $E_k = \tfrac{1}{2}mv^2$ ricaviamo la velocità:
-    \[
-    v = \sqrt{\frac{2E_k}{m}} = \sqrt{\frac{2\cdot 91{,}6}{3}} \approx \mathbf{7{,}8\ \text{m/s}}.
-    \]
+    \item $E_k\approx91{,}6\ \text{J}$
+    \item $v\approx7{,}8\ \text{m/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'energia cinetica} (delle forze vive): il lavoro totale di \emph{tutte} le forze che agiscono su un corpo è uguale alla variazione della sua energia cinetica, $W_{\text{tot}}=\Delta E_k=\tfrac12mv_f^2-\tfrac12mv_i^2$.
+\begin{enumerate}
+    \item Sul blocco lavorano il peso ($+mgh$, perché scende) e la forza esterna ($+18\ \text{J}$); la reazione del piano liscio è perpendicolare allo spostamento e non lavora.
+    \[\begin{aligned}
+    W_{\text{peso}} &= mgh=3\cdot9{,}81\cdot2{,}5\approx73{,}6\ \text{J}\\
+    E_k &= 0+W_{\text{peso}}+W_{\text{est}} && \textcolor{gray}{\text{parte da fermo}}\\
+    &= 73{,}6+18=91{,}6\ \text{J}
+    \end{aligned}\]
+    \item \[\begin{aligned} v &= \sqrt{\dfrac{2E_k}{m}}=\sqrt{\dfrac{2\cdot91{,}6}{3}}\approx7{,}8\ \text{m/s} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -174,19 +233,27 @@ Una slitta di massa $m = 10\ \text{kg}$, inizialmente ferma, viene tirata su per
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Il lavoro totale è la somma dei lavori della forza di traino (motore), del peso (resistente, componente lungo il piano $mg\sin 20^\circ$) e dell'attrito (resistente):
-    \[
-    W_{tot} = Fs - mg\sin 20^\circ\, s - f s = 60\cdot 5 - 10\cdot 9{,}81\cdot\sin 20^\circ\cdot 5 - 18\cdot 5,
-    \]
-    \[
-    W_{tot} = 300 - 167{,}6 - 90 = \mathbf{42{,}4\ \text{J}}.
-    \]
-    \item Partendo da ferma, per il teorema dell'energia cinetica $W_{tot} = \tfrac{1}{2}mv^2$:
-    \[
-    v = \sqrt{\frac{2W_{tot}}{m}} = \sqrt{\frac{2\cdot 42{,}4}{10}} \approx \mathbf{2{,}9\ \text{m/s}}.
-    \]
+    \item $W_{\text{tot}}\approx42{,}2\ \text{J}$
+    \item $v\approx2{,}9\ \text{m/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'energia cinetica} (delle forze vive): il lavoro totale di \emph{tutte} le forze che agiscono su un corpo è uguale alla variazione della sua energia cinetica, $W_{\text{tot}}=\Delta E_k=\tfrac12mv_f^2-\tfrac12mv_i^2$.
+\begin{enumerate}
+    \item Si calcola il lavoro di ogni forza lungo lo spostamento $s=5\ \text{m}$ (su per il piano):
+    \[\begin{aligned}
+    W_F &= F\,s=60\cdot5=300\ \text{J} && \textcolor{gray}{\text{forza parallela allo spostamento}}\\
+    W_P &= -mg\sin20^\circ\cdot s=-10\cdot9{,}81\cdot0{,}342\cdot5\approx-167{,}8\ \text{J} && \textcolor{gray}{\text{la componente del peso si oppone}}\\
+    W_f &= -f\,s=-18\cdot5=-90\ \text{J} && \textcolor{gray}{\text{l'attrito si oppone}}\\
+    W_{\text{tot}} &= 300-167{,}8-90\approx42{,}2\ \text{J}
+    \end{aligned}\]
+    La reazione normale del piano non compie lavoro.
+    \item \[\begin{aligned}
+    W_{\text{tot}} &= \dfrac12mv^2 && \textcolor{gray}{\text{parte da ferma}}\\
+    v &= \sqrt{\dfrac{2\cdot42{,}2}{10}}\approx2{,}9\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -200,21 +267,28 @@ Una particella di massa $m = 0{,}4\ \text{kg}$ si muove lungo l'asse $x$ sotto l
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Il lavoro della forza tra $0$ e $2\ \text{m}$ è l'integrale di $F(x)$:
-    \[
-    W(0\to 2) = \int_0^2 (12x - 3x^2)\,dx = \bigl[6x^2 - x^3\bigr]_0^2 = 24 - 8 = 16\ \text{J}.
-    \]
-    Sommando all'energia cinetica iniziale $K_0 = \tfrac{1}{2}\cdot 0{,}4\cdot 2^2 = 0{,}8\ \text{J}$:
-    \[
-    K(2) = K_0 + W = 0{,}8 + 16 = \mathbf{16{,}8\ \text{J}}.
-    \]
-    \item Dalla definizione di energia cinetica:
-    \[
-    v = \sqrt{\frac{2K(2)}{m}} = \sqrt{\frac{2\cdot 16{,}8}{0{,}4}} = \sqrt{84} \approx \mathbf{9{,}2\ \text{m/s}}.
-    \]
-    \item La particella si arresta dove l'energia cinetica si annulla. Generalizzando il calcolo del lavoro fino a una posizione $x$, $K(x) = 0{,}8 + 6x^2 - x^3$; ponendo $K(x) = 0$ si trova (numericamente) $x \approx 6{,}02\ \text{m}$: la particella si arresta intorno a $\mathbf{x \approx 6\ \text{m}}$.
+    \item $E_k(2)=16{,}8\ \text{J}$
+    \item $v=\sqrt{84}\approx9{,}2\ \text{m/s}$
+    \item Sì: in $x\approx6{,}0\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\textbf{Teorema dell'energia cinetica} (delle forze vive): il lavoro totale di \emph{tutte} le forze che agiscono su un corpo è uguale alla variazione della sua energia cinetica, $W_{\text{tot}}=\Delta E_k=\tfrac12mv_f^2-\tfrac12mv_i^2$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    E_{k,0} &= \dfrac12\cdot0{,}4\cdot2^2=0{,}8\ \text{J} && \textcolor{gray}{\text{energia iniziale}}\\
+    W &= \int_0^2(12x-3x^2)\,dx=\Big[6x^2-x^3\Big]_0^2=24-8=16\ \text{J}\\
+    E_k(2) &= E_{k,0}+W=0{,}8+16=16{,}8\ \text{J}
+    \end{aligned}\]
+    \item \[\begin{aligned} v &= \sqrt{\dfrac{2\cdot16{,}8}{0{,}4}}=\sqrt{84}\approx9{,}2\ \text{m/s} \end{aligned}\]
+    \item Ripeto il calcolo fino a una posizione generica $x$: la particella si ferma dove l'energia cinetica si annulla.
+    \[\begin{aligned}
+    E_k(x) &= 0{,}8+6x^2-x^3 && \textcolor{gray}{\text{stesso integrale, fra 0 e $x$}}\\
+    0{,}8+x^2(6-x) &= 0 && \textcolor{gray}{\text{impongo $E_k=0$}}
+    \end{aligned}\]
+    Per $0<x<6$ il termine $x^2(6-x)$ è positivo, quindi $E_k$ non si annulla; oltre $x=6$ la forza è negativa (frena) e $E_k$ diminuisce rapidamente. Per tentativi: $E_k(6)=0{,}8$, $E_k(6{,}05)\approx-1{,}0$, quindi la particella si arresta in $x\approx6{,}02\ \text{m}$ e poi torna indietro.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -223,11 +297,17 @@ Una particella di massa $m = 0{,}4\ \text{kg}$ si muove lungo l'asse $x$ sotto l
 \begin{question}[ID=3.1, subtitle={Pallina in caduta libera da 2 m}, tags={conservazione energia, caduta libera}, difficulty=facile]
 Una pallina di massa $m = 0{,}1\ \text{kg}$ cade da un'altezza $h = 2\ \text{m}$ senza velocità iniziale. Usando la conservazione dell'energia, determina la velocità con cui arriva al suolo.
 \begin{solution}
-In assenza di attrito l'energia meccanica si conserva: l'energia potenziale iniziale si trasforma interamente in energia cinetica finale, $mgh = \tfrac{1}{2}mv^2$. La massa si semplifica e si ottiene la classica formula della caduta libera:
-\[
-v = \sqrt{2gh} = \sqrt{2\cdot 9{,}81\cdot 2} = \sqrt{39{,}2} \approx \mathbf{6{,}26\ \text{m/s}}.
-\]
+$v\approx6{,}26\ \text{m/s}$
 \end{solution}
+\begin{explanation}
+Se agiscono solo forze conservative (peso, forza elastica) l'\textbf{energia meccanica} $E=E_k+U$ si conserva. Le forze non conservative (attrito) la fanno variare di una quantità pari al loro lavoro: $E_f=E_i+W_{nc}$.
+Nella caduta libera agisce solo il peso: l'energia potenziale iniziale si trasforma tutta in cinetica.
+\[\begin{aligned}
+mgh &= \dfrac12mv^2 && \textcolor{gray}{\text{$E_i=E_f$}}\\
+v &= \sqrt{2gh}=\sqrt{2\cdot9{,}81\cdot2}=\sqrt{39{,}24}\approx6{,}26\ \text{m/s}
+\end{aligned}\]
+La massa si semplifica: il risultato vale per qualunque corpo.
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -241,20 +321,26 @@ Un blocco di massa $m = 3\ \text{kg}$ scivola lungo un piano inclinato partendo 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item All'inizio il blocco è fermo, quindi l'energia meccanica è tutta potenziale:
-    \[
-    E_{mec,i} = mgh = 3\cdot 9{,}81\cdot 1{,}8 = \mathbf{52{,}9\ \text{J}}.
-    \]
-    \item L'attrito è una forza non conservativa: sottrae energia meccanica pari al suo lavoro (in valore assoluto):
-    \[
-    E_{mec,f} = E_{mec,i} + W_{attrito} = 52{,}9 - 4{,}5 = \mathbf{48{,}4\ \text{J}}.
-    \]
-    \item Alla base tutta l'energia meccanica residua è cinetica:
-    \[
-    v = \sqrt{\frac{2E_{mec,f}}{m}} = \sqrt{\frac{2\cdot 48{,}4}{3}} \approx \mathbf{5{,}68\ \text{m/s}}.
-    \]
+    \item $E_i\approx53{,}0\ \text{J}$
+    \item $E_f\approx48{,}5\ \text{J}$
+    \item $v\approx5{,}68\ \text{m/s}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Se agiscono solo forze conservative (peso, forza elastica) l'\textbf{energia meccanica} $E=E_k+U$ si conserva. Le forze non conservative (attrito) la fanno variare di una quantità pari al loro lavoro: $E_f=E_i+W_{nc}$.
+Prendo come quota zero la base del piano.
+\begin{enumerate}
+    \item Il blocco parte fermo: l'energia è solo potenziale.
+    \[\begin{aligned} E_i &= mgh=3\cdot9{,}81\cdot1{,}8\approx53{,}0\ \text{J} \end{aligned}\]
+    \item L'attrito è non conservativo e toglie energia meccanica pari al suo lavoro.
+    \[\begin{aligned} E_f &= E_i+W_{\text{att}}=53{,}0-4{,}5=48{,}5\ \text{J} \end{aligned}\]
+    \item Alla base $U=0$, quindi tutta l'energia rimasta è cinetica.
+    \[\begin{aligned}
+    \dfrac12mv^2 &= 48{,}5\\
+    v &= \sqrt{\dfrac{2\cdot48{,}5}{3}}\approx5{,}68\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -272,17 +358,28 @@ Un carrello delle montagne russe di massa $m = 350\ \text{kg}$ scende dal punto 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item Conservando l'energia meccanica tra A e B, la diminuzione di quota fornisce energia cinetica aggiuntiva:
-    \[
-    v_B = \sqrt{v_A^2 + 2g(h_A - h_B)} = \sqrt{1{,}44 + 2\cdot 9{,}81\cdot 5} = \sqrt{99{,}5} \approx \mathbf{9{,}97\ \text{m/s}}.
-    \]
-    \item L'altezza massima si raggiunge dove la velocità si annulla; tutta l'energia cinetica iniziale in A si converte in potenziale:
-    \[
-    h_{max} = h_A + \frac{v_A^2}{2g} = 25 + \frac{1{,}44}{19{,}62} \approx \mathbf{25{,}07\ \text{m}}.
-    \]
-    Il contributo della velocità iniziale è minimo: l'altezza di partenza è quasi il massimo possibile.
+    \item $v_B\approx9{,}98\ \text{m/s}$
+    \item $h_{\max}\approx25{,}07\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Se agiscono solo forze conservative (peso, forza elastica) l'\textbf{energia meccanica} $E=E_k+U$ si conserva. Le forze non conservative (attrito) la fanno variare di una quantità pari al loro lavoro: $E_f=E_i+W_{nc}$.
+Il binario è liscio: si conserva l'energia meccanica. La massa compare in tutti i termini e si semplifica.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    \dfrac12mv_A^2+mgh_A &= \dfrac12mv_B^2+mgh_B && \textcolor{gray}{\text{$E_A=E_B$}}\\
+    v_B^2 &= v_A^2+2g\,(h_A-h_B) && \textcolor{gray}{\text{divido per $\dfrac12m$}}\\
+    &= 1{,}44+2\cdot9{,}81\cdot5=99{,}54\\
+    v_B &\approx9{,}98\ \text{m/s}
+    \end{aligned}\]
+    \item Nel punto più alto raggiungibile il carrello si ferma: tutta l'energia è potenziale.
+    \[\begin{aligned}
+    \dfrac12mv_A^2+mgh_A &= mgh_{\max}\\
+    h_{\max} &= h_A+\dfrac{v_A^2}{2g}=25+\dfrac{1{,}44}{19{,}62}\approx25{,}07\ \text{m}
+    \end{aligned}\]
+    La piccola velocità iniziale permette di salire solo $7\ \text{cm}$ più in alto del punto di partenza.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -296,20 +393,31 @@ Una molla di costante elastica $k = 250\ \text{N/m}$, compressa di $x = 0{,}18\ 
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item L'energia potenziale elastica accumulata nella molla compressa è
-    \[
-    E_{molla} = \tfrac{1}{2}kx^2 = \tfrac{1}{2}\cdot 250\cdot (0{,}18)^2 = \mathbf{4{,}05\ \text{J}}.
-    \]
-    \item L'attrito dinamico è costante ($f = \mu_d mg$) e compie lavoro negativo su tutto il percorso:
-    \[
-    W_{attrito} = -\mu_d\,m\,g\,d = -0{,}15\cdot 1{,}5\cdot 9{,}81\cdot 2{,}3 \approx \mathbf{-5{,}08\ \text{J}}.
-    \]
-    \item Quando la molla torna a lunghezza naturale, il blocco ha percorso il solo tratto $x = 0{,}18\ \text{m}$, su cui l'attrito ha sottratto $\mu_d mg\,x = 0{,}397\ \text{J}$. L'energia cinetica disponibile è perciò $E_k = 4{,}05 - 0{,}397 = 3{,}65\ \text{J}$, da cui
-    \[
-    v = \sqrt{\frac{2E_k}{m}} = \sqrt{\frac{2\cdot 3{,}65}{1{,}5}} \approx \mathbf{2{,}21\ \text{m/s}}.
-    \]
+    \item $E_{\text{molla}}=4{,}05\ \text{J}$
+    \item $W_{\text{att}}\approx-5{,}08\ \text{J}$
+    \item $v\approx2{,}21\ \text{m/s}$
 \end{enumerate}
+\emph{Nota: i dati del testo non sono coerenti: con $4{,}05\ \text{J}$ il blocco può percorrere al massimo circa $1{,}84\ \text{m}$, non $2{,}3\ \text{m}$.}
 \end{solution}
+\begin{explanation}
+Se agiscono solo forze conservative (peso, forza elastica) l'\textbf{energia meccanica} $E=E_k+U$ si conserva. Le forze non conservative (attrito) la fanno variare di una quantità pari al loro lavoro: $E_f=E_i+W_{nc}$.
+\begin{enumerate}
+    \item \[\begin{aligned} E_{\text{molla}} &= \dfrac12kx^2=\dfrac12\cdot250\cdot0{,}18^2=4{,}05\ \text{J} \end{aligned}\]
+    \item La forza d'attrito dinamico vale $f=\mu_dN=\mu_dmg$, è costante e opposta al moto.
+    \[\begin{aligned}
+    f &= 0{,}15\cdot1{,}5\cdot9{,}81\approx2{,}21\ \text{N}\\
+    W_{\text{att}} &= -f\,d=-2{,}21\cdot2{,}3\approx-5{,}08\ \text{J}
+    \end{aligned}\]
+    \textbf{Controllo di coerenza.} Il blocco si ferma quando l'attrito ha dissipato tutta l'energia della molla, quindi dovrebbe essere $|W_{\text{att}}|=E_{\text{molla}}$. Invece $5{,}08\ \text{J}>4{,}05\ \text{J}$: con questi dati il blocco si fermerebbe dopo
+    \[\begin{aligned} d_{\max} &= \dfrac{E_{\text{molla}}}{f}=\dfrac{4{,}05}{2{,}21}\approx1{,}84\ \text{m}. \end{aligned}\]
+    \item Mentre la molla si distende il blocco percorre $x=0{,}18\ \text{m}$ con attrito.
+    \[\begin{aligned}
+    W_{\text{att}}' &= -f\,x=-2{,}21\cdot0{,}18\approx-0{,}40\ \text{J}\\
+    \dfrac12mv^2 &= E_{\text{molla}}+W_{\text{att}}'=4{,}05-0{,}40=3{,}65\ \text{J} && \textcolor{gray}{\text{bilancio energetico}}\\
+    v &= \sqrt{\dfrac{2\cdot3{,}65}{1{,}5}}\approx2{,}21\ \text{m/s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %-----------------------------------------------%
@@ -322,23 +430,34 @@ Un oggetto di massa $m = 0{,}3\ \text{kg}$ si muove in una regione in cui l'ener
     \item Stabilisci se l'oggetto può superare la barriera situata oltre $x = 1\ \text{m}$.
 \end{enumerate}
 \begin{solution}
-L'energia meccanica totale si conserva. In $x = 0$ è $U(0) = 0$, quindi
-\[
-E_{tot} = \tfrac{1}{2}mv_0^2 = \tfrac{1}{2}\cdot 0{,}3\cdot 9 = 1{,}35\ \text{J}.
-\]
 \begin{enumerate}
-    \item In $x = 0{,}4\ \text{m}$ il potenziale vale
-    \[
-    U(0{,}4) = 0{,}3\cdot 9{,}81\cdot 0{,}4 + 5\cdot 0{,}16 = 1{,}18 + 0{,}80 = 1{,}98\ \text{J} > E_{tot}.
-    \]
-    Poiché servirebbe più energia di quella disponibile, l'oggetto \textbf{non raggiunge} $x = 0{,}4\ \text{m}$.
-    \item Il punto di inversione è dove tutta l'energia diventa potenziale, $U(x_{max}) = E_{tot}$:
-    \[
-    2{,}943\,x + 5x^2 = 1{,}35 \;\Rightarrow\; x_{max} \approx \mathbf{0{,}30\ \text{m}}.
-    \]
-    \item In $x = 1\ \text{m}$ il potenziale $U(1) = 0{,}3\cdot 9{,}81 + 5 = 7{,}94\ \text{J} \gg E_{tot}$: la barriera è troppo alta e l'oggetto \textbf{non la supera}.
+    \item L'oggetto \textbf{non arriva} in $x=0{,}4\ \text{m}$ ($U(0{,}4)\approx1{,}98\ \text{J}>E=1{,}35\ \text{J}$).
+    \item $x_{\max}\approx0{,}30\ \text{m}$
+    \item No: $U(1)\approx7{,}94\ \text{J}\gg1{,}35\ \text{J}$.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+L'energia meccanica $E=\tfrac12mv^2+U(x)$ si conserva. L'oggetto può trovarsi solo dove $U(x)\le E$, perché l'energia cinetica non può essere negativa.
+\[\begin{aligned}
+U(0) &= 0 \;\Rightarrow\; E=\dfrac12\cdot0{,}3\cdot3^2=1{,}35\ \text{J}
+\end{aligned}\]
+\begin{enumerate}
+    \item \[\begin{aligned}
+    U(0{,}4) &= 0{,}3\cdot9{,}81\cdot0{,}4+5\cdot0{,}4^2\approx1{,}18+0{,}80=1{,}98\ \text{J}\\
+    E_k &= E-U=1{,}35-1{,}98<0 && \textcolor{gray}{\text{impossibile}}
+    \end{aligned}\]
+    Il punto $x=0{,}4\ \text{m}$ non è raggiungibile, quindi la velocità lì non è definita.
+    \item Al punto di inversione l'oggetto si ferma: $E_k=0$, cioè $U(x_{\max})=E$.
+    \[\begin{aligned}
+    5x^2+2{,}943\,x &= 1{,}35 && \textcolor{gray}{\text{$mg=2{,}943\ \text{N}$}}\\
+    5x^2+2{,}943\,x-1{,}35 &= 0\\
+    x &= \dfrac{-2{,}943+\sqrt{2{,}943^2+4\cdot5\cdot1{,}35}}{10} && \textcolor{gray}{\text{radice positiva}}\\
+    &= \dfrac{-2{,}943+5{,}972}{10}\approx0{,}30\ \text{m}
+    \end{aligned}\]
+    \item \[\begin{aligned} U(1) &= 2{,}943+5=7{,}94\ \text{J}\gg E \end{aligned}\]
+    L'oggetto si inverte già a $0{,}30\ \text{m}$: non può superare la barriera.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -357,16 +476,26 @@ Un carrellino di massa $m = 1\ \text{kg}$ parte da A (altezza $12{,}8\ \text{m}$
 \end{enumerate}
 \begin{solution}
 \begin{enumerate}
-    \item I tratti in salita e discesa sono lisci, quindi l'energia meccanica si perde solo lungo BC. Il lavoro delle forze non conservative è pari alla variazione di energia meccanica tra partenza e arrivo (entrambe a velocità nulla):
-    \[
-    W_{nc} = \Delta E_{mec} = mg(h_f - h_i) = 1\cdot 9{,}81\cdot(10 - 12{,}8) = \mathbf{-27{,}5\ \text{J}}.
-    \]
-    \item Questo lavoro è quello dell'attrito lungo BC, $|W_{nc}| = \mu_d\,m\,g\,L_{BC}$, da cui
-    \[
-    L_{BC} = \frac{|W_{nc}|}{\mu_d\,m\,g} = \frac{27{,}5}{0{,}30\cdot 9{,}81} \approx \mathbf{9{,}3\ \text{m}}.
-    \]
+    \item $W_{nc}\approx-27{,}5\ \text{J}$
+    \item $L_{BC}\approx9{,}3\ \text{m}$
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Se agiscono solo forze conservative (peso, forza elastica) l'\textbf{energia meccanica} $E=E_k+U$ si conserva. Le forze non conservative (attrito) la fanno variare di una quantità pari al loro lavoro: $E_f=E_i+W_{nc}$.
+Il carrellino parte fermo in A e si ferma nel punto più alto D della risalita: in entrambi i punti l'energia è solo potenziale.
+\begin{enumerate}
+    \item Solo nel tratto BC agisce una forza non conservativa, quindi la perdita di energia meccanica fra A e D è il suo lavoro.
+    \[\begin{aligned}
+    W_{nc} &= E_D-E_A=mg\,(h_D-h_A)\\
+    &= 1\cdot9{,}81\cdot(10-12{,}8)\approx-27{,}5\ \text{J}
+    \end{aligned}\]
+    \item Sul tratto orizzontale $N=mg$, quindi l'attrito vale $f=\mu_dmg$ e il suo lavoro è $-f\,L_{BC}$.
+    \[\begin{aligned}
+    \mu_d\,mg\,L_{BC} &= 27{,}5\\
+    L_{BC} &= \dfrac{27{,}5}{0{,}30\cdot1\cdot9{,}81}\approx9{,}3\ \text{m}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 
@@ -380,17 +509,22 @@ Un carrellino di massa $m = 1\ \text{kg}$ parte da A (altezza $12{,}8\ \text{m}$
 \end{wrapfigure}
 Una massa è collegata a una corda di lunghezza $L = 130\ \text{cm}$ vincolata a una cerniera. Un piolo P dista $d = 75\ \text{cm}$ dalla cerniera. La massa parte ferma in posizione orizzontale; durante l'oscillazione la corda si impiglia nel piolo e la massa prosegue ruotando attorno a esso. Determina la velocità nel punto più alto dell'arco attorno al piolo.
 \begin{solution}
-Quando la corda si impiglia, il raggio della traiettoria diventa $r = L - d = 55\ \text{cm} = 0{,}55\ \text{m}$. Il punto più alto di questo arco si trova a quota
-\[
-h_f = -d + r = -0{,}75 + 0{,}55 = -0{,}20\ \text{m}
-\]
-rispetto alla cerniera (presa come riferimento $h_i = 0$, dato che la massa parte in posizione orizzontale).
-
-Conservando l'energia meccanica tra la partenza e il punto più alto, la massa è scesa complessivamente di $|h_f| = 0{,}20\ \text{m}$:
-\[
-v = \sqrt{2g\,|h_f|} = \sqrt{2\cdot 9{,}81\cdot 0{,}20} \approx \mathbf{1{,}98\ \text{m/s}}.
-\]
+$v\approx1{,}98\ \text{m/s}$
 \end{solution}
+\begin{explanation}
+Prima che la corda tocchi il piolo la massa descrive un arco di raggio $L$; dopo, ruota attorno a P con raggio
+\[\begin{aligned} r &= L-d=130-75=55\ \text{cm}=0{,}55\ \text{m}. \end{aligned}\]
+Prendo come quota zero la cerniera. La massa parte ferma alla quota della cerniera; il punto più alto della circonferenza attorno al piolo sta a $r$ sopra P, che è $d$ sotto la cerniera:
+\[\begin{aligned}
+h_i &= 0, \qquad h_f=-d+r=-0{,}75+0{,}55=-0{,}20\ \text{m}
+\end{aligned}\]
+La tensione della corda è sempre perpendicolare alla velocità e non lavora: si conserva l'energia meccanica.
+\[\begin{aligned}
+0 &= \dfrac12mv^2+mg\,h_f && \textcolor{gray}{\text{$E_i=E_f$}}\\
+v &= \sqrt{-2g\,h_f}=\sqrt{2\cdot9{,}81\cdot0{,}20}\approx1{,}98\ \text{m/s}
+\end{aligned}\]
+\emph{Osservazione}: per percorrere davvero il punto più alto con la corda tesa servirebbe $v^2\ge g\,r=5{,}4\ \text{m}^2/\text{s}^2$, mentre qui $v^2\approx3{,}9\ \text{m}^2/\text{s}^2$. Nella realtà la corda si allenta un po' prima e la massa lascia la circonferenza; il valore trovato è quello previsto dal solo bilancio energetico.
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -400,18 +534,17 @@ v = \sqrt{2g\,|h_f|} = \sqrt{2\cdot 9{,}81\cdot 0{,}20} \approx \mathbf{1{,}98\ 
 \textbf{FAC.}\\
 Due molle identiche ($k = 5000\ \text{N/m}$) sono fissate a due pareti parallele, con le estremità libere distanti $1\ \text{m}$. Un blocco di massa $m = 0{,}5\ \text{kg}$ comprime la prima molla di $10\ \text{cm}$ e viene rilasciato su un piano con coefficiente d'attrito $\mu_d = 0{,}01$. Quante volte il blocco urta le due molle prima di fermarsi definitivamente?
 \begin{solution}
-L'energia inizialmente immagazzinata nella molla compressa è
-\[
-E_0 = \tfrac{1}{2}kx^2 = \tfrac{1}{2}\cdot 5000\cdot (0{,}10)^2 = 25\ \text{J}.
-\]
-A ogni traversata da una parete all'altra (percorso $\approx 1\ \text{m}$) l'attrito sottrae una quantità fissa di energia:
-\[
-\Delta E = \mu_d\,m\,g\,d = 0{,}01\cdot 0{,}5\cdot 9{,}81\cdot 1 \approx 0{,}049\ \text{J per traversata}.
-\]
-Il numero di traversate possibili prima dell'arresto è
-\[
-n = \frac{E_0}{\Delta E} = \frac{25}{0{,}049} \approx 510.
-\]
-Ogni traversata termina con un urto contro una molla, quindi il blocco urta le due molle circa $\mathbf{510}$ volte in totale (all'incirca $255$ contro ciascuna).
+circa $510$ urti in totale (circa $255$ per ciascuna molla)
 \end{solution}
+\begin{explanation}
+L'energia iniziale è quella della molla compressa; l'attrito la consuma un po' alla volta, sempre nella stessa misura per ogni metro percorso. Gli urti con le molle sono elastici (le molle restituiscono l'energia).
+\[\begin{aligned}
+E_0 &= \dfrac12kx^2=\dfrac12\cdot5000\cdot0{,}10^2=25\ \text{J}\\
+f &= \mu_d\,mg=0{,}01\cdot0{,}5\cdot9{,}81\approx0{,}049\ \text{N} && \textcolor{gray}{\text{forza d'attrito}}\\
+d_{\text{tot}} &= \dfrac{E_0}{f}=\dfrac{25}{0{,}049}\approx510\ \text{m} && \textcolor{gray}{\text{strada percorsa prima di fermarsi}}
+\end{aligned}\]
+Fra una molla e l'altra ci sono $1\ \text{m}$ (la compressione delle molle, pochi centimetri, si trascura). Ogni metro percorso è quindi una traversata che termina con un urto:
+\[\begin{aligned} n &\approx \dfrac{510\ \text{m}}{1\ \text{m}}\approx510 \end{aligned}\]
+Gli urti si alternano fra le due molle, circa $255$ ciascuna.
+\end{explanation}
 \end{question}

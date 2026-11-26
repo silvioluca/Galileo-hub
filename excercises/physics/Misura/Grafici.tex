@@ -39,13 +39,26 @@ Quale è la moda nei punteggi ottenuti? \\
 \boxed{D}\hspace{6pt} 16,42
 \end{tabularx}
 \begin{solution}
-Leggere le barre dell'istogramma sommando le frequenze:
 \begin{enumerate}
-    \item Il totale delle coppie è la somma di tutte le frequenze → Risposta: \textbf{B} (23).
-    \item Sommare le frequenze per punteggi $\ge 15$ → Risposta: \textbf{C} (13).
-    \item La moda corrisponde alla barra più alta → Risposta: \textbf{A} (punteggio 15).
+    \item \textbf{B} \ (23 coppie)
+    \item \textbf{D} \ (16 coppie)
+    \item \textbf{A} \ (15 punti)
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Dall'istogramma si leggono le frequenze (altezza di ogni barra):
+\[\begin{array}{c|ccccccc}
+\text{punti} & 12 & 14 & 15 & 17 & 18 & 19 & 20\\ \hline
+\text{coppie} & 3 & 4 & 6 & 5 & 2 & 2 & 1
+\end{array}\]
+\begin{enumerate}
+    \item Ogni coppia ha ricevuto un punteggio, quindi il numero di coppie è la somma di tutte le frequenze:
+    \[\begin{aligned} N &= 3+4+6+5+2+2+1=23 \end{aligned}\]
+    \item \emph{Almeno} 15 punti significa $15$ o più: si sommano le barre da $15$ in poi.
+    \[\begin{aligned} N_{\ge15} &= 6+5+2+2+1=16 && \textcolor{gray}{\text{punteggi 15, 17, 18, 19, 20}} \end{aligned}\]
+    \item La \textbf{moda} è il valore con la frequenza più alta: la barra più alta (6 coppie) è quella dei $15$ punti. La risposta D ($16{,}42$) è invece la media, non la moda.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -83,11 +96,24 @@ Si potrebbe migliorare la resa grafica del diagramma? E se sì, come?\vspace{10p
 \rule{\linewidth}{0.2pt} \vspace{0.1pt}
 \begin{solution}
 \begin{enumerate}
-    \item La fetta «lavoro stabile» rappresenta il 38\% di 500 = 190 → Risposta: \textbf{D}.
-    \item Dipende dai valori letti nel grafico; in genere la somma stabile+apprendistato supera temporaneo+altro → \textbf{VERO}.
-    \item Sì: si potrebbe usare un istogramma o indicare esplicitamente le percentuali su ogni fetta.
+    \item \textbf{D} \ (190 laureati)
+    \item \textbf{FALSO}: sono lo stesso numero (il $50\%$ ciascuno, 250 laureati)
+    \item Sì: togliere l'effetto 3D (che deforma le fette vicine all'osservatore) e scrivere su ogni fetta, oltre alla percentuale, il numero di laureati; in alternativa usare un istogramma.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Il diagramma riporta le percentuali: lavoro stabile $38\%$, apprendistato $12\%$, lavoro temporaneo $41\%$, altro $9\%$ (somma $100\%$). Per passare dalle percentuali ai numeri si moltiplica per il totale, $500$.
+\begin{enumerate}
+    \item \[\begin{aligned} 38\%\ \text{di}\ 500 &= \dfrac{38}{100}\cdot500=190 \end{aligned}\]
+    \item Si confrontano le due somme:
+    \[\begin{aligned}
+    \text{stabile}+\text{apprendistato} &= 38\%+12\%=50\% && \textcolor{gray}{\text{250 laureati}}\\
+    \text{temporaneo}+\text{altro} &= 41\%+9\%=50\% && \textcolor{gray}{\text{250 laureati}}
+    \end{aligned}\]
+    I due gruppi sono uguali, quindi non è vero che il primo sia \emph{più numeroso}.
+    \item Nella torta tridimensionale le fette in primo piano (qui «lavoro temporaneo» e «apprendistato») sembrano più grandi di quanto siano, perché si vede anche il loro spessore. Un grafico piatto, con le etichette numeriche, oppure un istogramma permette un confronto più onesto.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 
@@ -130,11 +156,19 @@ Quale tra i due grafici confonde di più? E perché?\vspace{10pt}\\
 \rule{\linewidth}{0.2pt} \vspace{0.1pt} \\
 \begin{solution}
 \begin{enumerate}
-    \item Il massimo si trova intorno al 2008 → Risposta: \textbf{B}.
-    \item Il valore nel 2022 è inferiore a quello del 2002 → Risposta: \textbf{B} (è diminuito).
-    \item Il secondo grafico (con proporzioni alterate) confonde di più: comprimendo l'asse verticale le variazioni sembrano meno marcate di quanto non siano realmente.
+    \item \textbf{B} \ (2008)
+    \item \textbf{B} \ (è diminuito)
+    \item Il secondo: l'asse verticale è schiacciato, così salite e discese sembrano molto meno marcate di quanto siano.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item Il punto più alto della curva (circa $1{,}60$) si trova poco dopo la tacca del 2006, cioè nel 2008.
+    \item La curva parte, all'estremo sinistro, da circa $1{,}10$ e termina nel 2022 a $1{,}00$ (valore indicato nell'etichetta sulla destra): il valore finale è più basso di quello iniziale.
+    \[\begin{aligned} 1{,}00 - 1{,}10 &= -0{,}10 && \textcolor{gray}{\text{variazione negativa: diminuito}} \end{aligned}\]
+    \item I due grafici contengono gli stessi dati; il secondo ha la stessa larghezza ma un'altezza molto minore. Comprimere l'asse verticale \textbf{appiattisce} la curva e fa sembrare stabile un andamento che in realtà oscilla molto. Inoltre in entrambi l'asse verticale non parte da zero, un altro elemento a cui fare attenzione quando si legge un grafico.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %----------------------------------------------------%
@@ -191,15 +225,28 @@ Come potresti manipolare il grafico per proporre una tua personale opinione?\vsp
 \rule{\linewidth}{0.2pt} \vspace{0.1pt} \\
 \rule{\linewidth}{0.2pt} \vspace{0.1pt}
 \begin{solution}
-Leggere i valori direttamente dal grafico.
 \begin{enumerate}
-    \item Cina 1,3 miliardi di abitanti → \textbf{VERO}.
-    \item India produzione zucchero: verificare la scala → risposta dipende dal grafico.
-    \item India vs Cina per il tè: verificare la differenza leggendo le barre.
-    \item Il grafico è un \textbf{ideogramma} (pictogram).
-    \item Si potrebbe cambiare la scala dell'asse o scegliere selettivamente quali paesi confrontare.
+    \item \textbf{VERO}
+    \item \textbf{FALSO} (ne ha prodotti 21 milioni di tonnellate)
+    \item \textbf{FALSO} (la differenza è di 100\,000 tonnellate)
+    \item Ideogramma (o pittogramma)
+    \item Ad esempio: cambiare il valore di un simbolo per una sola riga, ingrandire i simboli di un paese, mostrare solo i prodotti in cui un paese prevale, oppure omettere la legenda dei valori.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+In un ideogramma ogni simbolo vale una quantità fissa indicata nella legenda a sinistra: si \textbf{contano i simboli} e si moltiplica per quel valore.
+\begin{enumerate}
+    \item Nella riga «popolazione» la Cina ha 13 omini, ognuno da 100 milioni:
+    \[\begin{aligned} 13\cdot100\ \text{milioni} &= 1300\ \text{milioni}=1{,}3\ \text{miliardi} \end{aligned}\]
+    \item Nella riga «zucchero» l'India ha 3 simboli da 7 milioni di tonnellate:
+    \[\begin{aligned} 3\cdot7\ \text{milioni di t} &= 21\ \text{milioni di t} \neq 7\ \text{milioni di t} \end{aligned}\]
+    L'errore è confondere il valore di \emph{un} simbolo con il totale.
+    \item Nella riga «tè» (una tazza $=100\,000$ t) la Cina ha 7 tazze, l'India 8:
+    \[\begin{aligned} (8-7)\cdot100\,000\ \text{t} &= 100\,000\ \text{t} \neq 200\,000\ \text{t} \end{aligned}\]
+    \item Un grafico in cui le quantità sono rappresentate da simboli ripetuti si chiama \textbf{ideogramma}.
+    \item Domanda aperta: il grafico si manipola alterando il legame fra simboli e quantità (simboli di dimensioni diverse, valori diversi per i due paesi) oppure scegliendo quali dati mostrare.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -220,17 +267,53 @@ Determinare:
      \framebox(\linewidth,250){}
 \end{enumerate}
 \begin{solution}
-Dati ordinati: 9,5 — 9,6 — 9,6 — 10,0 — 10,1 — 10,1 — 10,1 — 10,2 — 10,4 — 10,4.
 \begin{enumerate}
-    \item
-    \begin{itemize}
-        \item Media: $\bar{x} = (9{,}5+9{,}6+9{,}6+10{,}0+10{,}1+10{,}1+10{,}1+10{,}2+10{,}4+10{,}4)/10 = 100{,}0/10 = 10{,}00\ \text{s}$.
-        \item Moda: $10{,}1\ \text{s}$ (compare 3 volte).
-        \item Mediana: media dei valori centrali: $(10{,}1+10{,}1)/2 = 10{,}1\ \text{s}$.
-        \item Varianza: $\sigma^2 = \frac{1}{n}\sum(x_i-\bar{x})^2 \approx 0{,}082\ \text{s}^2$.
-        \item Scarto quadratico medio: $\sigma \approx 0{,}29\ \text{s}$.
-    \end{itemize}
-    \item Classi di ampiezza 0,3 s: [9,4–9,7): 3; [9,7–10,0): 1; [10,0–10,3): 4; [10,3–10,6): 2.
+    \item $\bar t=10{,}00\ \text{s}$; \ moda $=10{,}1\ \text{s}$; \ mediana $=10{,}1\ \text{s}$; \ $\sigma^2\approx0{,}096\ \text{s}^2$; \ $\sigma\approx0{,}31\ \text{s}$
+    \item Tabella delle frequenze (classi di ampiezza $0{,}3\ \text{s}$):
+    \begin{center}
+    \begin{tabular}{|c|c|}
+    \hline
+    classe (s) & frequenza \\
+    \hline
+    $[9{,}5;\ 9{,}8)$ & 3 \\
+    $[9{,}8;\ 10{,}1)$ & 1 \\
+    $[10{,}1;\ 10{,}4)$ & 4 \\
+    $[10{,}4;\ 10{,}7)$ & 2 \\
+    \hline
+    \end{tabular}
+    \end{center}
+    L'istogramma ha quattro barre adiacenti di altezze $3,\ 1,\ 4,\ 2$.
 \end{enumerate}
 \end{solution}
+\begin{explanation}
+Per prima cosa si ordinano i dati dal più piccolo al più grande:
+\[ 9{,}5\quad 9{,}6\quad 9{,}6\quad 10{,}0\quad 10{,}1\quad 10{,}1\quad 10{,}1\quad 10{,}2\quad 10{,}4\quad 10{,}4 \]
+\begin{enumerate}
+    \item \textbf{Media}: somma dei valori divisa per il loro numero.
+    \[\begin{aligned}
+    \textstyle\sum t_i &= 9{,}5+2\cdot9{,}6+10{,}0+3\cdot10{,}1+10{,}2+2\cdot10{,}4=100{,}0\ \text{s}\\
+    \bar t &= \dfrac{100{,}0}{10}=10{,}00\ \text{s}
+    \end{aligned}\]
+    \textbf{Moda}: il valore più frequente è $10{,}1$ (compare 3 volte).
+
+    \textbf{Mediana}: con $10$ dati (numero pari) è la media dei due centrali, il 5° e il 6°:
+    \[\begin{aligned} \text{Me} &= \dfrac{10{,}1+10{,}1}{2}=10{,}1\ \text{s} \end{aligned}\]
+    \textbf{Varianza}: media dei quadrati degli scarti dalla media. Gli scarti $t_i-\bar t$ sono
+    $-0{,}5;\ -0{,}4;\ -0{,}4;\ 0;\ 0{,}1;\ 0{,}1;\ 0{,}1;\ 0{,}2;\ 0{,}4;\ 0{,}4$.
+    \[\begin{aligned}
+    \textstyle\sum(t_i-\bar t)^2 &= 0{,}25+2\cdot0{,}16+0+3\cdot0{,}01+0{,}04+2\cdot0{,}16 && \textcolor{gray}{\text{quadrato di ogni scarto}}\\
+    &= 0{,}96\ \text{s}^2\\
+    \sigma^2 &= \dfrac{0{,}96}{10}=0{,}096\ \text{s}^2 && \textcolor{gray}{\text{divido per $n=10$}}\\
+    \sigma &= \sqrt{0{,}096}\approx0{,}31\ \text{s} && \textcolor{gray}{\text{scarto quadratico medio}}
+    \end{aligned}\]
+    \item Si parte dal valore minimo ($9{,}5$) e si costruiscono classi larghe $0{,}3\ \text{s}$, chiuse a sinistra e aperte a destra, finché tutti i dati sono compresi. Poi si conta quanti dati cadono in ciascuna:
+    \[\begin{aligned}
+    [9{,}5;\ 9{,}8) &: \ 9{,}5;\ 9{,}6;\ 9{,}6 && \textcolor{gray}{\text{3 dati}}\\
+    [9{,}8;\ 10{,}1) &: \ 10{,}0 && \textcolor{gray}{\text{1 dato}}\\
+    [10{,}1;\ 10{,}4) &: \ 10{,}1;\ 10{,}1;\ 10{,}1;\ 10{,}2 && \textcolor{gray}{\text{4 dati}}\\
+    [10{,}4;\ 10{,}7) &: \ 10{,}4;\ 10{,}4 && \textcolor{gray}{\text{2 dati}}
+    \end{aligned}\]
+    Controllo: $3+1+4+2=10$. Nell'istogramma ogni classe è una barra larga $0{,}3\ \text{s}$ sull'asse orizzontale, alta quanto la sua frequenza; le barre sono attaccate perché le classi sono contigue.
+\end{enumerate}
+\end{explanation}
 \end{question}

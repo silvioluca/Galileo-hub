@@ -8,11 +8,20 @@ Un'automobile si trova inizialmente ferma. All'istante $t = 0$, il conducente ac
     \item Calcola la distanza percorsa nei primi $5 \, \text{s}$.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item $v = v_0 + at = 0 + 2 \cdot 5 = 10 \, \text{m/s}$.
-        \item $s = \tfrac{1}{2}at^2 = \tfrac{1}{2} \cdot 2 \cdot 25 = 25 \, \text{m}$.
-    \end{enumerate}
+\begin{enumerate}
+    \item $v=10\ \text{m/s}$
+    \item $s=25\ \text{m}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto rettilineo uniformemente accelerato valgono
+\[ v=v_0+a\,t, \qquad s=s_0+v_0\,t+\dfrac12 a\,t^2, \qquad v^2=v_0^2+2a\,\Delta s. \]
+Qui l'auto parte da ferma: $v_0=0$ e (scegliendo l'origine nel punto di partenza) $s_0=0$.
+\begin{enumerate}
+    \item \[\begin{aligned} v &= v_0+a\,t=0+2\cdot5=10\ \text{m/s} \end{aligned}\]
+    \item \[\begin{aligned} s &= \dfrac12 a\,t^2 && \textcolor{gray}{\text{$v_0=0$, $s_0=0$}}\\ &= \dfrac12\cdot2\cdot5^2=25\ \text{m} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -24,11 +33,28 @@ Un treno merci viaggia a $v_0 = 10 \, \text{m/s}$ e frena con $a = -0{,}5 \, \te
     \item Qual è la distanza percorsa durante la frenata?
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item $0 = 10 - 0{,}5\,t \;\Rightarrow\; t = 20 \, \text{s}$.
-        \item $s = v_0 t + \tfrac{1}{2}at^2 = 10 \cdot 20 - \tfrac{1}{2} \cdot 0{,}5 \cdot 400 = 200 - 100 = 100 \, \text{m}$.
-    \end{enumerate}
+\begin{enumerate}
+    \item $t=20\ \text{s}$
+    \item $s=100\ \text{m}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto rettilineo uniformemente accelerato valgono
+\[ v=v_0+a\,t, \qquad s=s_0+v_0\,t+\dfrac12 a\,t^2, \qquad v^2=v_0^2+2a\,\Delta s. \]
+L'accelerazione è negativa perché il treno rallenta. Si ferma quando la velocità diventa $0$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    0 &= 10-0{,}5\,t && \textcolor{gray}{\text{impongo $v=0$}}\\
+    t &= \dfrac{10}{0{,}5}=20\ \text{s}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    s &= v_0\,t+\dfrac12 a\,t^2 && \textcolor{gray}{\text{con $t=20\ \text{s}$}}\\
+    &= 10\cdot20-\dfrac12\cdot0{,}5\cdot20^2\\
+    &= 200-100=100\ \text{m}
+    \end{aligned}\]
+    Verifica con la terza formula: $\Delta s=\dfrac{v^2-v_0^2}{2a}=\dfrac{0-100}{-1}=100\ \text{m}$.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -40,11 +66,25 @@ Un ciclista parte da fermo e percorre $100 \, \text{m}$ in $10 \, \text{s}$ con 
     \item Calcola la velocità al termine del tratto.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item $s = \tfrac{1}{2}at^2 \;\Rightarrow\; a = 2s/t^2 = 200/100 = 2 \, \text{m/s}^2$.
-        \item $v = at = 2 \cdot 10 = 20 \, \text{m/s}$.
-    \end{enumerate}
+\begin{enumerate}
+    \item $a=2\ \text{m/s}^2$
+    \item $v=20\ \text{m/s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto rettilineo uniformemente accelerato valgono
+\[ v=v_0+a\,t, \qquad s=s_0+v_0\,t+\dfrac12 a\,t^2, \qquad v^2=v_0^2+2a\,\Delta s. \]
+Partendo da fermo $v_0=0$, quindi la legge oraria si riduce a $s=\tfrac12 a t^2$, da cui si ricava $a$.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    s &= \dfrac12 a\,t^2\\
+    a &= \dfrac{2s}{t^2} && \textcolor{gray}{\text{formula inversa}}\\
+    &= \dfrac{2\cdot100}{10^2}=2\ \text{m/s}^2
+    \end{aligned}\]
+    \item \[\begin{aligned} v &= a\,t=2\cdot10=20\ \text{m/s} \end{aligned}\]
+    Si noti che la velocità media è $100/10=10\ \text{m/s}$, la metà di quella finale, come deve essere in un moto accelerato che parte da fermo.
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -56,11 +96,27 @@ Una palla è lanciata verticalmente con $v_0 = 20 \, \text{m/s}$; $a = -9{,}8 \,
     \item Calcola il tempo per raggiungere l'altezza massima.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item $v^2 = v_0^2 + 2as \;\Rightarrow\; s = v_0^2/(2g) = 400/19{,}6 \approx 20{,}4 \, \text{m}$.
-        \item $0 = 20 - 9{,}8t \;\Rightarrow\; t \approx 2{,}04 \, \text{s}$.
-    \end{enumerate}
+\begin{enumerate}
+    \item $h_{\max}\approx20{,}4\ \text{m}$
+    \item $t\approx2{,}04\ \text{s}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto rettilineo uniformemente accelerato valgono
+\[ v=v_0+a\,t, \qquad s=s_0+v_0\,t+\dfrac12 a\,t^2, \qquad v^2=v_0^2+2a\,\Delta s. \]
+Prendo l'asse verso l'alto: $v_0=+20\ \text{m/s}$, $a=-g=-9{,}8\ \text{m/s}^2$. Nel punto più alto la palla si ferma per un istante: $v=0$.
+\begin{enumerate}
+    \item Non conosco il tempo, quindi uso la relazione senza $t$.
+    \[\begin{aligned}
+    0 &= v_0^2-2g\,h && \textcolor{gray}{\text{$v^2=v_0^2+2a\Delta s$ con $v=0$}}\\
+    h &= \dfrac{v_0^2}{2g}=\dfrac{20^2}{2\cdot9{,}8}=\dfrac{400}{19{,}6}\approx20{,}4\ \text{m}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    0 &= 20-9{,}8\,t && \textcolor{gray}{\text{impongo $v=0$}}\\
+    t &= \dfrac{20}{9{,}8}\approx2{,}04\ \text{s}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %------------------------------------------------------------------------------------%
@@ -72,11 +128,20 @@ Un razzo parte da fermo e accelera con $a = 15 \, \text{m/s}^2$ per $t = 20 \, \
     \item Calcola lo spazio percorso.
 \end{enumerate}
 \begin{solution}
-    \begin{enumerate}
-        \item $v = at = 15 \cdot 20 = 300 \, \text{m/s}$.
-        \item $s = \tfrac{1}{2}at^2 = \tfrac{1}{2} \cdot 15 \cdot 400 = 3000 \, \text{m}$.
-    \end{enumerate}
+\begin{enumerate}
+    \item $v=300\ \text{m/s}$
+    \item $s=3000\ \text{m}=3\ \text{km}$
+\end{enumerate}
 \end{solution}
+\begin{explanation}
+Nel moto rettilineo uniformemente accelerato valgono
+\[ v=v_0+a\,t, \qquad s=s_0+v_0\,t+\dfrac12 a\,t^2, \qquad v^2=v_0^2+2a\,\Delta s. \]
+Il razzo parte da fermo: $v_0=0$.
+\begin{enumerate}
+    \item \[\begin{aligned} v &= a\,t=15\cdot20=300\ \text{m/s} \end{aligned}\]
+    \item \[\begin{aligned} s &= \dfrac12 a\,t^2=\dfrac12\cdot15\cdot20^2=\dfrac12\cdot15\cdot400=3000\ \text{m} \end{aligned}\]
+\end{enumerate}
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -94,8 +159,11 @@ Quale grandezza rimane costante nel moto rettilineo uniformemente accelerato?
 \boxed{D}\hspace{6pt} il tempo
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{B}. Nel MRUA l'accelerazione è costante per definizione.
+\textbf{B} \ (l'accelerazione)
 \end{solution}
+\begin{explanation}
+\emph{Uniformemente accelerato} significa che la velocità cambia sempre della stessa quantità in tempi uguali: l'\textbf{accelerazione} $a=\dfrac{\Delta v}{\Delta t}$ è costante. La velocità invece cresce (o cala) linearmente nel tempo, e lo spazio percorso cresce con $t^2$.
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=2.2, subtitle={Unità di misura dell'accelerazione nel SI}, tags={mua}, difficulty=facile]
@@ -110,8 +178,13 @@ Qual è l'unità di misura dell'accelerazione nel Sistema Internazionale?
 \boxed{D}\hspace{6pt} m/s$^2$
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{D}. L'unità SI dell'accelerazione è il metro al secondo quadrato ($\text{m/s}^2$).
+\textbf{D} \ ($\text{m/s}^2$)
 \end{solution}
+\begin{explanation}
+L'accelerazione è la variazione di velocità divisa per il tempo in cui avviene:
+\[\begin{aligned} [a] &= \dfrac{[\Delta v]}{[\Delta t]}=\dfrac{\text{m/s}}{\text{s}}=\text{m/s}^2 \end{aligned}\]
+Le altre unità sono unità di velocità (m/s nel SI, km/s e km/h fuori dal SI).
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=2.3, subtitle={Legge oraria del MRUA}, tags={mua}, difficulty=facile]
@@ -126,8 +199,17 @@ Quale tra queste è la legge oraria del moto rettilineo uniformemente accelerato
 \boxed{D}\hspace{6pt} $s = v_0t - \dfrac{1}{2}gt^2$
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{C}. La legge oraria del MRUA è $s = s_0 + v_0t + \tfrac{1}{2}at^2$.
+\textbf{C} \ ($s=s_0+v_0t+\tfrac12at^2$)
 \end{solution}
+\begin{explanation}
+La legge oraria esprime la \emph{posizione} in funzione del tempo nel caso generale, con posizione iniziale, velocità iniziale e accelerazione qualsiasi:
+\[ s=s_0+v_0\,t+\dfrac12 a\,t^2. \]
+\begin{itemize}
+    \item A è la legge della \emph{velocità}, non della posizione.
+    \item B è la legge oraria del moto uniforme ($a=0$).
+    \item D è un caso particolare (lancio verso l'alto con $s_0=0$ e $a=-g$), non la legge generale.
+\end{itemize}
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=2.4, subtitle={Grafico spazio-tempo del MRUA}, tags={mua}, difficulty=facile]
@@ -142,8 +224,11 @@ Nel grafico spazio-tempo di un moto rettilineo uniformemente accelerato, che fun
 \boxed{D}\hspace{6pt} un punto
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{B}. Poiché $s \propto t^2$, il grafico $s$-$t$ è una parabola.
+\textbf{B} \ (una parabola)
 \end{solution}
+\begin{explanation}
+Nella legge oraria $s=s_0+v_0t+\tfrac12at^2$ il tempo compare al \textbf{secondo grado}: è una funzione del tipo $y=ax^2+bx+c$, il cui grafico è una parabola (con concavità verso l'alto se $a>0$, verso il basso se $a<0$).
+\end{explanation}
 \end{question}
 
 %====================================================%
@@ -161,8 +246,11 @@ Durante una frenata l'accelerazione:
 \boxed{D}\hspace{6pt} aumenta gradualmente fino a un valore massimo
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{C}. L'accelerazione di frenata dipende dall'attrito tra pneumatici e asfalto e dalle caratteristiche del sistema frenante; non è né nulla né crescente.
+\textbf{C}
 \end{solution}
+\begin{explanation}
+In frenata l'auto rallenta, quindi l'accelerazione \textbf{non è nulla}: è diretta in verso opposto alla velocità (A è sbagliata). Nel modello di frenata uniforme è costante (B e D sono sbagliate). Il suo valore massimo è limitato dall'aderenza fra pneumatici e asfalto (strada asciutta, bagnata, ghiacciata; stato delle gomme) e dall'efficienza dei freni.
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=3.2, subtitle={Proporzionalità della distanza di frenata}, tags={mua, frenata, spazio di arresto}, difficulty=media]
@@ -177,8 +265,16 @@ La distanza percorsa durante una frenata uniforme fino all'arresto:
 \boxed{D}\hspace{6pt} dipende linearmente dalla velocità iniziale
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{B}. Dalla formula $v^2 = v_0^2 + 2as$ con $v=0$: $s = v_0^2/(2|a|)$, proporzionale al quadrato della velocità iniziale.
+\textbf{B}
 \end{solution}
+\begin{explanation}
+Nella frenata fino all'arresto la velocità finale è $0$; uso la relazione senza il tempo, con $a$ negativa ($a=-|a|$):
+\[\begin{aligned}
+0 &= v_0^2-2|a|\,s && \textcolor{gray}{\text{$v^2=v_0^2+2a\Delta s$ con $v=0$}}\\
+s &= \dfrac{v_0^2}{2|a|}
+\end{aligned}\]
+Lo spazio è proporzionale a $v_0^{\,2}$: raddoppiando la velocità lo spazio di frenata \textbf{quadruplica}. A e D descriverebbero una dipendenza lineare, C una proporzionalità inversa.
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=3.3, subtitle={Effetto del tempo di reazione sullo spazio di arresto}, tags={mua, frenata, spazio di arresto}, difficulty=media]
@@ -193,8 +289,16 @@ Il tempo di reazione:
 \boxed{D}\hspace{6pt} incide in modo direttamente proporzionale alla velocità iniziale
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{C}. Durante il tempo di reazione ($\approx 1\,\text{s}$) il veicolo percorre $\Delta s_{reaz} = v \cdot 1\,\text{s}$, che a 90 km/h vale 25 m: un contributo tutt'altro che trascurabile.
+\textbf{C}
 \end{solution}
+\begin{explanation}
+Durante il tempo di reazione (circa $1\ \text{s}$) il conducente non ha ancora iniziato a frenare, quindi l'auto prosegue alla velocità iniziale. Per esempio a $90\ \text{km/h}$:
+\[\begin{aligned}
+v &= \dfrac{90}{3{,}6}=25\ \text{m/s}\\
+\Delta s_{\text{reaz}} &= v\cdot\Delta t=25\cdot1=25\ \text{m} && \textcolor{gray}{\text{percorsi senza frenare}}
+\end{aligned}\]
+Venticinque metri sono la lunghezza di cinque automobili: un contributo tutt'altro che trascurabile. La D non va bene perché lo spazio di reazione è proporzionale alla velocità, mentre il tempo di reazione non dipende dalla velocità.
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=3.4, subtitle={Velocità a metà della distanza di frenata}, tags={mua, frenata}, difficulty=media]
@@ -209,8 +313,19 @@ Un'auto che viaggia a 60 km/h frena con accelerazione uniforme fino a fermarsi p
 \boxed{D}\hspace{6pt} pari a 15 km/h
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{A}. $v_0 = 16{,}67\,\text{m/s}$; $a = -v_0^2/(2s) = -4{,}96\,\text{m/s}^2$. A $s=14\,\text{m}$: $v = \sqrt{v_0^2+2a\cdot14} \approx 11{,}8\,\text{m/s} \approx 42{,}4\,\text{km/h} > 30\,\text{km/h}$.
+\textbf{A} \ ($v\approx42\ \text{km/h}$)
 \end{solution}
+\begin{explanation}
+Si potrebbe pensare che a metà strada la velocità sia dimezzata, ma non è così: lo spazio di frenata va con il \emph{quadrato} della velocità.
+\[\begin{aligned}
+v_0 &= \dfrac{60}{3{,}6}\approx16{,}7\ \text{m/s}\\
+a &= -\dfrac{v_0^2}{2s}=-\dfrac{16{,}7^2}{2\cdot28}\approx-4{,}96\ \text{m/s}^2 && \textcolor{gray}{\text{dalla frenata completa}}\\
+v^2 &= v_0^2+2a\cdot14 && \textcolor{gray}{\text{dopo metà distanza}}\\
+&= 277{,}8-2\cdot4{,}96\cdot14\approx138{,}9\\
+v &\approx 11{,}8\ \text{m/s}\approx42{,}4\ \text{km/h} && \textcolor{gray}{\text{moltiplico per 3,6}}
+\end{aligned}\]
+In generale $v=\dfrac{v_0}{\sqrt2}\approx0{,}71\,v_0$: a metà spazio l'auto ha ancora più del $70\%$ della velocità iniziale. Nella prima metà della frenata, infatti, l'auto va più veloce e impiega meno tempo, quindi perde meno velocità.
+\end{explanation}
 \end{question}
 
 \begin{question}[ID=3.5, subtitle={Tipo di moto durante il tempo di reazione}, tags={mua, frenata, mru}, difficulty=media]
@@ -225,8 +340,11 @@ Durante il tempo di reazione del conducente, quale tipo di moto compie il veicol
 \boxed{D}\hspace{6pt} Moto misto
 \end{tabularx}
 \begin{solution}
-Risposta: \textbf{A}. Durante il tempo di reazione il conducente non ha ancora frenato, quindi il veicolo procede a velocità costante: MRU.
+\textbf{A} \ (moto rettilineo uniforme)
 \end{solution}
+\begin{explanation}
+Il tempo di reazione è l'intervallo fra l'istante in cui il conducente vede il pericolo e quello in cui preme il freno. In questo intervallo nessuna forza frenante agisce ancora, quindi la velocità resta quella iniziale: il moto è \textbf{rettilineo uniforme} e lo spazio percorso è $\Delta s=v\cdot\Delta t_{\text{reaz}}$. Il moto decelerato (C) comincia solo dopo.
+\end{explanation}
 \end{question}
 
 \subsection*{Educazione civica}

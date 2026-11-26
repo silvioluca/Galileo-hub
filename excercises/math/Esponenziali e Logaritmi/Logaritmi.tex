@@ -449,3 +449,422 @@ Si applica ai due membri il logaritmo nella base della potenza: le basi sono tut
 \end{enumerate}
 \end{explanation}
 \end{question}
+
+%====================================================%
+% SEZIONE 4: Equazioni miste
+%====================================================%
+\begin{question}[ID=4.1, subtitle={Equazioni logaritmiche ed esponenziali miste}, difficulty=facile, tags={equazioni logaritmiche, proprietà, confronto, equazioni esponenziali}]
+Risolvi le seguenti equazioni:
+\begin{center}\begin{minipage}{0.92\linewidth}
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=2cm]
+\item $\log_2 x + \log_2(x-2) = 3$
+\item $\log_3(2x+1) = \log_3(x+5)$
+\item $3^x = 7$
+\item $\log_5(x+3) - \log_5(x-1) = 1$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\end{center}
+\begin{solution}
+\begin{enumerate}
+    \item $x=4$
+    \item $x=4$
+    \item $x=\log_3 7\approx1{,}77$
+    \item $x=2$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+In ogni equazione logaritmica si scrivono prima le \textbf{condizioni di esistenza} (C.E.: ogni argomento deve essere positivo), poi si riduce a un'uguaglianza fra due logaritmi nella stessa base o fra un logaritmo e un numero, e alla fine si controlla che le soluzioni rispettino le C.E.
+\begin{enumerate}
+    \item C.E.: $x>0$ e $x-2>0$, cioè $x>2$. Si usa la proprietà del prodotto, $\log_a A+\log_a B=\log_a(AB)$.
+    \[\begin{aligned}
+    \log_2\big(x(x-2)\big) &= 3 && \textcolor{gray}{\text{proprietà del prodotto}}\\
+    x(x-2) &= 2^3=8 && \textcolor{gray}{\text{definizione di logaritmo}}\\
+    x^2-2x-8 &= 0 \;\Rightarrow\; x=4 \ \vee\ x=-2 && \textcolor{gray}{\text{equazione di secondo grado}}
+    \end{aligned}\]
+    $x=-2$ non rispetta le C.E.: resta $x=4$.
+    \item C.E.: $2x+1>0$ e $x+5>0$, cioè $x>-\tfrac12$. Due logaritmi nella stessa base sono uguali solo se lo sono gli argomenti (\textbf{confronto}).
+    \[\begin{aligned}
+    2x+1 &= x+5 && \textcolor{gray}{\text{confronto degli argomenti}}\\
+    x &= 4 && \textcolor{gray}{\text{accettabile: $4>-\tfrac12$}}
+    \end{aligned}\]
+    \item $7$ non è una potenza intera di $3$: si applica il logaritmo, $a^x=b\iff x=\log_ab$, e si calcola con il cambio di base.
+    \[\begin{aligned}
+    x &= \log_3 7 && \textcolor{gray}{\text{definizione di logaritmo}}\\
+    &= \dfrac{\ln 7}{\ln 3}\approx\dfrac{1{,}946}{1{,}099}\approx1{,}77 && \textcolor{gray}{\text{cambio di base}}
+    \end{aligned}\]
+    \item C.E.: $x+3>0$ e $x-1>0$, cioè $x>1$. Si usa la proprietà del quoziente, $\log_a A-\log_a B=\log_a\dfrac AB$.
+    \[\begin{aligned}
+    \log_5\dfrac{x+3}{x-1} &= 1 && \textcolor{gray}{\text{proprietà del quoziente}}\\
+    \dfrac{x+3}{x-1} &= 5 && \textcolor{gray}{\text{definizione: $5^1=5$}}\\
+    x+3 &= 5x-5 && \textcolor{gray}{\text{moltiplico per $x-1\neq0$}}\\
+    x &= 2 && \textcolor{gray}{\text{accettabile: $2>1$}}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%---------------------------------------------------------------------------------%
+
+\begin{question}[ID=4.2, subtitle={Equazioni logaritmiche ed esponenziali miste (livello intermedio)}, difficulty=media, tags={equazioni logaritmiche, proprietà, confronto, cambio di base, equazioni esponenziali}]
+Risolvi le seguenti equazioni:
+\begin{center}\begin{minipage}{0.92\linewidth}
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=2cm]
+\item $\log(x+2) + \log(x-1) = 1$
+\item $2\log_2 x = \log_2(3x+4)$
+\item $2^{x+1} = 5^x$
+\item $\log_3 x + \log_9 x = 3$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\end{center}
+\begin{solution}
+\begin{enumerate}
+    \item $x=3$
+    \item $x=4$
+    \item $x=\dfrac{\ln 2}{\ln\frac52}\approx0{,}76$
+    \item $x=9$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item C.E.: $x+2>0$ e $x-1>0$, cioè $x>1$. Con $\log$ si intende il logaritmo in base $10$.
+    \[\begin{aligned}
+    \log\big((x+2)(x-1)\big) &= 1 && \textcolor{gray}{\text{proprietà del prodotto}}\\
+    (x+2)(x-1) &= 10 && \textcolor{gray}{\text{$10^1=10$}}\\
+    x^2+x-12 &= 0 \;\Rightarrow\; x=3 \ \vee\ x=-4
+    \end{aligned}\]
+    Solo $x=3$ rispetta le C.E.
+    \item C.E.: $x>0$ e $3x+4>0$, cioè $x>0$. Per poter confrontare gli argomenti, il coefficiente $2$ si porta dentro il logaritmo come esponente, $n\log_aA=\log_aA^n$.
+    \[\begin{aligned}
+    \log_2 x^2 &= \log_2(3x+4) && \textcolor{gray}{\text{proprietà della potenza}}\\
+    x^2 &= 3x+4 && \textcolor{gray}{\text{confronto}}\\
+    x^2-3x-4 &= 0 \;\Rightarrow\; x=4 \ \vee\ x=-1
+    \end{aligned}\]
+    $x=-1$ non rispetta $x>0$: resta $x=4$.
+    \item Le basi $2$ e $5$ non si possono ridurre alla stessa: si applica il logaritmo naturale a entrambi i membri e si raccoglie $x$.
+    \[\begin{aligned}
+    (x+1)\ln2 &= x\ln5 && \textcolor{gray}{\text{$\ln$ di entrambi i membri}}\\
+    x\ln5-x\ln2 &= \ln2 && \textcolor{gray}{\text{porto i termini con $x$ a sinistra}}\\
+    x\,\ln\tfrac52 &= \ln2 && \textcolor{gray}{\text{raccolgo $x$; $\ln5-\ln2=\ln\tfrac52$}}\\
+    x &= \dfrac{\ln2}{\ln\frac52}\approx\dfrac{0{,}693}{0{,}916}\approx0{,}76
+    \end{aligned}\]
+    \item C.E.: $x>0$. Le basi sono diverse ($3$ e $9$): si porta tutto in base $3$ con il cambio di base, ricordando che $\log_9x=\dfrac{\log_3x}{\log_39}=\dfrac{\log_3x}{2}$.
+    \[\begin{aligned}
+    \log_3x+\tfrac12\log_3x &= 3 && \textcolor{gray}{\text{cambio di base}}\\
+    \tfrac32\log_3x &= 3\\
+    \log_3x &= 2 \;\Rightarrow\; x=3^2=9 && \textcolor{gray}{\text{accettabile}}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%---------------------------------------------------------------------------------%
+
+\begin{question}[ID=4.3, subtitle={Equazioni logaritmiche ed esponenziali miste (livello avanzato)}, difficulty=difficile, tags={equazioni logaritmiche, proprietà, confronto, sostituzione, equazioni esponenziali}]
+Risolvi le seguenti equazioni:
+\begin{center}\begin{minipage}{0.92\linewidth}
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=1.5cm]
+\item $\log_2 x + \log_4 x + \log_{16} x = 7$
+\item $\log(x^2-4) = \log(3x)$
+\item $4^x - 3\cdot 2^x - 10 = 0$
+\item $3^{2x+1} = 2\cdot 5^x$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\end{center}
+\begin{solution}
+\begin{enumerate}
+    \item $x=16$
+    \item $x=4$
+    \item $x=\log_2 5\approx2{,}32$
+    \item $x=\dfrac{\ln\frac23}{\ln\frac95}\approx-0{,}69$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item C.E.: $x>0$. Si porta tutto in base $2$: $\log_4x=\dfrac{\log_2x}{\log_24}=\dfrac{\log_2x}{2}$ e $\log_{16}x=\dfrac{\log_2x}{4}$.
+    \[\begin{aligned}
+    \log_2x+\tfrac12\log_2x+\tfrac14\log_2x &= 7 && \textcolor{gray}{\text{cambio di base}}\\
+    \tfrac74\log_2x &= 7 && \textcolor{gray}{\text{$1+\tfrac12+\tfrac14=\tfrac74$}}\\
+    \log_2x &= 4 \;\Rightarrow\; x=2^4=16
+    \end{aligned}\]
+    \item C.E.: $x^2-4>0$ e $3x>0$. La prima vale per $x<-2\vee x>2$, la seconda per $x>0$: insieme danno $x>2$.
+    \[\begin{aligned}
+    x^2-4 &= 3x && \textcolor{gray}{\text{confronto degli argomenti}}\\
+    x^2-3x-4 &= 0 \;\Rightarrow\; x=4 \ \vee\ x=-1
+    \end{aligned}\]
+    $x=-1$ va scartata (rende negativo $3x$, e anche $x^2-4=-3<0$): resta $x=4$.
+    \item Poiché $4^x=(2^2)^x=(2^x)^2$, l'equazione è di secondo grado nell'incognita $t=2^x$, che è sempre positiva.
+    \[\begin{aligned}
+    t^2-3t-10 &= 0 && \textcolor{gray}{\text{sostituzione $t=2^x>0$}}\\
+    t=5 \ &\vee\ t=-2 && \textcolor{gray}{\text{$t=-2$ è impossibile: $2^x>0$}}\\
+    2^x &= 5 \;\Rightarrow\; x=\log_25=\dfrac{\ln5}{\ln2}\approx2{,}32 && \textcolor{gray}{\text{definizione di logaritmo}}
+    \end{aligned}\]
+    \item Basi diverse e un coefficiente $2$: si applica $\ln$ a entrambi i membri e si usano le proprietà del prodotto e della potenza.
+    \[\begin{aligned}
+    (2x+1)\ln3 &= \ln2+x\ln5 && \textcolor{gray}{\text{$\ln(2\cdot5^x)=\ln2+x\ln5$}}\\
+    2x\ln3-x\ln5 &= \ln2-\ln3 && \textcolor{gray}{\text{separo i termini con $x$}}\\
+    x\,(\ln9-\ln5) &= \ln\tfrac23 && \textcolor{gray}{\text{$2\ln3=\ln9$}}\\
+    x &= \dfrac{\ln\frac23}{\ln\frac95}\approx\dfrac{-0{,}405}{0{,}588}\approx-0{,}69
+    \end{aligned}\]
+    La soluzione è negativa: non c'è nessuna condizione di esistenza da rispettare, perché le potenze sono definite per ogni $x$.
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%====================================================%
+% SEZIONE 5: Disequazioni miste
+%====================================================%
+\begin{question}[ID=5.1, subtitle={Disequazioni logaritmiche ed esponenziali miste}, difficulty=facile, tags={disequazioni logaritmiche, proprietà, confronto, disequazioni esponenziali}]
+Risolvi le seguenti disequazioni:
+\begin{center}\begin{minipage}{0.92\linewidth}
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=1.5cm]
+\item $\log_2(x-1) < 3$
+\item $\log_{\frac13}(2x-1) \ge \log_{\frac13}(x+2)$
+\item $5^x > 8$
+\item $\log_3 x + \log_3(x+2) \le 1$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\end{center}
+\begin{solution}
+\begin{enumerate}
+    \item $1<x<9$
+    \item $\tfrac12<x\le3$
+    \item $x>\log_5 8\approx1{,}29$
+    \item $0<x\le1$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Nelle disequazioni logaritmiche si mettono a sistema le \textbf{C.E.} e la disequazione fra gli argomenti. Quando si passa dai logaritmi agli argomenti (o si applica un logaritmo), il verso dipende dalla base: \textbf{si conserva se la base è maggiore di $1$}, \textbf{si inverte se la base è compresa fra $0$ e $1$}.
+\begin{enumerate}
+    \item C.E.: $x>1$. Scrivo $3$ come logaritmo in base $2$: $3=\log_28$.
+    \[\begin{aligned}
+    \log_2(x-1) &< \log_2 8\\
+    x-1 &< 8 && \textcolor{gray}{\text{base $2>1$: il verso resta}}\\
+    x &< 9
+    \end{aligned}\]
+    Con le C.E.: $1<x<9$.
+    \item C.E.: $2x-1>0$ e $x+2>0$, cioè $x>\tfrac12$. La base $\tfrac13$ è minore di $1$: la funzione logaritmo è decrescente.
+    \[\begin{aligned}
+    2x-1 &\le x+2 && \textcolor{gray}{\text{base $<1$: il verso si inverte}}\\
+    x &\le 3
+    \end{aligned}\]
+    Con le C.E.: $\tfrac12<x\le3$.
+    \item Si applica $\log_5$ a entrambi i membri; la base $5>1$, quindi il verso resta.
+    \[\begin{aligned}
+    x &> \log_58=\dfrac{\ln8}{\ln5}\approx1{,}29 && \textcolor{gray}{\text{cambio di base}}
+    \end{aligned}\]
+    \item C.E.: $x>0$ e $x+2>0$, cioè $x>0$.
+    \[\begin{aligned}
+    \log_3\big(x(x+2)\big) &\le \log_33 && \textcolor{gray}{\text{proprietà del prodotto; $1=\log_33$}}\\
+    x^2+2x &\le 3 && \textcolor{gray}{\text{base $3>1$: il verso resta}}\\
+    x^2+2x-3 &\le 0 \;\Rightarrow\; -3\le x\le1 && \textcolor{gray}{\text{valori interni alle radici $-3$ e $1$}}
+    \end{aligned}\]
+    Con le C.E.: $0<x\le1$.
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%---------------------------------------------------------------------------------%
+
+\begin{question}[ID=5.2, subtitle={Disequazioni logaritmiche ed esponenziali miste (livello intermedio)}, difficulty=media, tags={disequazioni logaritmiche, proprietà, confronto, disequazioni esponenziali}]
+Risolvi le seguenti disequazioni:
+\begin{center}\begin{minipage}{0.92\linewidth}
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=1.5cm]
+\item $\log x + \log(x-3) > 1$
+\item $\log_2(x^2-x) \le \log_2(x+3)$
+\item $\left(\tfrac12\right)^x < 3$
+\item $3^{x+1} \ge 2^{x+2}$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\end{center}
+\begin{solution}
+\begin{enumerate}
+    \item $x>5$
+    \item $-1\le x<0 \ \vee\ 1<x\le3$
+    \item $x>-\log_2 3\approx-1{,}58$
+    \item $x\ge\dfrac{\ln\frac43}{\ln\frac32}\approx0{,}71$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item C.E.: $x>0$ e $x-3>0$, cioè $x>3$.
+    \[\begin{aligned}
+    \log\big(x(x-3)\big) &> \log10 && \textcolor{gray}{\text{proprietà del prodotto; $1=\log10$}}\\
+    x^2-3x &> 10 && \textcolor{gray}{\text{base $10>1$: il verso resta}}\\
+    x^2-3x-10 &> 0 \;\Rightarrow\; x<-2 \ \vee\ x>5 && \textcolor{gray}{\text{valori esterni alle radici}}
+    \end{aligned}\]
+    Con le C.E. ($x>3$): $x>5$.
+    \item C.E.: $x^2-x>0$, cioè $x<0\vee x>1$, e $x+3>0$, cioè $x>-3$. Insieme: $-3<x<0 \ \vee\ x>1$.
+    \[\begin{aligned}
+    x^2-x &\le x+3 && \textcolor{gray}{\text{confronto, base $2>1$}}\\
+    x^2-2x-3 &\le 0 \;\Rightarrow\; -1\le x\le3 && \textcolor{gray}{\text{valori interni alle radici $-1$ e $3$}}
+    \end{aligned}\]
+    Intersecando con le C.E. si ottengono due intervalli: $-1\le x<0$ e $1<x\le3$.
+    \item La base $\tfrac12$ è minore di $1$: applicando $\log_{\frac12}$ il verso si inverte.
+    \[\begin{aligned}
+    x &> \log_{\frac12}3 && \textcolor{gray}{\text{base $<1$: il verso si inverte}}\\
+    &= \dfrac{\ln3}{\ln\frac12}=-\dfrac{\ln3}{\ln2}=-\log_23\approx-1{,}58 && \textcolor{gray}{\text{cambio di base}}
+    \end{aligned}\]
+    In alternativa: $\left(\tfrac12\right)^x=2^{-x}<3 \Rightarrow -x<\log_23 \Rightarrow x>-\log_23$.
+    \item Si applica $\ln$ (funzione crescente, il verso resta) e si raccoglie $x$.
+    \[\begin{aligned}
+    (x+1)\ln3 &\ge (x+2)\ln2 && \textcolor{gray}{\text{$\ln$ di entrambi i membri}}\\
+    x(\ln3-\ln2) &\ge 2\ln2-\ln3 && \textcolor{gray}{\text{separo i termini con $x$}}\\
+    x\,\ln\tfrac32 &\ge \ln\tfrac43 && \textcolor{gray}{\text{$2\ln2-\ln3=\ln\tfrac43$}}\\
+    x &\ge \dfrac{\ln\frac43}{\ln\frac32}\approx0{,}71 && \textcolor{gray}{\text{divido per $\ln\tfrac32>0$: il verso resta}}
+    \end{aligned}\]
+    Attenzione all'ultimo passaggio: se il coefficiente di $x$ fosse negativo il verso andrebbe invertito.
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%---------------------------------------------------------------------------------%
+
+\begin{question}[ID=5.3, subtitle={Disequazioni logaritmiche ed esponenziali miste (livello avanzato)}, difficulty=difficile, tags={disequazioni logaritmiche, proprietà, confronto, sostituzione, disequazioni esponenziali}]
+Risolvi le seguenti disequazioni:
+\begin{center}\begin{minipage}{0.92\linewidth}
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=1.5cm]
+\item $\log_{\frac12}(x+1) + \log_{\frac12}(x-1) \ge -3$
+\item $\log_2^2 x - \log_2 x - 2 > 0$
+\item $4^x - 5\cdot 2^x + 6 > 0$
+\item $\log_3(x+1) < \log_9(x+7)$
+\end{enumerate}
+\end{multicols}
+\end{minipage}\end{center}
+\begin{solution}
+\begin{enumerate}
+    \item $1<x\le3$
+    \item $0<x<\tfrac12 \ \vee\ x>4$
+    \item $x<1 \ \vee\ x>\log_2 3\approx1{,}58$
+    \item $-1<x<2$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+\begin{enumerate}
+    \item C.E.: $x+1>0$ e $x-1>0$, cioè $x>1$. Scrivo $-3$ come logaritmo in base $\tfrac12$: $\left(\tfrac12\right)^{-3}=8$, quindi $-3=\log_{\frac12}8$.
+    \[\begin{aligned}
+    \log_{\frac12}(x^2-1) &\ge \log_{\frac12}8 && \textcolor{gray}{\text{proprietà del prodotto}}\\
+    x^2-1 &\le 8 && \textcolor{gray}{\text{base $<1$: il verso si inverte}}\\
+    x^2 &\le 9 \;\Rightarrow\; -3\le x\le3
+    \end{aligned}\]
+    Con le C.E.: $1<x\le3$.
+    \item C.E.: $x>0$. La scrittura $\log_2^2x$ significa $(\log_2x)^2$: è una disequazione di secondo grado nell'incognita $t=\log_2x$.
+    \[\begin{aligned}
+    t^2-t-2 &> 0 && \textcolor{gray}{\text{sostituzione $t=\log_2x$}}\\
+    t<-1 \ &\vee\ t>2 && \textcolor{gray}{\text{radici $-1$ e $2$, valori esterni}}\\
+    \log_2x<-1 \;\Rightarrow\; x<\tfrac12 \ &\vee\ \log_2x>2 \;\Rightarrow\; x>4 && \textcolor{gray}{\text{base $2>1$: il verso resta}}
+    \end{aligned}\]
+    Con le C.E.: $0<x<\tfrac12 \ \vee\ x>4$.
+    \item Con $t=2^x>0$ si ha $4^x=t^2$.
+    \[\begin{aligned}
+    t^2-5t+6 &> 0 && \textcolor{gray}{\text{sostituzione}}\\
+    t<2 \ &\vee\ t>3 && \textcolor{gray}{\text{radici $2$ e $3$, valori esterni}}\\
+    2^x<2 \;\Rightarrow\; x<1 \ &\vee\ 2^x>3 \;\Rightarrow\; x>\log_23 && \textcolor{gray}{\text{il secondo richiede il logaritmo}}
+    \end{aligned}\]
+    La condizione $t>0$ è sempre vera, quindi non toglie nulla: $x<1 \ \vee\ x>\log_23\approx1{,}58$.
+    \item C.E.: $x+1>0$ e $x+7>0$, cioè $x>-1$. Per confrontare servono logaritmi nella stessa base: porto il primo in base $9$, perché $\log_3A=\log_9A^2$ (infatti $\log_9A^2=\dfrac{2\log_3A}{\log_39}=\log_3A$).
+    \[\begin{aligned}
+    \log_9(x+1)^2 &< \log_9(x+7) && \textcolor{gray}{\text{cambio di base}}\\
+    (x+1)^2 &< x+7 && \textcolor{gray}{\text{base $9>1$: il verso resta}}\\
+    x^2+x-6 &< 0 \;\Rightarrow\; -3<x<2
+    \end{aligned}\]
+    Con le C.E.: $-1<x<2$.
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%====================================================%
+% SEZIONE 6: Problemi
+%====================================================%
+\begin{question}[ID=6.1, subtitle={Attività di un radionuclide in medicina nucleare}, difficulty=media, tags={problemi, logaritmi, decadimento radioattivo, tempo di dimezzamento}]
+Il tecnezio-99m è un radionuclide usato in medicina nucleare; il suo tempo di dimezzamento è $T_{1/2}=6{,}0\ \text{h}$. Un campione viene preparato con un'attività iniziale $A_0=800\ \text{MBq}$. L'attività segue la legge
+\[ A(t)=A_0\left(\tfrac12\right)^{t/T_{1/2}}=A_0\,e^{-\lambda t}. \]
+\begin{enumerate}
+    \item Calcola la costante di decadimento $\lambda$ e l'attività del campione dopo $24\ \text{h}$.
+    \item Dopo quanto tempo l'attività scende a $10\ \text{MBq}$?
+    \item Alle 9:00 l'attività misurata è $600\ \text{MBq}$. A che ora era stato preparato il campione?
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $\lambda=\dfrac{\ln2}{6{,}0\ \text{h}}\approx0{,}116\ \text{h}^{-1}$; \ $A(24\ \text{h})=50\ \text{MBq}$
+    \item $t=6\log_2 80\approx37{,}9\ \text{h}$
+    \item circa $2{,}5\ \text{h}$ prima, cioè verso le 6:30
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Ogni $T_{1/2}$ l'attività si dimezza. Per trovare un \emph{tempo} (che sta all'esponente) bisogna applicare un logaritmo.
+\begin{enumerate}
+    \item Dopo un tempo di dimezzamento l'attività vale $\tfrac12A_0$: imponendolo nella forma esponenziale si ricava $\lambda$.
+    \[\begin{aligned}
+    e^{-\lambda T_{1/2}} &= \tfrac12 && \textcolor{gray}{\text{condizione di dimezzamento}}\\
+    -\lambda T_{1/2} &= \ln\tfrac12=-\ln2 && \textcolor{gray}{\text{$\ln$ di entrambi i membri}}\\
+    \lambda &= \dfrac{\ln2}{T_{1/2}}=\dfrac{0{,}693}{6{,}0}\approx0{,}116\ \text{h}^{-1}
+    \end{aligned}\]
+    In $24\ \text{h}$ ci sono $24/6=4$ tempi di dimezzamento:
+    \[\begin{aligned}
+    A(24) &= 800\cdot\left(\tfrac12\right)^{4}=\dfrac{800}{16}=50\ \text{MBq}
+    \end{aligned}\]
+    \item \[\begin{aligned}
+    800\left(\tfrac12\right)^{t/6} &= 10\\
+    2^{t/6} &= 80 && \textcolor{gray}{\text{divido per 800 e passo ai reciproci}}\\
+    \dfrac t6 &= \log_280=\dfrac{\ln80}{\ln2}\approx6{,}32 && \textcolor{gray}{\text{definizione di logaritmo}}\\
+    t &\approx 37{,}9\ \text{h}
+    \end{aligned}\]
+    Circa un giorno e mezzo: poco più di $6$ tempi di dimezzamento, come ci si aspetta dato che $2^6=64$ e $80$ è di poco maggiore.
+    \item Chiamo $t$ il tempo trascorso fra la preparazione e le 9:00.
+    \[\begin{aligned}
+    800\left(\tfrac12\right)^{t/6} &= 600\\
+    2^{t/6} &= \dfrac{800}{600}=\dfrac43\\
+    t &= 6\log_2\tfrac43=6\cdot\dfrac{\ln\frac43}{\ln2}\approx6\cdot0{,}415\approx2{,}49\ \text{h}
+    \end{aligned}\]
+    $2{,}49\ \text{h}$ sono circa $2$ ore e $30$ minuti: il campione era stato preparato verso le 6:30.
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%---------------------------------------------------------------------------------%
+
+\begin{question}[ID=6.2, subtitle={Crescita e confronto di due popolazioni}, difficulty=difficile, tags={problemi, logaritmi, crescita esponenziale, popolazione}]
+All'inizio del 2020 la città A ha $45\,000$ abitanti e cresce del $2{,}5\%$ all'anno; la città B ha $60\,000$ abitanti e diminuisce dell'$1\%$ all'anno. Si supponga che i tassi restino costanti.
+\begin{enumerate}
+    \item Scrivi la legge $P_A(t)$ (con $t$ in anni dal 2020) e calcola la popolazione di A all'inizio del 2030.
+    \item In quanti anni la popolazione di A raddoppia?
+    \item In che anno la città A supera la città B?
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $P_A(t)=45\,000\cdot1{,}025^{\,t}$; \ $P_A(10)\approx57\,600$ abitanti
+    \item $t=\dfrac{\ln2}{\ln1{,}025}\approx28{,}1$ anni (nel 2048)
+    \item dopo $t=\dfrac{\ln\frac43}{\ln\frac{1{,}025}{0{,}99}}\approx8{,}3$ anni, cioè nel corso del 2028
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Una grandezza che cresce del $p\%$ all'anno viene moltiplicata ogni anno per $1+\tfrac{p}{100}$; se diminuisce, per $1-\tfrac{p}{100}$. Dopo $t$ anni il fattore si applica $t$ volte: è una legge esponenziale, e per ricavare $t$ servono i logaritmi.
+\begin{enumerate}
+    \item \[\begin{aligned}
+    P_A(t) &= 45\,000\cdot1{,}025^{\,t} && \textcolor{gray}{\text{$+2{,}5\%$: fattore $1{,}025$}}\\
+    P_A(10) &= 45\,000\cdot1{,}025^{10}\approx45\,000\cdot1{,}280\approx57\,600
+    \end{aligned}\]
+    \item Il raddoppio si ha quando $P_A(t)=2\cdot45\,000$; la popolazione iniziale si semplifica.
+    \[\begin{aligned}
+    1{,}025^{\,t} &= 2 && \textcolor{gray}{\text{divido per $45\,000$}}\\
+    t\ln1{,}025 &= \ln2 && \textcolor{gray}{\text{$\ln$ di entrambi i membri}}\\
+    t &= \dfrac{\ln2}{\ln1{,}025}\approx\dfrac{0{,}693}{0{,}0247}\approx28{,}1\ \text{anni}
+    \end{aligned}\]
+    Il tempo di raddoppio non dipende dalla popolazione di partenza, ma solo dal tasso.
+    \item La città B ha legge $P_B(t)=60\,000\cdot0{,}99^{\,t}$ (fattore $1-0{,}01$). Si cerca quando $P_A$ supera $P_B$.
+    \[\begin{aligned}
+    45\,000\cdot1{,}025^{\,t} &> 60\,000\cdot0{,}99^{\,t}\\
+    \left(\dfrac{1{,}025}{0{,}99}\right)^{t} &> \dfrac{60\,000}{45\,000}=\dfrac43 && \textcolor{gray}{\text{divido per $45\,000\cdot0{,}99^t>0$}}\\
+    t\,\ln\dfrac{1{,}025}{0{,}99} &> \ln\dfrac43 && \textcolor{gray}{\text{$\ln$ è crescente: il verso resta}}\\
+    t &> \dfrac{\ln\frac43}{\ln\frac{1{,}025}{0{,}99}}\approx\dfrac{0{,}288}{0{,}0347}\approx8{,}3 && \textcolor{gray}{\text{il denominatore è positivo}}
+    \end{aligned}\]
+    Il sorpasso avviene $8{,}3$ anni dopo l'inizio del 2020, cioè nel corso del 2028. Verifica: all'inizio del 2028 ($t=8$) A ha circa $54\,800$ abitanti e B circa $55\,400$; all'inizio del 2029 A ne ha circa $56\,200$ e B circa $54\,800$.
+\end{enumerate}
+\end{explanation}
+\end{question}

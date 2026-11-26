@@ -1091,6 +1091,7 @@ function onSelectionChange() {
   document.getElementById('vf-count').textContent = n;
   document.getElementById('vf-generate').disabled = n === 0;
   document.getElementById('vf-overleaf').disabled = n === 0;
+  document.getElementById('vf-editor').disabled = n === 0;
   renderVerificaPreview();
 }
 
@@ -1273,34 +1274,65 @@ function greyTex(text, exId, tipo) {
   return body;
 }
 
-// Griglia di valutazione — LaTeX (struttura A/B/C per esercizio, punti da compilare a mano)
+// Griglia di valutazione — LaTeX (struttura A/B/C per esercizio, punti da compilare a mano).
+// La tabella non è scritta cella per cella: LaTeX la costruisce dalla variabile \punteggi,
+// con un gruppo di colonne A/B/C per ogni voce. Basta modificare la lista per cambiare la griglia.
 function gridTex(chosen) {
-  const n = chosen.length;
-  const clineEnd = 3 * n + 1;
-  const cline = `\\cline{1-${clineEnd}}`;
-  const colspec = '|l|' + 'ccc|'.repeat(n) + 'c';
-  const rowEs  = '\\textbf{Esercizio} ' + chosen.map((e, i) => `& \\multicolumn{3}{c|}{\\textbf{${i + 1}}} `).join('') + `& \\\\ ${cline}`;
-  const rowPt  = '\\textbf{Punti esercizio} ' + chosen.map(e => {
+  const punteggi = chosen.map(e => {
     const p = state.scores.get(e.id);
-    return `& \\multicolumn{3}{c|}{${Number.isFinite(p) ? '\\textbf{' + fmtPts(p) + '}' : ''}} `;
-  }).join('') + `& \\\\ ${cline}`;
-  const rowInd = 'Indicatori griglia ' + chosen.map(() => `& \\multicolumn{1}{c|}{A} & \\multicolumn{1}{c|}{B} & C `).join('') + `& \\\\ \\hline`;
-  const rowPar = 'Parziale indicatori ' + chosen.map(() => `& \\multicolumn{1}{c|}{} & \\multicolumn{1}{c|}{} &  `).join('') + `& \\multicolumn{1}{c|}{\\textbf{TOT}} \\\\ \\hline`;
-  const rowTot = '\\textbf{Totale esercizio} ' + chosen.map(() => `& \\multicolumn{3}{l|}{} `).join('') + `& \\multicolumn{1}{c|}{} \\\\ \\hline`;
-  return `\\vfill
-\\begin{center}
-\\renewcommand{\\arraystretch}{1.1}
+    return Number.isFinite(p) ? fmtPts(p) : '';
+  }).join('; ');
+  return String.raw`% ── Punteggi degli esercizi ──────────────────────────────────────
+% Una voce per esercizio, separate da punto e virgola (decimali con la virgola).
+% La griglia ha tante colonne quante sono le voci: per aggiungere o togliere
+% un esercizio basta aggiungere o togliere un punteggio. Una voce vuota, anche
+% in fondo, crea la colonna senza stampare il punteggio: {2; ; 1,5} e {2; 3; }
+% danno entrambe tre esercizi.
+\def\punteggi{${punteggi}}
+
+% ── Costruzione automatica della tabella (non serve modificarla) ──
+\ExplSyntaxOn
+\seq_clear_new:N \l__griglia_punti_seq
+\tl_clear_new:N \l__griglia_spec_tl
+\tl_clear_new:N \l__griglia_cline_tl
+\tl_clear_new:N \l__griglia_corpo_tl
+% ogni voce (anche vuota) è un esercizio
+\seq_set_split:NnV \l__griglia_punti_seq { ; } \punteggi
+\tl_set:Nx \l__griglia_spec_tl
+  { |l| \prg_replicate:nn { \seq_count:N \l__griglia_punti_seq } { ccc| } c }
+\tl_set:Nx \l__griglia_cline_tl
+  { \exp_not:N \cline { 1 - \int_eval:n { 3 * \seq_count:N \l__griglia_punti_seq + 1 } } }
+% riga "Esercizio": numeri 1, 2, 3, ...
+\tl_set:Nn \l__griglia_corpo_tl { \l__griglia_cline_tl \textbf{Esercizio} }
+\int_step_inline:nn { \seq_count:N \l__griglia_punti_seq }
+  { \tl_put_right:Nn \l__griglia_corpo_tl { & \multicolumn{3}{c|}{\textbf{#1}} } }
+\tl_put_right:Nn \l__griglia_corpo_tl { & \\ \l__griglia_cline_tl \textbf{Punti~esercizio} }
+% riga "Punti esercizio": i valori di \punteggi
+\seq_map_inline:Nn \l__griglia_punti_seq
+  { \tl_put_right:Nn \l__griglia_corpo_tl { & \multicolumn{3}{c|}{\textbf{#1}} } }
+\tl_put_right:Nn \l__griglia_corpo_tl { & \\ \l__griglia_cline_tl Indicatori~griglia }
+% righe degli indicatori A/B/C, dei parziali e del totale
+\seq_map_inline:Nn \l__griglia_punti_seq
+  { \tl_put_right:Nn \l__griglia_corpo_tl { & \multicolumn{1}{c|}{A} & \multicolumn{1}{c|}{B} & C } }
+\tl_put_right:Nn \l__griglia_corpo_tl { & \\ \hline Parziale~indicatori }
+\seq_map_inline:Nn \l__griglia_punti_seq
+  { \tl_put_right:Nn \l__griglia_corpo_tl { & \multicolumn{1}{c|}{} & \multicolumn{1}{c|}{} & } }
+\tl_put_right:Nn \l__griglia_corpo_tl
+  { & \multicolumn{1}{c|}{\textbf{TOT}} \\ \hline \textbf{Totale~esercizio} }
+\seq_map_inline:Nn \l__griglia_punti_seq
+  { \tl_put_right:Nn \l__griglia_corpo_tl { & \multicolumn{3}{l|}{} } }
+\tl_put_right:Nn \l__griglia_corpo_tl { & \multicolumn{1}{c|}{} \\ \hline }
+\cs_set_protected:Npn \__griglia_tabular:nn #1#2 { \begin{tabular}{#1} #2 \end{tabular} }
+\cs_set_protected:Npn \tabellagriglia
+  { \exp_args:NVV \__griglia_tabular:nn \l__griglia_spec_tl \l__griglia_corpo_tl }
+\ExplSyntaxOff
+
+\vfill
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
 % si adatta alla larghezza del foglio: riduce solo se la tabella è più larga
-\\resizebox{\\ifdim\\width>\\linewidth \\linewidth\\else \\width\\fi}{!}{%
-\\begin{tabular}{${colspec}}
-${cline}
-${rowEs}
-${rowPt}
-${rowInd}
-${rowPar}
-${rowTot}
-\\end{tabular}}
-\\end{center}`;
+\resizebox{\ifdim\width>\linewidth \linewidth\else \width\fi}{!}{\tabellagriglia}
+\end{center}`;
 }
 
 document.getElementById('btn-verifica').addEventListener('click', () => {
@@ -1397,7 +1429,9 @@ function texEscapeText(s) {
   return (s || '').replace(/([&%#_{}$])/g, '\\$1');
 }
 
-function buildVerificaTex() {
+// Prepara i pezzi della verifica: classe del documento, preambolo, corpo e griglia.
+// Vengono poi assemblati in un unico .tex (Overleaf) oppure in più file (download .zip).
+function buildVerificaParts() {
   const opt      = readVerificaOptions();
   const title    = texEscapeText(document.getElementById('vf-title').value.trim() || 'Verifica');
   const subtitle = texEscapeText(document.getElementById('vf-subtitle').value.trim());
@@ -1411,19 +1445,9 @@ function buildVerificaTex() {
     ? `\\documentclass[${opt.fontSize}pt]{article}`
     : `\\documentclass[${opt.fontSize}pt]{extarticle}`;
 
-  // Pacchetto del font scelto (PDP/PEI forza Helvetica)
-  const helvet = opt.font.tex;
-
-  let dicituraTex = '';
-  if (tipo === 'PDP' || tipo === 'PEI') {
-    dicituraTex =
-`\\begin{center}\\small
-Prova strutturata secondo le indicazioni presenti nel ${tipo} con applicazione delle misure compensative/dispensative in esso previste.
-\\end{center}\n
-\\small Previsto un numero ridotto degli esercizi proposti (non svolgere gli esercizi in grigio).\\\\
-\\small È consentito l'uso di calcolatrice e formulario.
-\n\n`;
-  }
+  // Font della prova standard (quello scelto nel menu). Per PDP/PEI l'Helvetica
+  // è attivata dall'opzione \tipoprova nel preambolo, così si può cambiare anche a mano.
+  const baseFont = FONTS[document.getElementById('vf-font').value] || FONTS.cm;
 
   const pdpei = (tipo === 'PDP' || tipo === 'PEI');
   const body = chosen.map((ex, i) => {
@@ -1446,23 +1470,35 @@ Prova strutturata secondo le indicazioni presenti nel ${tipo} con applicazione d
     return `${label}\n${showBody ? greyTex(txt, ex.id, tipo) : ''}${sol}`;
   }).join(`\n\n%---------------------------------------------%\n\n`);
 
-  const gridBlock = opt.grid ? '\n\n' + gridTex(chosen) + '\n' : '';
+  const preamble = `% ── Tipologia della prova ─────────────────────────────────────────
+% Scrivi PDP o PEI per la prova personalizzata: testo in Helvetica e, sotto
+% il titolo, la dicitura con le misure compensative/dispensative.
+% Lascia vuoto, \\def\\tipoprova{}, per la prova standard.
+\\def\\tipoprova{${pdpei ? tipo : ''}}
+\\newif\\ifprovapersonalizzata
+\\def\\tipoPDP{PDP}\\def\\tipoPEI{PEI}
+\\ifx\\tipoprova\\tipoPDP \\provapersonalizzatatrue \\fi
+\\ifx\\tipoprova\\tipoPEI \\provapersonalizzatatrue \\fi
 
-  return `${baseClass}
 \\usepackage[utf8]{inputenc}
 \\usepackage[italian]{babel}
 \\usepackage{amsmath,amssymb}
 \\usepackage{graphicx}
 \\usepackage{enumitem}
 \\usepackage[a4paper,top=${opt.margins.top}cm,bottom=${opt.margins.bottom}cm,left=${opt.margins.left}cm,right=${opt.margins.right}cm]{geometry}
-${helvet}\\usepackage{wrapfig}
+${baseFont.tex}% PDP/PEI: testo in Helvetica
+\\ifprovapersonalizzata
+  \\usepackage{helvet}
+  \\renewcommand{\\familydefault}{\\sfdefault}
+\\fi
+\\usepackage{wrapfig}
 \\usepackage{tabularx}
 \\usepackage{multicol}
 \\usepackage{xcolor}
 \\usepackage{pgfplots}
 \\pgfplotsset{compat=1.18}
 \\usepackage{tikz}
-% Le immagini sono cercate nella cartella images/ del progetto
+${opt.grid ? '\\usepackage{expl3}   % costruzione automatica della griglia di valutazione\n' : ''}% Le immagini sono cercate nella cartella images/ del progetto
 \\graphicspath{{images/}{excercises/}}
 \\setlength{\\parindent}{0pt}
 \\setlist{itemsep=${opt.enumSep}pt}
@@ -1479,23 +1515,140 @@ ${helvet}\\usepackage{wrapfig}
   \\par\\ifnum\\value{esercizio}>0 \\vspace{\\distesercizi}\\fi
   \\refstepcounter{esercizio}%
   \\noindent\\textbf{Esercizio \\theesercizio.}#1\\par\\nobreak}
+`;
 
-\\begin{document}
-
-\\begin{center}
+  // La dicitura PDP/PEI compare solo se nel preambolo \tipoprova vale PDP o PEI
+  const docBody = `\\begin{center}
 {\\LARGE ${title}}${subtitle ? `\\\\[6pt]\n{\\large ${subtitle}}` : ''}${classe ? `\\\\[4pt]\n{\\normalsize Classe: ${classe}}` : ''}
 \\end{center}
+\\ifprovapersonalizzata
+\\begin{center}\\small
+Prova strutturata secondo le indicazioni presenti nel \\tipoprova{} con applicazione delle misure compensative/dispensative in esso previste.
+\\end{center}
+
+\\small Previsto un numero ridotto degli esercizi proposti (non svolgere gli esercizi in grigio).\\\\
+\\small È consentito l'uso di calcolatrice e formulario.
+\\normalsize
 \\medskip
-${dicituraTex}\\bigskip
+\\else
+\\medskip
+\\fi
+\\bigskip
 
 \\noindent
 Nome e Cognome:~\\hrulefill\\hrulefill\\quad Classe:~\\hrulefill\\quad Data:~\\hrulefill
 \\vspace{5mm}
 
 ${body}
-${gridBlock}
+`;
+
+  return { docClass: baseClass, preamble, docBody, grid: opt.grid ? gridTex(chosen) : '' };
+}
+
+// File unico, usato per "Apri in Overleaf" (che accetta un solo documento)
+function buildVerificaTex() {
+  const p = buildVerificaParts();
+  return `${p.docClass}
+${p.preamble}
+\\begin{document}
+
+${p.docBody}${p.grid ? '\n\n' + p.grid + '\n' : ''}
 \\end{document}
 `;
+}
+
+// Più file: il principale include preambolo.tex e (se richiesta) griglia.tex con \input.
+// Il \documentclass resta nel file principale, così editor e Overleaf lo riconoscono come radice.
+function buildVerificaFiles(mainName = 'main.tex') {
+  const p = buildVerificaParts();
+  const files = [{
+    name: mainName,
+    content: `${p.docClass}
+\\input{preambolo}   % pacchetti, margini, font e comando \\esercizio (preambolo.tex)
+
+\\begin{document}
+
+${p.docBody}${p.grid ? '\n\n\\input{griglia}   % griglia di valutazione (griglia.tex)\n' : ''}
+\\end{document}
+`,
+  }, {
+    name: 'preambolo.tex',
+    content: `% Preambolo della verifica: incluso da ${mainName} con \\input{preambolo}
+${p.preamble}`,
+  }];
+  if (p.grid) files.push({
+    name: 'griglia.tex',
+    content: `% Griglia di valutazione: inclusa da ${mainName} con \\input{griglia}
+${p.grid}
+`,
+  });
+  return files;
+}
+
+// ── Archivio .zip minimo (file non compressi), senza librerie esterne ──
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(files) {
+  const enc = new TextEncoder();
+  const d = new Date();
+  const dosTime = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const dosDate = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const locals = [], centrals = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    // testo (.tex) oppure dati binari già pronti (immagini)
+    const data = f.content instanceof Uint8Array ? f.content : enc.encode(f.content);
+    const crc = crc32(data);
+    const loc = new DataView(new ArrayBuffer(30));
+    loc.setUint32(0, 0x04034b50, true);   // intestazione locale
+    loc.setUint16(4, 20, true);           // versione necessaria
+    loc.setUint16(6, 0x0800, true);       // nomi in UTF-8
+    loc.setUint16(8, 0, true);            // nessuna compressione
+    loc.setUint16(10, dosTime, true);
+    loc.setUint16(12, dosDate, true);
+    loc.setUint32(14, crc, true);
+    loc.setUint32(18, data.length, true);
+    loc.setUint32(22, data.length, true);
+    loc.setUint16(26, name.length, true);
+    loc.setUint16(28, 0, true);
+    locals.push(new Uint8Array(loc.buffer), name, data);
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);   // voce della directory centrale
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, dosTime, true);
+    cen.setUint16(14, dosDate, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true);
+    cen.setUint32(24, data.length, true);
+    cen.setUint16(28, name.length, true);
+    cen.setUint32(42, offset, true);      // posizione dell'intestazione locale
+    centrals.push(new Uint8Array(cen.buffer), name);
+    offset += 30 + name.length + data.length;
+  }
+  const cdSize = centrals.reduce((s, a) => s + a.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);     // fine della directory centrale
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...locals, ...centrals, new Uint8Array(end.buffer)], { type: 'application/zip' });
 }
 
 // Compilazione reale online: invia il .tex a Overleaf (pdflatex con tutti i pacchetti)
@@ -1626,42 +1779,1544 @@ document.addEventListener('click', e => {
   }
 });
 
-document.getElementById('vf-overleaf').addEventListener('click', () => {
-  if (!state.selected.size) return;
-  const tex = buildVerificaTex();
-  const form = document.createElement('form');
-  form.method = 'POST';
-  form.action = 'https://www.overleaf.com/docs';
-  form.target = '_blank';
-  const add = (name, value) => {
-    const t = document.createElement('textarea');
-    t.name = name; t.value = value; t.style.display = 'none';
-    form.appendChild(t);
-  };
-  add('snip', tex);
-  add('snip_name', (document.getElementById('vf-title').value.trim() || 'Verifica') + '.tex');
-  add('engine', 'pdflatex');
-  document.body.appendChild(form);
-  form.submit();
-  form.remove();
-  try { saveCurrentToHistory(); } catch (err) { console.error('Storico non salvato:', err); }
-});
-
-document.getElementById('vf-generate').addEventListener('click', () => {
-  if (!state.selected.size) return;
-  const tex = buildVerificaTex();
-  const blob = new Blob([tex], { type: 'application/x-tex;charset=utf-8' });
+function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const safe = (document.getElementById('vf-title').value.trim() || 'verifica')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'verifica';
   a.href = url;
-  a.download = `${safe}.tex`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Invia campi a un servizio esterno con un form POST (nuova scheda o iframe di destinazione)
+function postForm(action, target, fields, multipart = false) {
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = action;
+  form.target = target;
+  if (multipart) form.enctype = 'multipart/form-data';
+  for (const [name, value] of fields) {
+    const t = document.createElement('textarea');
+    t.name = name; t.value = value; t.style.display = 'none';
+    form.appendChild(t);
+  }
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+}
+
+// Overleaf usa il nome del file anche come nome del progetto: resta il titolo della verifica
+function openInOverleaf(tex, title) {
+  postForm('https://www.overleaf.com/docs', '_blank', [
+    ['snip', tex],
+    ['snip_name', (title || document.getElementById('vf-title').value.trim() || 'Verifica') + '.tex'],
+    ['engine', 'pdflatex'],
+  ]);
+}
+
+// ── Immagini delle verifiche ───────────────────────────────────────
+// Le figure degli esercizi stanno nella cartella images/ del sito. Nello .zip vengono
+// copiate così come sono; per la compilazione online (TeXLive.net accetta solo file di
+// testo) ognuna viene convertita in un PDF fatto di soli caratteri ASCII.
+const TEX_IMG_RE = /(\\includegraphics\s*(?:\[[^\]]*\])?\s*\{)([^}]+)(\})/g;
+const IMG_DIRS = ['', 'images/', 'excercises/'];            // come \graphicspath nel preambolo
+const IMG_EXTS = ['.png', '.jpg', '.jpeg', '.gif', '.webp'];
+const imgCache = new Map();                                   // riferimento → Promise<immagine | null>
+
+// Figure usate nei file, escluse quelle nelle righe commentate con % (ma non \%)
+function texImageRefs(files) {
+  const refs = new Set();
+  for (const f of files) {
+    const text = f.content.split('\n').map(l => l.replace(/(^|[^\\])%.*$/, '$1')).join('\n');
+    for (const m of text.matchAll(TEX_IMG_RE)) refs.add(m[2].trim());
+  }
+  return [...refs];
+}
+
+// Cerca il file come farebbe LaTeX: nelle cartelle di \graphicspath, con o senza estensione
+function fetchImage(ref) {
+  if (!imgCache.has(ref)) {
+    imgCache.set(ref, (async () => {
+      const exts = /\.[a-z0-9]{2,4}$/i.test(ref) ? [''] : IMG_EXTS;
+      for (const dir of IMG_DIRS) for (const ext of exts) {
+        const path = dir + ref + ext;
+        try {
+          const res = await fetch(encodeURI(path));
+          if (!res.ok) continue;
+          const bytes = new Uint8Array(await res.arrayBuffer());
+          return { ref, path, bytes, type: res.headers.get('content-type') || '' };
+        } catch (e) { /* aperto come file o rete assente: si prova il prossimo */ }
+      }
+      return null;
+    })());
+  }
+  return imgCache.get(ref);
+}
+
+// File del progetto + immagini usate (alla loro posizione, es. images/tubo_U.jpg).
+// resolve: come trovare un'immagine (l'editor cerca prima tra quelle importate);
+// extra: immagini importate da includere comunque, anche se non ancora usate nel codice.
+async function filesWithImages(files, resolve = fetchImage, extra = []) {
+  const refs = texImageRefs(files);
+  const found = await Promise.all(refs.map(resolve));
+  const missing = refs.filter((r, i) => !found[i]);
+  const seen = new Set();
+  const images = [...extra, ...found].filter(im => im && !seen.has(im.path) && seen.add(im.path))
+    .map(im => ({ name: im.path, content: im.bytes }));
+  return { files: [...files, ...images], images: images.length, missing };
+}
+
+async function downloadZipWithImages(files, zipName, resolve = fetchImage, extra = []) {
+  const r = await filesWithImages(files, resolve, extra);
+  downloadBlob(makeZip(r.files), zipName);
+  return r;
+}
+
+// Base64 (per salvare le immagini importate nel database) e lettura degli archivi .zip
+function bytesToBase64(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function base64ToBytes(b64) {
+  const s = atob(b64);
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+
+// Legge uno .zip (file non compressi o compressi con deflate, come quelli di Overleaf)
+async function readZip(buffer) {
+  const b = new Uint8Array(buffer), dv = new DataView(buffer);
+  let e = b.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('archivio .zip non valido');
+  const count = dv.getUint16(e + 10, true);
+  let p = dv.getUint32(e + 16, true);
+  const dec = new TextDecoder();
+  const out = [];
+  for (let k = 0; k < count && dv.getUint32(p, true) === 0x02014b50; k++) {
+    const method = dv.getUint16(p + 10, true);
+    const size = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const local = dv.getUint32(p + 42, true);
+    const name = dec.decode(b.subarray(p + 46, p + 46 + nlen));
+    p += 46 + nlen + xlen + clen;
+    if (name.endsWith('/')) continue;   // cartella
+    const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
+    const raw = b.subarray(start, start + size);
+    let bytes;
+    if (method === 0) bytes = raw.slice();
+    else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+      const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    } else continue;
+    out.push({ name, bytes });
+  }
+  return out;
+}
+
+// ASCII85: 4 byte → 5 caratteri stampabili (il PDF lo decodifica con /ASCII85Decode)
+function ascii85(bytes) {
+  const out = [];
+  const enc = (v, len) => {
+    const c = new Array(5);
+    for (let k = 4; k >= 0; k--) { c[k] = String.fromCharCode(33 + (v % 85)); v = Math.floor(v / 85); }
+    return c.slice(0, len).join('');
+  };
+  let i = 0;
+  for (; i + 4 <= bytes.length; i += 4) {
+    const v = ((bytes[i] << 24) | (bytes[i + 1] << 16) | (bytes[i + 2] << 8) | bytes[i + 3]) >>> 0;
+    out.push(v === 0 ? 'z' : enc(v, 5));
+  }
+  const rem = bytes.length - i;
+  if (rem) {
+    let v = 0;
+    for (let k = 0; k < 4; k++) v = v * 256 + (k < rem ? bytes[i + k] : 0);
+    out.push(enc(v, rem + 1));
+  }
+  return out.join('').replace(/(.{76})/g, '$1\n') + '~>';
+}
+
+async function deflateBytes(bytes) {
+  if (typeof CompressionStream === 'undefined') return null;
+  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function pdfStream(bytes) {
+  const z = await deflateBytes(bytes);
+  return z ? { data: ascii85(z), filter: '[/ASCII85Decode/FlateDecode]' } : { data: ascii85(bytes), filter: '/ASCII85Decode' };
+}
+
+// PDF di una pagina grande quanto l'immagine (1 pixel = 1 pt, come fa pdfLaTeX senza risoluzione)
+function asciiImagePdf(w, h, img, smask) {
+  const content = `q ${w} 0 0 ${h} 0 0 cm /Im1 Do Q`;
+  const objs = [
+    '<</Type/Catalog/Pages 2 0 R>>',
+    '<</Type/Pages/Kids[3 0 R]/Count 1>>',
+    `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</Im1 4 0 R>>>>/Contents 5 0 R>>`,
+    `<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/${img.colorSpace}/BitsPerComponent 8${img.decode || ''}`
+      + `/Filter${img.filter}${smask ? '/SMask 6 0 R' : ''}/Length ${img.data.length}>>\nstream\n${img.data}\nendstream`,
+    `<</Length ${content.length}>>\nstream\n${content}\nendstream`,
+  ];
+  if (smask) objs.push(`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceGray/BitsPerComponent 8`
+    + `/Filter${smask.filter}/Length ${smask.data.length}>>\nstream\n${smask.data}\nendstream`);
+  let out = '%PDF-1.4\n';
+  const offsets = objs.map((o, i) => { const at = out.length; out += `${i + 1} 0 obj\n${o}\nendobj\n`; return at; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`
+    + offsets.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')
+    + `trailer\n<</Size ${objs.length + 1}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF\n`;
+  return out;
+}
+
+// Dimensioni e numero di canali di un JPEG (dal segmento SOF)
+function jpegInfo(b) {
+  if (b[0] !== 0xFF || b[1] !== 0xD8) return null;
+  let i = 2;
+  while (i + 9 < b.length) {
+    if (b[i] !== 0xFF) { i++; continue; }
+    const m = b[i + 1];
+    const len = (b[i + 2] << 8) | b[i + 3];
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) {
+      return { h: (b[i + 5] << 8) | b[i + 6], w: (b[i + 7] << 8) | b[i + 8], comps: b[i + 9] };
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+const imgPdfCache = new Map();   // percorso → Promise<PDF ASCII | null>
+function imageToAsciiPdf(im) {
+  // le immagini importate possono cambiare: la cache vale solo per quelle del sito
+  const key = im.local ? null : im.path;
+  if (!key || !imgPdfCache.has(key)) {
+    const job = (async () => {
+      // JPEG: i dati originali restano compressi (DCTDecode), solo ricodificati in ASCII85
+      const jpg = jpegInfo(im.bytes);
+      if (jpg) {
+        const cs = jpg.comps === 1 ? 'DeviceGray' : jpg.comps === 4 ? 'DeviceCMYK' : 'DeviceRGB';
+        return asciiImagePdf(jpg.w, jpg.h, {
+          colorSpace: cs, filter: '[/ASCII85Decode/DCTDecode]', data: ascii85(im.bytes),
+          decode: jpg.comps === 4 ? '/Decode[1 0 1 0 1 0 1 0]' : '',
+        });
+      }
+      // PNG, GIF, WebP: decodificati dal browser in pixel RGB (+ trasparenza)
+      const bmp = await createImageBitmap(new Blob([im.bytes], { type: im.type || 'image/png' }));
+      const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));   // limite per immagini enormi
+      const w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(bmp, 0, 0, w, h);
+      const px = ctx.getImageData(0, 0, w, h).data;
+      const rgb = new Uint8Array(w * h * 3), alpha = new Uint8Array(w * h);
+      let hasAlpha = false;
+      for (let p = 0, q = 0, a = 0; p < px.length; p += 4, q += 3, a++) {
+        rgb[q] = px[p]; rgb[q + 1] = px[p + 1]; rgb[q + 2] = px[p + 2];
+        alpha[a] = px[p + 3];
+        if (px[p + 3] !== 255) hasAlpha = true;
+      }
+      const img = { colorSpace: 'DeviceRGB', ...(await pdfStream(rgb)) };
+      return asciiImagePdf(w, h, img, hasAlpha ? await pdfStream(alpha) : null);
+    })().catch(() => null);
+    if (!key) return job;
+    imgPdfCache.set(key, job);
+  }
+  return imgPdfCache.get(key);
+}
+
+// Copia dei file per la compilazione online: ogni figura diventa un PDF ASCII con nome
+// semplice (il servizio non accetta sottocartelle); quelle non trovate diventano un riquadro.
+async function filesForOnlineCompile(files, resolve = fetchImage) {
+  const refs = texImageRefs(files);
+  const found = await Promise.all(refs.map(resolve));
+  const map = new Map(), extra = [], missing = [];
+  for (let i = 0; i < refs.length; i++) {
+    const pdf = found[i] ? await imageToAsciiPdf(found[i]) : null;
+    if (pdf) {
+      const name = `figura${map.size + 1}.pdf`;
+      map.set(refs[i], name);
+      extra.push({ name, content: pdf });
+    } else missing.push(refs[i]);
+  }
+  const rewrite = text => text.replace(TEX_IMG_RE, (all, head, ref, tail) => {
+    const name = map.get(ref.trim());
+    return name ? head + name + tail
+      : '\\fbox{\\parbox{3.5cm}{\\centering\\footnotesize figura non trovata}}';
+  });
+  return { files: [...files.map(f => ({ name: f.name, content: rewrite(f.content) })), ...extra], images: extra.length, missing };
+}
+
+function overleafImagesNote(tex) {
+  return /\\includegraphics/.test(tex)
+    ? 'Overleaf riceve un solo file, senza le figure: per averle scarica lo .zip e caricalo su Overleaf (Nuovo progetto → Carica progetto).'
+    : '';
+}
+
+document.getElementById('vf-overleaf').addEventListener('click', () => {
+  if (!state.selected.size) return;
+  const tex = buildVerificaTex();
+  const note = overleafImagesNote(tex);
+  if (note && !confirm(note + '\n\nAprire comunque in Overleaf?')) return;
+  openInOverleaf(tex);
   try { saveCurrentToHistory(); } catch (err) { console.error('Storico non salvato:', err); }
+});
+
+document.getElementById('vf-generate').addEventListener('click', async () => {
+  if (!state.selected.size) return;
+  const btn = document.getElementById('vf-generate');
+  btn.disabled = true;
+  try {
+    const r = await downloadZipWithImages(buildVerificaFiles(), safeFileName(document.getElementById('vf-title').value.trim()) + '.zip');
+    if (r.missing.length) alert(`Nello .zip mancano ${r.missing.length} figure non trovate nel sito: ${r.missing.join(', ')}`);
+  } finally { btn.disabled = !state.selected.size; }
+  try { saveCurrentToHistory(); } catch (err) { console.error('Storico non salvato:', err); }
+});
+
+// ── Editor LaTeX integrato ─────────────────────────────────────────
+// Barra laterale con le verifiche salvate nel database Firebase (divise per argomento),
+// codice al centro (CodeMirror, caricato solo alla prima apertura) e PDF a destra,
+// compilato su TeXLive.net (pdfLaTeX, TeX Live completa, progetti con più file).
+const CM_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/';
+const LX_COMPILER = 'https://texlive.net/cgi-bin/latexcgi';
+const FB_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const FB_COLLECTION = 'verifiche';
+const LX_LEGACY_KEY = 'gh-lx-verifiche'; // vecchio archivio nel browser: solo per l'importazione
+const LX_NAV_KEY = 'gh-lx-nav';          // barra laterale aperta/chiusa
+const LX_OTHER = 'Altre verifiche';      // gruppo per le verifiche senza argomento
+const lxEl = document.getElementById('lx-editor');
+const lx = {
+  files: [],          // [{ name, content }]: il primo è il file principale (main.tex)
+  docs: [],           // un CodeMirror.Doc per file (conserva l'annulla/ripeti di ciascuno)
+  edited: [],         // file modificati rispetto a quanto generato o caricato
+  active: 0,
+  cm: null,
+  textarea: null,     // ripiego se CodeMirror non è disponibile (es. offline)
+  cmLoading: null,
+  compiling: false,
+  currentId: null,    // id della verifica salvata aperta (null = non ancora salvata)
+  meta: null,         // titolo, sottotitolo, classe, tipologia, argomento, n. esercizi
+  dirty: false,       // modifiche non ancora salvate nel database
+  savingId: null,     // verifica di cui è in corso il salvataggio
+  version: 0,         // cresce a ogni modifica: dice se ci sono modifiche arrivate durante un salvataggio
+  saveTimer: null,
+  remote: [],         // verifiche lette dal database (aggiornate in tempo reale)
+  assets: [],         // immagini importate nella verifica: { name: 'images/x.png', bytes, type, dirty, saved }
+  removedAssets: new Set(),  // immagini importate tolte, da eliminare anche dal database
+  navFilter: '',
+  collapsed: new Set(),   // argomenti chiusi nella barra laterale
+};
+
+function lxIsOpen() { return !lxEl.classList.contains('hidden'); }
+function lxHasDoc() { return lx.files.length > 0; }
+function lxAnyEdited() { return lx.edited.some(Boolean); }
+function lxMobile() { return window.matchMedia('(max-width: 860px)').matches; }
+function hhmm(ts = Date.now()) { return new Date(ts).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); }
+
+function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+function lxLoadCodeMirror() {
+  if (window.CodeMirror) return Promise.resolve(true);
+  if (!lx.cmLoading) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = CM_BASE + 'codemirror.min.css';
+    document.head.appendChild(css);
+    lx.cmLoading = loadScriptOnce(CM_BASE + 'codemirror.min.js')
+      .then(() => Promise.all([
+        'mode/stex/stex.min.js',
+        'addon/edit/matchbrackets.min.js',
+        'addon/edit/closebrackets.min.js',
+        'addon/selection/active-line.min.js',
+      ].map(p => loadScriptOnce(CM_BASE + p))))
+      .then(() => true, () => false);
+  }
+  return lx.cmLoading;
+}
+
+function lxStatus(msg, kind = '') {
+  const el = document.getElementById('lx-status-msg');
+  el.textContent = msg;
+  el.className = 'lx-status-msg' + (kind ? ' ' + kind : '');
+}
+function lxUpdatePos() {
+  const pos = document.getElementById('lx-status-pos');
+  if (lx.activeImage) return;   // con un'immagine aperta la barra mostra le sue dimensioni
+  if (lx.cm && lxHasDoc()) {
+    const c = lx.cm.getCursor();
+    pos.textContent = `Riga ${c.line + 1}, colonna ${c.ch + 1}`;
+  } else pos.textContent = '';
+}
+
+// ── Database: Firebase (login Google + Firestore) ──────────────────
+// L'SDK si carica solo alla prima apertura dell'editor. Ogni verifica è un documento
+// della raccolta "verifiche" con il campo owner = uid dell'account: le regole di
+// sicurezza (firestore.rules) consentono l'accesso solo al proprietario.
+// Stati: off → loading → signedout | ready | denied | error, oppure unconfigured / file.
+const fb = { state: 'off', mods: null, app: null, auth: null, db: null, user: null, unsub: null, error: '' };
+
+function fbConfigured() {
+  const c = window.GH_FIREBASE_CONFIG || {};
+  return !!(c.apiKey && c.projectId && c.appId);
+}
+
+async function fbInit() {
+  if (fb.state !== 'off') return;
+  if (!fbConfigured()) { fb.state = 'unconfigured'; lxRefreshView(); return; }
+  // il login con Google non funziona aprendo index.html come file dal computer
+  if (location.protocol === 'file:') { fb.state = 'file'; lxRefreshView(); return; }
+  fb.state = 'loading';
+  lxRefreshView();
+  try {
+    const [appMod, authMod, fsMod] = await Promise.all([
+      import(FB_SDK + 'firebase-app.js'),
+      import(FB_SDK + 'firebase-auth.js'),
+      import(FB_SDK + 'firebase-firestore.js'),
+    ]);
+    fb.mods = { ...appMod, ...authMod, ...fsMod };
+    fb.app = appMod.initializeApp(window.GH_FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(fb.app);
+    fb.db = fsMod.getFirestore(fb.app);
+    // per le prove in locale con Firebase Emulator Suite: window.GH_FIREBASE_EMULATORS = true
+    if (window.GH_FIREBASE_EMULATORS) {
+      authMod.connectAuthEmulator(fb.auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+      fsMod.connectFirestoreEmulator(fb.db, '127.0.0.1', 8080);
+    }
+    authMod.onAuthStateChanged(fb.auth, fbOnUser);
+  } catch (e) {
+    fb.state = 'error';
+    fb.error = e && e.message ? e.message : String(e);
+    lxRefreshView();
+  }
+}
+
+// Al login (o logout) si collega in tempo reale alle verifiche dell'account
+function fbOnUser(user) {
+  fb.user = user;
+  if (fb.unsub) { fb.unsub(); fb.unsub = null; }
+  lx.remote = [];
+  if (!user) { fb.state = 'signedout'; lxRefreshView(); return; }
+  fb.state = 'loading';
+  lxRefreshView();
+  const { collection, query, where, onSnapshot } = fb.mods;
+  const q = query(collection(fb.db, FB_COLLECTION), where('owner', '==', user.uid));
+  fb.unsub = onSnapshot(q, snap => {
+    lx.remote = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    fb.state = 'ready';
+    lxRefreshView();
+  }, err => {
+    fb.state = err && err.code === 'permission-denied' ? 'denied' : 'error';
+    fb.error = err && err.message ? err.message : String(err);
+    lxRefreshView();
+  });
+}
+
+async function fbSignIn() {
+  if (!fb.mods) return;
+  const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = fb.mods;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await signInWithPopup(fb.auth, provider);
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'auth/popup-blocked') { await signInWithRedirect(fb.auth, provider); return; }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+    if (code === 'auth/unauthorized-domain') {
+      lxStatus(`Accesso non consentito da ${location.hostname}: aggiungi questo dominio in Firebase → Authentication → Impostazioni → Domini autorizzati.`, 'warn');
+      return;
+    }
+    lxStatus('Accesso non riuscito: ' + (e && e.message ? e.message : e), 'warn');
+  }
+}
+
+async function fbSignOut() {
+  if (lx.currentId && lx.dirty) await lxSave(true);
+  if (fb.mods) await fb.mods.signOut(fb.auth);
+}
+
+// Vecchie verifiche salvate nel browser (prima del collegamento al database)
+function lxLegacyDocs() {
+  try { return JSON.parse(localStorage.getItem(LX_LEGACY_KEY)) || []; }
+  catch (e) { return []; }
+}
+
+async function lxImportLegacy() {
+  const old = lxLegacyDocs();
+  if (!old.length || fb.state !== 'ready') return;
+  const { collection, doc, setDoc } = fb.mods;
+  lxStatus(`Importazione di ${old.length} verifiche nel database…`);
+  const restano = [...old];
+  try {
+    for (const d of old) {
+      const { id, ...data } = d;
+      const ref = doc(collection(fb.db, FB_COLLECTION));
+      await setDoc(ref, fbClean({ ...data, owner: fb.user.uid }));
+      // tolta dal browser subito dopo la copia: un'interruzione non crea doppioni
+      restano.shift();
+      if (restano.length) localStorage.setItem(LX_LEGACY_KEY, JSON.stringify(restano));
+      else localStorage.removeItem(LX_LEGACY_KEY);
+    }
+    lxStatus(`Importate ${old.length} verifiche nel database; la copia nel browser è stata eliminata.`, 'ok');
+  } catch (e) {
+    lxStatus('Importazione interrotta: ' + (e && e.message ? e.message : e) + '. Le verifiche non importate restano nel browser.', 'warn');
+  }
+  lxRenderNav();
+}
+
+// Firestore non accetta valori undefined
+function fbClean(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+// Argomento della verifica: quello con più esercizi (a parità, il primo selezionato)
+function verificaArgomento(chosen) {
+  const count = new Map();
+  for (const e of chosen) count.set(e.topic, (count.get(e.topic) || 0) + 1);
+  let best = null, n = 0;
+  for (const [t, c] of count) if (c > n) { best = t; n = c; }
+  const ex = chosen.find(e => e.topic === best);
+  return ex ? { topic: ex.topic, category: ex.category, subject: ex.subject } : { topic: '', category: '', subject: '' };
+}
+
+// Titolo e sottotitolo letti da main.tex, così l'elenco segue anche le modifiche fatte a mano
+function lxReadTitles(mainTex) {
+  const clean = s => s.replace(/\\([&%#_{}$])/g, '$1').replace(/\s+/g, ' ').trim();
+  const t = mainTex.match(/\{\\LARGE\s+([^{}]*)\}/);
+  const s = mainTex.match(/\{\\large\s+([^{}]*)\}/);
+  return { title: t ? clean(t[1]) : null, subtitle: s ? clean(s[1]) : '' };
+}
+
+// Perché non si può salvare in questo momento (null se si può)
+function fbSaveBlocker() {
+  switch (fb.state) {
+    case 'ready': return null;
+    case 'unconfigured': return 'Il database non è ancora collegato: compila il file firebase-config.js.';
+    case 'file': return 'Per salvare nel database apri Galileo Hub da un indirizzo web (GitHub Pages o http://localhost), non come file.';
+    case 'signedout': return 'Accedi con Google (barra a sinistra) per salvare la verifica nel database.';
+    case 'denied': return 'Questo account non è autorizzato a salvare nel database.';
+    case 'error': return 'Database non raggiungibile: ' + fb.error;
+    default: return 'Collegamento al database in corso…';
+  }
+}
+
+async function lxSave(silent = false) {
+  if (!lxHasDoc()) return false;
+  const blocker = fbSaveBlocker();
+  if (blocker) {
+    lxStatus(blocker, 'warn');
+    if (!silent && lxEl.classList.contains('lx-nav-closed')) lxSetNav(true, false);
+    return false;
+  }
+  clearTimeout(lx.saveTimer);
+  const files = lxCurrentFiles();
+  const titles = lxReadTitles(files[0].content);
+  if (titles.title) lx.meta.title = titles.title;
+  lx.meta.subtitle = titles.subtitle;
+  const { collection, doc, setDoc } = fb.mods;
+  const prevId = lx.currentId;
+  const ref = prevId ? doc(fb.db, FB_COLLECTION, prevId) : doc(collection(fb.db, FB_COLLECTION));
+  const old = lx.remote.find(d => d.id === ref.id);
+  const now = Date.now();
+  const data = fbClean({ ...lx.meta, owner: fb.user.uid, files, created: (old && old.created) || now, updated: now });
+  delete data.id;
+  const version = lx.version;
+  // immagini da salvare o eliminare: lette subito, prima che si possa aprire un'altra verifica
+  const assetsToSave = lx.assets.filter(a => a.dirty);
+  const assetsToRemove = [...lx.removedAssets];
+  lx.removedAssets.clear();
+  lx.currentId = ref.id;      // da qui le modifiche successive si salvano da sole
+  lx.savingId = ref.id;
+  lxRenderSaveState();
+  try {
+    await setDoc(ref, data);
+    await lxSyncAssets(ref.id, assetsToSave, assetsToRemove);
+    if (lx.currentId === ref.id && lx.version === version) lx.dirty = false;
+    if (!silent) lxStatus(`Verifica salvata nel database alle ${hhmm(now)}. Da ora le modifiche si salvano da sole.`, 'ok');
+    return true;
+  } catch (e) {
+    for (const n of assetsToRemove) lx.removedAssets.add(n);   // si riproverà al prossimo salvataggio
+    // conta solo se nel frattempo non è stata aperta un'altra verifica
+    if (lx.currentId === ref.id) {
+      if (!prevId) lx.currentId = null;   // la nuova verifica non è stata creata
+      lx.dirty = true;
+    }
+    const denied = e && e.code === 'permission-denied' && (assetsToSave.length || assetsToRemove.length);
+    lxStatus(denied
+      ? 'Le immagini importate non sono state salvate: aggiorna le regole di Firestore con il nuovo file firestore.rules.'
+      : 'Salvataggio non riuscito: ' + (e && e.message ? e.message : e), 'warn');
+    return false;
+  } finally {
+    if (lx.savingId === ref.id) lx.savingId = null;
+    lxRenderSaveState();
+    lxRenderNav();
+  }
+}
+
+// ── Immagini importate nella verifica ──────────────────────────────
+// Ognuna è un documento della sottoraccolta verifiche/{id}/file (base64, max ~700 KB):
+// Firestore non accetta documenti oltre 1 MB.
+const LX_ASSET_MAX = 700 * 1024;
+const fbAssetRef = (id, name) => fb.mods.doc(fb.db, FB_COLLECTION, id, 'file', encodeURIComponent(name));
+
+async function lxSyncAssets(id, toSave, toRemove) {
+  const { setDoc, deleteDoc } = fb.mods;
+  for (const name of toRemove) await deleteDoc(fbAssetRef(id, name));
+  for (const a of toSave) {
+    await setDoc(fbAssetRef(id, a.name), {
+      owner: fb.user.uid, name: a.name, type: a.type || '', size: a.bytes.length, data: bytesToBase64(a.bytes),
+    });
+    a.dirty = false;
+    a.saved = true;
+  }
+}
+
+async function lxLoadAssets(id) {
+  if (fb.state !== 'ready') return;
+  const { collection, query, where, getDocs } = fb.mods;
+  try {
+    const snap = await getDocs(query(collection(fb.db, FB_COLLECTION, id, 'file'), where('owner', '==', fb.user.uid)));
+    if (lx.currentId !== id) return;   // nel frattempo è stata aperta un'altra verifica
+    lx.assets = snap.docs.map(d => {
+      const x = d.data();
+      return { name: x.name, type: x.type, bytes: base64ToBytes(x.data), dirty: false, saved: true };
+    });
+    lx.imagesKey = null;
+    lxRefreshImages();
+  } catch (e) {
+    if (e && e.code === 'permission-denied') {
+      lxStatus('Per leggere le immagini importate aggiorna le regole di Firestore con il nuovo file firestore.rules.', 'warn');
+    }
+  }
+}
+
+// Immagine importata che corrisponde a un riferimento di \includegraphics (come farebbe LaTeX)
+function lxAssetFor(ref) {
+  const exts = /\.[a-z0-9]{2,4}$/i.test(ref) ? [''] : IMG_EXTS;
+  for (const dir of IMG_DIRS) for (const ext of exts) {
+    const a = lx.assets.find(x => x.name === dir + ref + ext);
+    if (a) return { ref, path: a.name, bytes: a.bytes, type: a.type, local: true };
+  }
+  return null;
+}
+// Nell'editor un'immagine si cerca prima tra quelle importate, poi nella cartella del sito
+function lxResolveImage(ref) { return Promise.resolve(lxAssetFor(ref) || fetchImage(ref)); }
+function lxAssetImages() { return lx.assets.map(a => ({ ref: a.name, path: a.name, bytes: a.bytes, type: a.type, local: true })); }
+
+// Riduce le immagini troppo grandi per il database (lato max 1800 px, JPEG se non trasparente)
+async function lxFitImage(name, bytes, type) {
+  if (bytes.length <= LX_ASSET_MAX) return { name, bytes, type };
+  const bmp = await createImageBitmap(new Blob([bytes], { type }));
+  const cv = document.createElement('canvas');
+  const ctx = cv.getContext('2d');
+  let alpha = false;
+  for (let side = 1800; side >= 500; side = Math.round(side * 0.75)) {
+    const s = Math.min(1, side / Math.max(bmp.width, bmp.height));
+    cv.width = Math.round(bmp.width * s); cv.height = Math.round(bmp.height * s);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
+    if (side === 1800) {
+      const px = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      for (let i = 3; i < px.length; i += 4) if (px[i] !== 255) { alpha = true; break; }
+    }
+    const outType = alpha ? 'image/png' : 'image/jpeg';
+    const blob = await new Promise(r => cv.toBlob(r, outType, 0.85));
+    const out = new Uint8Array(await blob.arrayBuffer());
+    if (out.length <= LX_ASSET_MAX) {
+      // il formato decide l'estensione (pdfLaTeX riconosce il tipo dal nome del file)
+      const newName = alpha ? name.replace(/\.[^.]+$/, '.png') : name.replace(/\.[^.]+$/, '.jpg');
+      return { name: newName, bytes: out, type: outType, resized: true };
+    }
+  }
+  return null;
+}
+
+const LX_TEXT_EXT = /\.(tex|sty|cls|bib|bst|txt|csv|dat)$/i;
+const LX_IMG_EXT = /\.(png|jpe?g|gif|webp)$/i;
+
+// Importa file nel progetto: .tex e simili diventano file del progetto, le immagini vanno
+// in images/, uno .zip viene aperto. Senza verifica aperta, i file formano una verifica nuova.
+async function lxImportFiles(list) {
+  const items = [];
+  try {
+    for (const f of list) {
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      if (/\.zip$/i.test(f.name)) items.push(...await readZip(bytes.buffer));
+      else items.push({ name: f.name, bytes });
+    }
+  } catch (e) {
+    lxStatus('Importazione non riuscita: ' + (e && e.message ? e.message : e), 'warn');
+    return;
+  }
+  const dec = new TextDecoder();
+  const texts = [], images = [], skipped = [];
+  for (const it of items) {
+    const base = it.name.split('/').pop();
+    if (!base || it.name.startsWith('__MACOSX') || base.startsWith('.')) continue;
+    if (LX_TEXT_EXT.test(base)) texts.push({ name: base, content: dec.decode(it.bytes) });
+    else if (LX_IMG_EXT.test(base)) images.push({ base, bytes: it.bytes });
+    else skipped.push(base);
+  }
+  if (!texts.length && !images.length) {
+    lxStatus(skipped.length ? `Nessun file utilizzabile (ignorati: ${skipped.join(', ')}).` : 'Nessun file da importare.', 'warn');
+    return;
+  }
+
+  if (!lxHasDoc()) {
+    // verifica nuova: il file con \documentclass (meglio se main.tex) diventa il principale
+    if (!texts.length) { lxStatus('Per creare una verifica nuova importa almeno un file .tex (o uno .zip di progetto).', 'warn'); return; }
+    texts.sort((a, b) => {
+      const score = f => (/\\documentclass/.test(f.content) ? 2 : 0) + (/^main\.tex$/i.test(f.name) ? 1 : 0);
+      return score(b) - score(a);
+    });
+    const t = lxReadTitles(texts[0].content);
+    lxSetFiles(texts, {
+      title: t.title || texts[0].name.replace(/\.[^.]+$/, ''), subtitle: t.subtitle, classe: '',
+      tipo: 'Normodotazione', exCount: 0, topic: '', category: '', subject: '',
+    }, null);
+    lxResetPdf();
+  } else {
+    const clash = texts.filter(t => lx.files.some(f => f.name === t.name)).map(t => t.name);
+    if (clash.length && !confirm(`Sostituire i file già presenti nella verifica?\n${clash.join(', ')}`)) {
+      for (let i = texts.length - 1; i >= 0; i--) if (clash.includes(texts[i].name)) texts.splice(i, 1);
+    }
+    for (const t of texts) lxPutFile(t.name, t.content);
+  }
+
+  const resized = [], tooBig = [];
+  for (const im of images) {
+    const type = /\.png$/i.test(im.base) ? 'image/png' : /\.gif$/i.test(im.base) ? 'image/gif'
+      : /\.webp$/i.test(im.base) ? 'image/webp' : 'image/jpeg';
+    let fit = null;
+    try { fit = await lxFitImage('images/' + im.base, im.bytes, type); } catch (e) { fit = null; }
+    if (!fit) { tooBig.push(im.base); continue; }
+    if (fit.resized) resized.push(fit.name === 'images/' + im.base ? im.base : `${im.base} → ${fit.name.replace('images/', '')}`);
+    const old = lx.assets.findIndex(a => a.name === fit.name);
+    const asset = { name: fit.name, bytes: fit.bytes, type: fit.type, dirty: true, saved: old >= 0 && lx.assets[old].saved };
+    if (old >= 0) lx.assets[old] = asset; else lx.assets.push(asset);
+    lx.removedAssets.delete(fit.name);
+  }
+
+  lxMarkProjectChanged();
+  const parts = [];
+  if (texts.length) parts.push(texts.length === 1 ? '1 file di testo' : `${texts.length} file di testo`);
+  const nImg = images.length - tooBig.length;
+  if (nImg) parts.push(nImg === 1 ? '1 immagine' : `${nImg} immagini`);
+  let msg = parts.length ? `Importati: ${parts.join(' e ')}.` : '';
+  if (resized.length) msg += ` Immagini ridotte per stare nel database (usa il nuovo nome nel codice): ${resized.join(', ')}.`;
+  if (tooBig.length) msg += ` Troppo grandi, non importate: ${tooBig.join(', ')}.`;
+  if (skipped.length) msg += ` Ignorati: ${skipped.join(', ')}.`;
+  lxStatus(msg.trim(), tooBig.length || skipped.length ? 'warn' : 'ok');
+}
+
+// Aggiunge un file di testo al progetto (o ne sostituisce il contenuto)
+function lxPutFile(name, content) {
+  const i = lx.files.findIndex(f => f.name === name);
+  if (i >= 0) {
+    if (lx.cm) lx.docs[i].setValue(content); else lx.files[i].content = content;
+    lx.edited[i] = true;
+    return;
+  }
+  lx.files.push({ name, content });
+  lx.edited.push(true);
+  if (lx.cm) lx.docs.push(lxBindDoc(window.CodeMirror.Doc(content, 'stex'), lx.files.length - 1));
+}
+
+// Collega un documento di CodeMirror al file k (il gestore si può staccare se gli indici cambiano)
+function lxBindDoc(doc, k) {
+  if (doc._lxHandler) doc.off('change', doc._lxHandler);
+  doc._lxHandler = () => lxOnChange(k);
+  doc.on('change', doc._lxHandler);
+  return doc;
+}
+
+// Dopo un'importazione o un'eliminazione: aggiorna elenco e salvataggio automatico
+function lxMarkProjectChanged() {
+  lx.dirty = true;
+  lx.version++;
+  lx.imagesKey = null;
+  lxRefreshView();
+  lxRefreshImages();
+  if (lx.currentId && fb.state === 'ready') {
+    clearTimeout(lx.saveTimer);
+    lx.saveTimer = setTimeout(() => lxSave(true), 600);
+  }
+}
+
+function lxDeleteFile(i) {
+  if (i <= 0 || i >= lx.files.length) return;
+  if (!confirm(`Togliere ${lx.files[i].name} dalla verifica?`)) return;
+  lx.files.splice(i, 1);
+  lx.edited.splice(i, 1);
+  if (lx.cm) {
+    lx.docs.splice(i, 1);
+    // gli indici dei file successivi cambiano: si ricollegano i gestori delle modifiche
+    lx.docs.forEach((d, k) => lxBindDoc(d, k));
+  }
+  lx.active = Math.min(lx.active, lx.files.length - 1);
+  lxShow(lx.active);
+  lxMarkProjectChanged();
+}
+
+function lxDeleteAsset(name) {
+  if (!confirm(`Togliere l'immagine ${name} dalla verifica?`)) return;
+  const a = lx.assets.find(x => x.name === name);
+  lx.assets = lx.assets.filter(x => x.name !== name);
+  if (a && a.saved) lx.removedAssets.add(name);
+  if (lx.activeImage === name) lxShow(lx.active);
+  lxMarkProjectChanged();
+}
+
+function lxRenderSaveState() {
+  const b = document.getElementById('lx-modified');
+  if (!lxHasDoc()) { b.classList.add('hidden'); return; }
+  let txt, ok = false, tip;
+  if (!lx.currentId) { txt = 'non salvata'; tip = 'Premi Salva per aggiungerla alle verifiche salvate nel database'; }
+  else if (lx.savingId === lx.currentId || (lx.dirty && fb.state === 'ready')) { txt = 'salvataggio…'; tip = 'Le modifiche vengono salvate automaticamente nel database'; }
+  else if (lx.dirty) { txt = 'non salvata'; tip = fbSaveBlocker() || 'Modifiche non ancora salvate'; }
+  else { txt = 'salvata'; ok = true; tip = 'Tutte le modifiche sono salvate nel database'; }
+  b.textContent = txt;
+  b.title = tip;
+  b.className = 'lx-badge' + (ok ? ' ok' : '');
+}
+
+// ── Barra laterale: verifiche salvate divise per argomento ─────────
+const LX_CHEVRON = '<svg class="cat-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+const LX_TRASH = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+const LX_GOOGLE = '<svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+
+// Piede della barra laterale: account collegato e pulsante per uscire
+function lxRenderNavFoot() {
+  const foot = document.getElementById('lx-nav-foot');
+  const signedIn = !!fb.user && ['ready', 'denied', 'loading'].includes(fb.state);
+  foot.classList.toggle('hidden', !signedIn);
+  if (signedIn) {
+    foot.innerHTML = `<span class="lx-nav-account" title="${escHtml(fb.user.email || '')}">${escHtml(fb.user.email || 'Account Google')}</span>
+      <button class="lx-nav-link" id="lx-signout">Esci</button>`;
+    document.getElementById('lx-signout').addEventListener('click', fbSignOut);
+  } else {
+    foot.innerHTML = '';
+  }
+}
+
+// Messaggio al posto dell'elenco quando il database non è disponibile
+function lxNavNotice(html, actions = '') {
+  return `<div class="lx-nav-notice">${html}${actions ? `<div class="lx-nav-notice-actions">${actions}</div>` : ''}</div>`;
+}
+
+function lxRenderNav() {
+  if (lx.renaming) return;   // rinomina in corso: si aggiorna quando è finita
+  const list = document.getElementById('lx-nav-list');
+  lxRenderNavFoot();
+  const count = document.getElementById('lx-nav-count');
+  count.textContent = fb.state === 'ready' ? lx.remote.length : '–';
+  const searchBox = document.getElementById('lx-nav-search').parentElement;
+  searchBox.classList.toggle('hidden', fb.state !== 'ready');
+
+  if (fb.state !== 'ready') {
+    let html;
+    switch (fb.state) {
+      case 'unconfigured':
+        html = lxNavNotice('<b>Database non collegato.</b><br>Per salvare le verifiche compila il file <code>firebase-config.js</code> con i dati del tuo progetto Firebase.');
+        break;
+      case 'file':
+        html = lxNavNotice('<b>Apri il sito da un indirizzo web.</b><br>L\'accesso al database non funziona aprendo <code>index.html</code> come file: usa GitHub Pages oppure un server locale (<code>http://localhost</code>).');
+        break;
+      case 'signedout':
+        html = lxNavNotice('Le verifiche salvate sono nel database, accessibile solo con il tuo account.',
+          `<button class="lx-google-btn" id="lx-signin">${LX_GOOGLE}<span>Accedi con Google</span></button>`);
+        break;
+      case 'denied':
+        html = lxNavNotice(`<b>Account non autorizzato.</b><br>${escHtml(fb.user && fb.user.email || 'Questo account')} non può leggere le verifiche: controlla l'indirizzo nelle regole di Firestore oppure accedi con un altro account.`);
+        break;
+      case 'error':
+        html = lxNavNotice(`<b>Database non raggiungibile.</b><br>${escHtml(fb.error)}`,
+          '<button class="lx-nav-link" id="lx-retry">Riprova</button>');
+        break;
+      default:
+        html = lxNavNotice('<span class="lx-spinner"></span> Collegamento al database…');
+    }
+    list.innerHTML = html;
+    const si = document.getElementById('lx-signin');
+    if (si) si.addEventListener('click', fbSignIn);
+    const rt = document.getElementById('lx-retry');
+    if (rt) rt.addEventListener('click', () => { fb.state = 'off'; fbInit(); });
+    return;
+  }
+
+  const legacy = lxLegacyDocs().length;
+  const importBanner = legacy
+    ? lxNavNotice(`${legacy === 1 ? 'C\'è 1 verifica salvata' : `Ci sono ${legacy} verifiche salvate`} solo in questo browser.`,
+        '<button class="lx-nav-link" id="lx-import">Importa nel database</button>')
+    : '';
+  const all = lx.remote;
+  if (!all.length) {
+    list.innerHTML = importBanner + '<div class="lx-nav-empty">Nessuna verifica salvata.<br>Premi <b>Salva</b> nell\'editor: le verifiche compaiono qui, divise per argomento.</div>';
+    lxBindImport();
+    return;
+  }
+  const q = lx.navFilter.trim().toLowerCase();
+  const docs = q
+    ? all.filter(d => [d.name, d.title, d.subtitle, d.classe, d.topic, d.tipo].join(' ').toLowerCase().includes(q))
+    : all;
+  if (!docs.length) { list.innerHTML = '<div class="lx-nav-empty">Nessuna verifica corrisponde alla ricerca.</div>'; return; }
+
+  const groups = new Map();
+  for (const d of docs) {
+    const k = d.topic || LX_OTHER;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(d);
+  }
+  const keys = [...groups.keys()].sort((a, b) =>
+    a === LX_OTHER ? 1 : b === LX_OTHER ? -1 : a.localeCompare(b, 'it'));
+
+  list.innerHTML = importBanner + keys.map(k => {
+    const items = groups.get(k).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+    const closed = lx.collapsed.has(k) && !q;
+    const subj = items[0].subject || '';
+    return `<div class="lx-nav-group${closed ? ' is-closed' : ''}">
+      <button class="lx-nav-group-head" data-group="${escHtml(k)}" aria-expanded="${!closed}">
+        ${LX_CHEVRON}<span class="lx-nav-dot ${escHtml(subj)}"></span>
+        <span class="lx-nav-group-name" title="${escHtml(items[0].category ? items[0].category + ' · ' + k : k)}">${escHtml(k)}</span>
+        <span class="topic-count">${items.length}</span>
+      </button>
+      <div class="lx-nav-items">${items.map(d => {
+        const meta = [
+          d.subtitle,
+          d.classe ? 'Classe ' + d.classe : '',
+          d.tipo && d.tipo !== 'Normodotazione' ? d.tipo : '',
+          new Date(d.updated || d.created).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: '2-digit' }),
+        ].filter(Boolean).join(' · ');
+        // il nome nell'elenco (se rinominata) è indipendente dal titolo stampato nella verifica
+        const shown = d.name || d.title || 'Senza titolo';
+        const tip = d.name && d.title && d.name !== d.title ? `${d.name} — titolo nella verifica: ${d.title}` : shown;
+        return `<div class="lx-nav-item${d.id === lx.currentId ? ' is-active' : ''}" data-id="${d.id}" role="button" tabindex="0">
+          <div class="lx-nav-item-title" title="${escHtml(tip)}">${escHtml(shown)}</div>
+          <div class="lx-nav-item-meta">${escHtml(meta)}</div>
+          <div class="lx-nav-item-actions">
+            <button class="lx-nav-act lx-nav-ren" data-ren="${d.id}" title="Rinomina (anche con doppio clic sul nome)" aria-label="Rinomina">${LX_PENCIL}</button>
+            <button class="lx-nav-act lx-nav-del" data-del="${d.id}" title="Elimina la verifica" aria-label="Elimina">${LX_TRASH}</button>
+          </div>
+        </div>`;
+      }).join('')}</div>
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('.lx-nav-group-head').forEach(h => h.addEventListener('click', () => {
+    const k = h.dataset.group;
+    if (lx.collapsed.has(k)) lx.collapsed.delete(k); else lx.collapsed.add(k);
+    lxRenderNav();
+  }));
+  list.querySelectorAll('.lx-nav-item').forEach(it => {
+    it.addEventListener('click', () => lxOpenDoc(it.dataset.id));
+    it.addEventListener('keydown', e => { if (e.key === 'Enter') lxOpenDoc(it.dataset.id); });
+  });
+  list.querySelectorAll('.lx-nav-del').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    lxDeleteDoc(b.dataset.del);
+  }));
+  list.querySelectorAll('.lx-nav-ren').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    lxStartRename(b.dataset.ren);
+  }));
+  list.querySelectorAll('.lx-nav-item-title').forEach(t => t.addEventListener('dblclick', e => {
+    e.stopPropagation();
+    lxStartRename(t.closest('.lx-nav-item').dataset.id);
+  }));
+  lxBindImport();
+}
+
+const LX_PENCIL = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+
+// Rinomina nell'elenco: il nome si scrive direttamente al posto del titolo
+function lxStartRename(id) {
+  const d = lx.remote.find(x => x.id === id);
+  const item = document.querySelector(`.lx-nav-item[data-id="${id}"]`);
+  if (!d || !item || fb.state !== 'ready') return;
+  const title = item.querySelector('.lx-nav-item-title');
+  const input = document.createElement('input');
+  input.className = 'lx-nav-rename';
+  input.value = d.name || d.title || '';
+  input.setAttribute('aria-label', 'Nuovo nome della verifica');
+  title.replaceWith(input);
+  item.classList.add('is-renaming');
+  lx.renaming = id;   // finché si scrive, l'elenco non viene ridisegnato
+  input.focus();
+  input.select();
+  let done = false;
+  const finish = save => {
+    if (done) return;
+    done = true;
+    lx.renaming = null;
+    const val = input.value.trim();
+    if (save && val && val !== (d.name || d.title)) lxRename(id, val);
+    else lxRenderNav();
+  };
+  input.addEventListener('keydown', e => {
+    e.stopPropagation();   // Esc annulla la rinomina senza chiudere l'editor
+    if (e.key === 'Enter') finish(true);
+    if (e.key === 'Escape') finish(false);
+  });
+  input.addEventListener('blur', () => finish(true));
+  input.addEventListener('click', e => e.stopPropagation());
+}
+
+async function lxRename(id, name) {
+  const d = lx.remote.find(x => x.id === id);
+  if (d) d.name = name;                                   // subito nell'elenco
+  if (id === lx.currentId && lx.meta) lx.meta.name = name; // i salvataggi successivi lo mantengono
+  lxRenderNav();
+  try {
+    await fb.mods.setDoc(fb.mods.doc(fb.db, FB_COLLECTION, id), { name }, { merge: true });
+    lxStatus(`Verifica rinominata in «${name}».`, 'ok');
+  } catch (e) {
+    lxStatus('Rinomina non riuscita: ' + (e && e.message ? e.message : e), 'warn');
+  }
+}
+
+function lxBindImport() {
+  const b = document.getElementById('lx-import');
+  if (b) b.addEventListener('click', () => { b.disabled = true; lxImportLegacy(); });
+}
+
+function lxSetNav(open, remember = true) {
+  lxEl.classList.toggle('lx-nav-closed', !open);
+  document.getElementById('lx-nav-toggle').classList.toggle('active', open);
+  if (remember && !lxMobile()) { try { localStorage.setItem(LX_NAV_KEY, open ? 'open' : 'closed'); } catch (e) { /* ignora */ } }
+  if (lx.cm) setTimeout(() => lx.cm.refresh(), 260);
+}
+
+// ── Editor di codice ───────────────────────────────────────────────
+// Crea l'editor la prima volta (CodeMirror se disponibile, altrimenti una textarea)
+function lxEnsureEditor(cmAvailable) {
+  if (lx.cm || lx.textarea) return;
+  const host = document.getElementById('lx-code');
+  const keys = {
+    'Ctrl-Enter': () => lxCompile(), 'Cmd-Enter': () => lxCompile(),
+    'Ctrl-S': () => lxSave(), 'Cmd-S': () => lxSave(),
+  };
+  if (cmAvailable && window.CodeMirror) {
+    lx.cm = window.CodeMirror(host, {
+      mode: 'stex', theme: 'galileo',
+      lineNumbers: true, lineWrapping: true,
+      matchBrackets: true, autoCloseBrackets: true, styleActiveLine: true,
+      indentUnit: 2, tabSize: 2, extraKeys: keys,
+    });
+    lx.cm.on('cursorActivity', lxUpdatePos);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.className = 'lx-textarea';
+    ta.spellcheck = false;
+    ta.addEventListener('input', () => {
+      if (!lxHasDoc()) return;
+      lx.files[lx.active].content = ta.value;
+      lxOnChange(lx.active);
+    });
+    ta.addEventListener('keydown', e => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (mod && e.key === 'Enter') { e.preventDefault(); lxCompile(); }
+      if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); lxSave(); }
+    });
+    host.appendChild(ta);
+    lx.textarea = ta;
+    lxStatus('Editor semplice: l\'evidenziazione del codice non è disponibile senza connessione.', 'warn');
+  }
+}
+
+// Ogni modifica: segna la scheda, e se la verifica è già salvata la salva dopo una breve pausa
+function lxOnChange(i) {
+  if (!lx.edited[i]) { lx.edited[i] = true; lxRenderTabs(); }
+  lx.dirty = true;
+  lx.version++;
+  lxRenderSaveState();
+  if (lx.currentId && fb.state === 'ready') {
+    clearTimeout(lx.saveTimer);
+    lx.saveTimer = setTimeout(() => lxSave(true), 1200);
+  }
+  // un \includegraphics aggiunto o tolto aggiorna l'elenco delle immagini
+  clearTimeout(lx.imagesTimer);
+  lx.imagesTimer = setTimeout(lxRefreshImages, 700);
+}
+
+// Carica un insieme di file nell'editor (verifica generata o salvata)
+function lxSetFiles(files, meta, id = null, assets = []) {
+  lx.files = files.map(f => ({ name: f.name, content: f.content }));
+  lx.edited = lx.files.map(() => false);
+  lx.meta = { ...meta };
+  lx.currentId = id;
+  lx.dirty = false;
+  lx.images = [];
+  lx.imagesKey = null;
+  lx.activeImage = null;
+  lx.assets = assets;
+  lx.removedAssets = new Set();
+  if (lx.cm) lx.docs = lx.files.map((f, i) => lxBindDoc(window.CodeMirror.Doc(f.content, 'stex'), i));
+  lxRefreshView();
+  lxShow(0);
+  lxRefreshImages();
+}
+
+function lxClearDoc() {
+  clearTimeout(lx.saveTimer);
+  lx.files = []; lx.docs = []; lx.edited = [];
+  lx.currentId = null; lx.meta = null; lx.dirty = false;
+  lx.images = []; lx.imagesKey = null; lx.activeImage = null;
+  lx.assets = []; lx.removedAssets = new Set();
+  document.getElementById('lx-img-view').classList.add('hidden');
+  if (lx.cm) lx.cm.swapDoc(window.CodeMirror.Doc('', 'stex'));
+  if (lx.textarea) lx.textarea.value = '';
+  lxResetPdf();
+  lxRefreshView();
+}
+
+// Aggiorna pulsanti, schede, stato di salvataggio e barra laterale
+function lxRefreshView() {
+  const has = lxHasDoc();
+  lxEl.classList.toggle('lx-nodoc', !has);
+  for (const id of ['lx-save', 'lx-download', 'lx-overleaf']) document.getElementById(id).disabled = !has;
+  document.getElementById('lx-compile').disabled = !has || lx.compiling;
+  document.getElementById('lx-regen').disabled = !state.selected.size;
+  lxRenderSaveState();
+  lxRenderTabs();
+  lxRenderNav();
+  lxUpdatePos();
+}
+
+// Genera i file dagli esercizi selezionati in "Crea verifica"
+function lxGenerateFromSelection() {
+  const chosen = [...state.selected].map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
+  const meta = {
+    title: document.getElementById('vf-title').value.trim() || 'Verifica',
+    subtitle: document.getElementById('vf-subtitle').value.trim(),
+    classe: document.getElementById('vf-classe').value.trim(),
+    tipo: currentTipo(),
+    exCount: chosen.length,
+    ...verificaArgomento(chosen),
+  };
+  lxSetFiles(buildVerificaFiles(), meta, null);
+  lxResetPdf();
+  lxStatus('File generati dagli esercizi selezionati. Premi Salva per conservare la verifica nell\'elenco.');
+}
+
+function lxOpenDoc(id) {
+  if (id === lx.currentId) { if (lxMobile()) lxSetNav(false, false); return; }
+  const d = lx.remote.find(x => x.id === id);
+  if (!d) return;
+  if (lxHasDoc() && !lx.currentId && lxAnyEdited()
+      && !confirm('La verifica aperta non è salvata: le modifiche andranno perse. Continuare?')) return;
+  if (lx.currentId && lx.dirty) lxSave(true);   // il contenuto viene letto subito, prima di cambiare verifica
+  const { files, id: _id, created, updated, owner, ...meta } = d;
+  lxSetFiles(files, meta, d.id);
+  lxResetPdf();
+  lxStatus(`Aperta «${d.name || d.title || 'Senza titolo'}» (salvata il ${new Date(d.updated || d.created).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}).`);
+  lxLoadAssets(d.id);   // immagini importate, salvate a parte
+  if (lxMobile()) lxSetNav(false, false);
+}
+
+async function lxDeleteDoc(id) {
+  const d = lx.remote.find(x => x.id === id);
+  if (!d || fb.state !== 'ready') return;
+  if (!confirm(`Eliminare la verifica «${d.name || d.title || 'Senza titolo'}» dal database? L'operazione non si può annullare.`)) return;
+  if (id === lx.currentId) lxClearDoc();
+  try {
+    // prima le immagini importate (Firestore non le elimina da solo insieme alla verifica)
+    const { collection, query, where, getDocs, deleteDoc } = fb.mods;
+    try {
+      const snap = await getDocs(query(collection(fb.db, FB_COLLECTION, id, 'file'), where('owner', '==', fb.user.uid)));
+      for (const f of snap.docs) await deleteDoc(f.ref);
+    } catch (e) { /* regole non aggiornate: nessuna immagine leggibile da eliminare */ }
+    await deleteDoc(fb.mods.doc(fb.db, FB_COLLECTION, id));
+    lxStatus('Verifica eliminata dal database.');
+  } catch (e) {
+    lxStatus('Eliminazione non riuscita: ' + (e && e.message ? e.message : e), 'warn');
+  }
+}
+
+const LX_IMG_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+
+const LX_DOC_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+const LX_FOLDER_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+
+// Parte alta della barra laterale: i file della verifica aperta (.tex e immagini)
+function lxRenderTabs() {
+  const box = document.getElementById('lx-tabs');
+  const images = lx.images || [];
+  document.getElementById('lx-files-count').textContent = lxHasDoc() ? lx.files.length + images.length : 0;
+  if (!lxHasDoc()) {
+    box.innerHTML = '<div class="lx-nav-empty">Nessuna verifica aperta.</div>';
+    document.getElementById('lx-pane-file').textContent = '';
+    return;
+  }
+  const del = (attr, tip) => `<span class="lx-file-del" role="button" tabindex="0" ${attr} title="${tip}">${LX_TRASH}</span>`;
+  const texItems = lx.files.map((f, i) => {
+    const active = !lx.activeImage && i === lx.active;
+    const cls = ['lx-file', active ? 'is-active' : '', i === 0 ? 'is-main' : '', lx.edited[i] ? 'is-edited' : '']
+      .filter(Boolean).join(' ');
+    const tip = (i === 0 ? 'File principale' : 'Incluso dal file principale') + (lx.edited[i] ? ' · modificato' : '');
+    return `<button class="${cls}" role="tab" aria-selected="${active}" data-i="${i}" title="${tip}">${LX_DOC_ICON}<span class="lx-file-name">${escHtml(f.name)}</span>${i === 0 ? '<span class="lx-file-tag">principale</span>' : del(`data-del-file="${i}"`, 'Togli il file dalla verifica')}<span class="lx-file-dot"></span></button>`;
+  }).join('');
+  // immagini: quelle importate nella verifica e quelle del sito usate nel codice (\includegraphics)
+  const imgItems = images.map(im => {
+    const active = lx.activeImage === im.ref;
+    const name = (im.path || im.ref).replace(/^images\//, '');
+    const tip = !im.path ? `Immagine non trovata: ${im.ref}` : im.local ? `Immagine importata ${im.path}` : `Immagine del sito ${im.path}`;
+    const tag = !im.path ? '<span class="lx-file-tag">mancante</span>'
+      : im.local ? (im.used ? '' : '<span class="lx-file-tag">non usata</span>') + del(`data-del-asset="${escHtml(im.path)}"`, 'Togli l\'immagine dalla verifica')
+      : '<span class="lx-file-tag">sito</span>';
+    return `<button class="lx-file is-image is-sub${active ? ' is-active' : ''}${im.path ? '' : ' is-missing'}${im.local ? ' is-local' : ''}" role="tab" aria-selected="${active}" data-ref="${escHtml(im.ref)}" title="${escHtml(tip)}">${LX_IMG_ICON}<span class="lx-file-name">${escHtml(name)}</span>${tag}</button>`;
+  }).join('');
+  box.innerHTML = texItems + (imgItems ? `<div class="lx-file-folder">${LX_FOLDER_ICON}<span>images</span></div>` + imgItems : '');
+  box.querySelectorAll('.lx-file[data-i]').forEach(b => b.addEventListener('click', () => { lxShow(+b.dataset.i); lxCloseNavOnMobile(); }));
+  box.querySelectorAll('.lx-file[data-ref]').forEach(b => b.addEventListener('click', () => { lxShowImage(b.dataset.ref); lxCloseNavOnMobile(); }));
+  box.querySelectorAll('[data-del-file]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lxDeleteFile(+b.dataset.delFile); }));
+  box.querySelectorAll('[data-del-asset]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lxDeleteAsset(b.dataset.delAsset); }));
+  // nome del file aperto accanto all'etichetta "Codice"
+  const cur = lx.activeImage ? (images.find(x => x.ref === lx.activeImage) || {}).path || lx.activeImage : (lx.files[lx.active] || {}).name;
+  document.getElementById('lx-pane-file').textContent = cur ? ' · ' + cur : '';
+}
+
+function lxCloseNavOnMobile() { if (lxMobile()) lxSetNav(false, false); }
+
+// Elenco delle immagini usate: si aggiorna quando cambiano gli \includegraphics nel codice
+async function lxRefreshImages() {
+  if (!lxHasDoc()) { lx.images = []; lxRenderTabs(); return; }
+  const refs = texImageRefs(lxCurrentFiles());
+  const key = refs.join('\n') + '|' + lx.assets.map(a => a.name + ':' + a.bytes.length).join('\n');
+  if (key === lx.imagesKey) return;
+  lx.imagesKey = key;
+  const found = await Promise.all(refs.map(lxResolveImage));
+  if (key !== lx.imagesKey) return;   // nel frattempo il codice è cambiato di nuovo
+  const used = new Set(found.filter(f => f && f.local).map(f => f.path));
+  // prima le immagini importate (tutte), poi quelle del sito o mancanti citate nel codice
+  lx.images = [
+    ...lx.assets.map(a => ({ ref: a.name, path: a.name, size: a.bytes.length, local: true, used: used.has(a.name) })),
+    ...refs.map((ref, i) => ({ ref, f: found[i] })).filter(x => !(x.f && x.f.local))
+      .map(x => ({ ref: x.ref, path: x.f ? x.f.path : null, size: x.f ? x.f.bytes.length : 0, local: false })),
+  ];
+  if (lx.activeImage && !lx.images.some(x => x.ref === lx.activeImage)) { lxShow(lx.active); return; }
+  lxRenderTabs();
+}
+
+function lxShowImage(ref) {
+  const im = (lx.images || []).find(x => x.ref === ref);
+  if (!im) return;
+  lx.activeImage = ref;
+  const view = document.getElementById('lx-img-view');
+  const kb = im.size >= 1024 * 1024 ? (im.size / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(im.size / 1024)) + ' KB';
+  if (im.path) {
+    const code = `\\includegraphics[width=0.5\\linewidth]{${im.path}}`;
+    // immagine importata: si mostra dai dati in memoria; immagine del sito: dal suo indirizzo
+    if (lx.imgUrl) { URL.revokeObjectURL(lx.imgUrl); lx.imgUrl = null; }
+    let src = encodeURI(im.path);
+    if (im.local) {
+      const a = lx.assets.find(x => x.name === im.path);
+      lx.imgUrl = URL.createObjectURL(new Blob([a.bytes], { type: a.type || 'image/png' }));
+      src = lx.imgUrl;
+    }
+    const where = im.local ? (im.used ? 'importata nella verifica' : 'importata, non ancora usata nel codice') : 'cartella del sito';
+    view.innerHTML = `
+      <div class="lx-img-stage"><img id="lx-img-el" src="${escHtml(src)}" alt="${escHtml(im.path)}"/></div>
+      <div class="lx-img-info">
+        <div class="lx-img-name">${escHtml(im.path)}</div>
+        <div class="lx-img-meta"><span id="lx-img-dim">…</span> · ${kb} · ${where}${im.local ? '' : ` · nel codice: <code>${escHtml(im.ref)}</code>`}</div>
+        <div class="lx-img-code">
+          <code id="lx-img-snippet">${escHtml(code)}</code>
+          <button class="lx-nav-link" id="lx-img-copy" title="Copia il comando da incollare nel codice">Copia</button>
+        </div>
+      </div>`;
+    const img = document.getElementById('lx-img-el');
+    const setDim = () => {
+      document.getElementById('lx-img-dim').textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+      document.getElementById('lx-status-pos').textContent = `Immagine ${img.naturalWidth} × ${img.naturalHeight} px`;
+    };
+    if (img.complete && img.naturalWidth) setDim(); else img.addEventListener('load', setDim);
+    document.getElementById('lx-img-copy').addEventListener('click', async e => {
+      try { await navigator.clipboard.writeText(code); e.target.textContent = 'Copiato ✓'; }
+      catch (err) { window.getSelection().selectAllChildren(document.getElementById('lx-img-snippet')); e.target.textContent = 'Premi Ctrl+C'; }
+      setTimeout(() => { e.target.textContent = 'Copia'; }, 1600);
+    });
+  } else {
+    view.innerHTML = `
+      <div class="lx-code-empty lx-img-missing">
+        ${LX_IMG_ICON.replace(/width="13" height="13"/, 'width="34" height="34"')}
+        <h3>Immagine non trovata</h3>
+        <p>Il codice usa <code>${escHtml(im.ref)}</code>, ma nella cartella <code>images/</code> del sito non c'è un file con questo nome. Aggiungi l'immagine nella cartella oppure correggi il nome nel codice.</p>
+      </div>`;
+    document.getElementById('lx-status-pos').textContent = '';
+  }
+  view.classList.remove('hidden');
+  lxRenderTabs();
+}
+
+function lxShow(i) {
+  if (!lxHasDoc()) return;
+  lx.active = Math.min(i, lx.files.length - 1);
+  lx.activeImage = null;
+  document.getElementById('lx-img-view').classList.add('hidden');
+  if (lx.cm) {
+    lx.cm.swapDoc(lx.docs[lx.active]);
+    lx.cm.refresh();
+    lx.cm.focus();
+  } else if (lx.textarea) {
+    lx.textarea.value = lx.files[lx.active].content;
+    lx.textarea.focus();
+  }
+  lxRenderTabs();
+  lxUpdatePos();
+}
+
+// Contenuto attuale di tutti i file (comprese le modifiche fatte nell'editor)
+function lxCurrentFiles() {
+  return lx.files.map((f, i) => ({ name: f.name, content: lx.cm ? lx.docs[i].getValue() : f.content }));
+}
+
+// Un unico documento: gli \input dei file del progetto vengono sostituiti dal loro contenuto
+function lxMerge(files) {
+  let main = files[0].content;
+  for (const f of files.slice(1)) {
+    const base = f.name.replace(/\.tex$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    main = main.replace(new RegExp(`\\\\input\\{${base}(\\.tex)?\\}`, 'g'), () => f.content.trim());
+  }
+  return main;
+}
+
+// Apre l'editor. fromSelection = true quando si arriva dal pannello "Crea verifica"
+async function openLatexEditor(fromSelection = false) {
+  lxEl.classList.remove('hidden');
+  document.body.classList.add('lx-open');
+  document.getElementById('lx-back-label').textContent = state.selectMode ? 'Torna alla verifica' : 'Torna agli esercizi';
+  try {
+    const s = localStorage.getItem('gh-lx-split');
+    if (s) lxEl.style.setProperty('--lx-split', s);
+  } catch (e) { /* preferenza non disponibile */ }
+  let navOpen = true;
+  try { navOpen = localStorage.getItem(LX_NAV_KEY) !== 'closed'; } catch (e) { /* ignora */ }
+  lxSetNav(lxMobile() ? (!fromSelection && !lxHasDoc()) : navOpen, false);
+
+  lxStatus('Caricamento dell\'editor…');
+  fbInit();   // collegamento al database in parallelo al caricamento dell'editor
+  const ok = await lxLoadCodeMirror();
+  lxEnsureEditor(ok);
+
+  if (fromSelection && state.selected.size) {
+    if (lxHasDoc() && !lx.currentId && lxAnyEdited()) {
+      // verifica modificata ma non salvata: resta com'è finché non si preme "Rigenera"
+      lxRefreshView();
+      lxShow(lx.active);
+      lxStatus('Riaperte le modifiche non salvate. Premi ⟳ per rigenerare dagli esercizi selezionati.', 'warn');
+    } else {
+      if (lx.currentId && lx.dirty) lxSave(true);
+      lxGenerateFromSelection();
+    }
+    try { saveCurrentToHistory(); } catch (err) { console.error('Storico non salvato:', err); }
+  } else {
+    lxRefreshView();
+    if (lxHasDoc()) {
+      lxShow(lx.active);
+      lxStatus(lx.currentId ? 'Verifica salvata aperta.' : 'Verifica non ancora salvata: premi Salva per conservarla.', lx.currentId ? '' : 'warn');
+    } else {
+      lxStatus(fb.state === 'ready' && lx.remote.length
+        ? 'Scegli una verifica salvata nella barra a sinistra.'
+        : (fbSaveBlocker() || 'Nessuna verifica salvata.'));
+    }
+  }
+}
+
+function closeLatexEditor() {
+  if (lx.currentId && lx.dirty) lxSave(true);
+  lxEl.classList.add('hidden');
+  document.body.classList.remove('lx-open');
+}
+
+function safeFileName(s) {
+  return (s || 'verifica').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'verifica';
+}
+
+async function lxDownload() {
+  if (!lxHasDoc()) return;
+  lxStatus('Preparazione dello .zip con le figure…');
+  const r = await downloadZipWithImages(lxCurrentFiles(), safeFileName(lx.meta && (lx.meta.name || lx.meta.title)) + '.zip',
+    lxResolveImage, lxAssetImages());
+  if (r.missing.length) lxStatus(`Archivio .zip scaricato, ma mancano figure non trovate nel sito: ${r.missing.join(', ')}.`, 'warn');
+  else lxStatus(`Archivio .zip scaricato${r.images ? ` con ${r.images === 1 ? '1 figura' : r.images + ' figure'} nella cartella images/` : ''}.`, 'ok');
+}
+
+function lxResetPdf() {
+  lx.compiling = false;
+  lx.posted = false;
+  clearTimeout(lx.compileTimer);
+  document.getElementById('lx-loading').classList.add('hidden');
+  const fr = document.getElementById('lx-pdf-frame');
+  fr.classList.add('hidden');
+  fr.src = 'about:blank';
+  document.getElementById('lx-pdf-empty').classList.remove('hidden');
+  document.getElementById('lx-compile').disabled = !lxHasDoc();
+}
+
+async function lxCompile() {
+  if (!lxHasDoc() || lx.compiling) return;
+  lx.compiling = true;
+  document.getElementById('lx-compile').disabled = true;
+  document.getElementById('lx-pdf-empty').classList.add('hidden');
+  document.getElementById('lx-loading').classList.remove('hidden');
+
+  // Compilando si salva anche la verifica (se c'è il collegamento al database)
+  lx.compileSaved = false;
+  if (fb.state === 'ready' && (!lx.currentId || lx.dirty || lx.removedAssets.size || lx.assets.some(a => a.dirty))) {
+    lx.compileSaved = true;
+    lxSave(true);   // legge i file subito; il salvataggio prosegue insieme alla compilazione
+  }
+
+  // Le figure vengono inviate come PDF di solo testo (solo nella copia inviata, non nei file)
+  let prepared;
+  try {
+    if (texImageRefs(lxCurrentFiles()).length) lxStatus('Preparazione delle figure…');
+    prepared = await filesForOnlineCompile(lxCurrentFiles(), lxResolveImage);
+  } catch (e) {
+    prepared = { files: lxCurrentFiles(), images: 0, missing: [] };
+  }
+  if (!lx.compiling) return;   // nel frattempo è stata aperta un'altra verifica
+  const [main, ...rest] = prepared.files;
+  const fields = [['filename[]', 'document.tex'], ['filecontents[]', main.content]];
+  for (const f of rest) fields.push(['filename[]', f.name], ['filecontents[]', f.content]);
+  fields.push(['engine', 'pdflatex'], ['return', 'pdfjs']);
+
+  lx.compileMissing = prepared.missing;
+  document.getElementById('lx-pdf-frame').classList.remove('hidden');
+  lxStatus('Compilazione in corso su TeXLive.net…');
+  lx.posted = true;
+  postForm(LX_COMPILER, 'lx-pdf-frame', fields, true);
+  // se il servizio non risponde, riabilita comunque il pulsante
+  clearTimeout(lx.compileTimer);
+  lx.compileTimer = setTimeout(() => lxCompileDone(true), 60000);
+}
+
+function lxCompileDone(timedOut = false) {
+  if (!lx.compiling || !lx.posted) return;
+  lx.compiling = false;
+  lx.posted = false;
+  clearTimeout(lx.compileTimer);
+  document.getElementById('lx-loading').classList.add('hidden');
+  document.getElementById('lx-compile').disabled = !lxHasDoc();
+  if (timedOut) { lxStatus('Il servizio di compilazione non ha risposto: riprova tra poco.', 'warn'); return; }
+  const missing = lx.compileMissing || [];
+  // salvataggio fatto insieme alla compilazione, oppure il motivo per cui non è possibile
+  const notSaved = (!lx.currentId || lx.dirty) && fbSaveBlocker();
+  lxStatus(`Compilato alle ${hhmm()}${lx.compileSaved ? ' e salvato nel database' : ''}. Se al posto del PDF compare il log, il documento contiene un errore.`
+    + (missing.length ? ` Figure non trovate (al loro posto c'è un riquadro): ${missing.join(', ')}.` : '')
+    + (notSaved ? ` Non salvata: ${notSaved}` : ''),
+    missing.length || notSaved ? 'warn' : 'ok');
+}
+
+// il caricamento della pagina vuota (azzeramento) non conta: solo la risposta del servizio
+document.getElementById('lx-pdf-frame').addEventListener('load', () => lxCompileDone());
+document.getElementById('vf-editor').addEventListener('click', () => openLatexEditor(true));
+document.getElementById('btn-editor').addEventListener('click', () => openLatexEditor(false));
+document.getElementById('lx-close').addEventListener('click', closeLatexEditor);
+document.getElementById('lx-compile').addEventListener('click', lxCompile);
+document.getElementById('lx-save').addEventListener('click', () => lxSave());
+document.getElementById('lx-download').addEventListener('click', lxDownload);
+document.getElementById('lx-overleaf').addEventListener('click', () => {
+  if (!lxHasDoc()) return;
+  const tex = lxMerge(lxCurrentFiles());
+  openInOverleaf(tex, lx.meta && lx.meta.title);
+  const note = overleafImagesNote(tex);
+  if (note) lxStatus(note, 'warn');
+});
+document.getElementById('lx-nav-toggle').addEventListener('click', () =>
+  lxSetNav(lxEl.classList.contains('lx-nav-closed')));
+document.getElementById('lx-nav-search').addEventListener('input', e => {
+  lx.navFilter = e.target.value;
+  lxRenderNav();
+});
+// Importazione di file nel progetto: pulsante «Importa» o trascinamento sulla parte dei file
+const lxFilesInput = document.getElementById('lx-files-input');
+document.getElementById('lx-files-import').addEventListener('click', () => lxFilesInput.click());
+lxFilesInput.addEventListener('change', async () => {
+  const files = [...lxFilesInput.files];
+  lxFilesInput.value = '';   // permette di reimportare lo stesso file
+  if (files.length) await lxImportFiles(files);
+});
+const lxFilesSection = document.querySelector('.lx-nav-files');
+lxFilesSection.addEventListener('dragover', e => {
+  if (![...e.dataTransfer.types].includes('Files')) return;
+  e.preventDefault();
+  lxFilesSection.classList.add('is-drop');
+});
+lxFilesSection.addEventListener('dragleave', e => {
+  if (!lxFilesSection.contains(e.relatedTarget)) lxFilesSection.classList.remove('is-drop');
+});
+lxFilesSection.addEventListener('drop', async e => {
+  e.preventDefault();
+  lxFilesSection.classList.remove('is-drop');
+  const files = [...e.dataTransfer.files];
+  if (files.length) await lxImportFiles(files);
+});
+
+document.getElementById('lx-regen').addEventListener('click', () => {
+  if (!state.selected.size) return;
+  if (lxHasDoc() && (lx.currentId || lxAnyEdited())) {
+    const msg = lx.currentId
+      ? `Sostituire il contenuto della verifica salvata «${lx.meta.name || lx.meta.title}» con quello generato dagli esercizi selezionati in «Crea verifica»?`
+      : 'Rigenerare i file dagli esercizi selezionati? Le modifiche fatte nell\'editor andranno perse.';
+    if (!confirm(msg)) return;
+  }
+  // restano l'identità della verifica salvata, il nome nell'elenco e le immagini importate
+  const keepId = lx.currentId;
+  const keepName = lx.meta && lx.meta.name;
+  const keepAssets = lx.assets, keepRemoved = lx.removedAssets;
+  lxGenerateFromSelection();
+  lx.assets = keepAssets;
+  lx.removedAssets = keepRemoved;
+  if (keepName) lx.meta.name = keepName;
+  lx.imagesKey = null;
+  lxRefreshImages();
+  if (keepId) { lx.currentId = keepId; lxSave(); }   // aggiorna la verifica salvata, senza crearne un'altra
+});
+
+// Divisore trascinabile fra codice e PDF
+document.getElementById('lx-split').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const body = document.getElementById('lx-body');
+  document.body.classList.add('lx-resizing');
+  const move = ev => {
+    const r = body.getBoundingClientRect();
+    const pct = Math.min(80, Math.max(20, ((ev.clientX - r.left) / r.width) * 100));
+    lxEl.style.setProperty('--lx-split', pct.toFixed(1) + '%');
+  };
+  const up = () => {
+    document.body.classList.remove('lx-resizing');
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    try { localStorage.setItem('gh-lx-split', lxEl.style.getPropertyValue('--lx-split')); } catch (err) { /* ignora */ }
+    if (lx.cm) lx.cm.refresh();
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+});
+
+// Esc chiude l'editor (prima degli altri gestori, che altrimenti chiuderebbero anche la verifica)
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && lxIsOpen()) {
+    if (e.target.classList && e.target.classList.contains('lx-nav-rename')) return;   // Esc annulla solo la rinomina
+    e.stopImmediatePropagation();
+    closeLatexEditor();
+  }
+}, true);
+
+// Chiudendo la pagina con modifiche non ancora arrivate al database: si avvia il salvataggio
+// e il browser chiede conferma, così c'è il tempo di completarlo (o di salvare a mano)
+window.addEventListener('beforeunload', e => {
+  const pending = lx.currentId && (lx.dirty || lx.savingId);
+  if (pending && fb.state === 'ready' && !lx.savingId) lxSave(true);
+  if (pending || (lxHasDoc() && !lx.currentId && lxAnyEdited())) { e.preventDefault(); e.returnValue = ''; }
 });
 
 // Esc esce dalla modalità verifica (se aperta e nessuna modale sopra)
