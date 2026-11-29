@@ -1,0 +1,486 @@
+%====================================================================================%
+% ARGOMENTO 1: CONDENSATORI
+%====================================================================================%
+
+\begin{question}[ID=2.1, subtitle={Carica ed energia di un condensatore}, tags={condensatori, elettrostatica, energia}, difficulty=facile]
+Un condensatore di capacità $C = 12\ \mu\mathrm{F}$ viene collegato a una differenza di potenziale $\Delta V = 9{,}0\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la carica accumulata sulle armature.
+\item Determina l'energia elettrostatica immagazzinata nel condensatore.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $Q = 1{,}08\times 10^{-4}\ \mathrm{C}$
+    \item $U = 4{,}86\times 10^{-4}\ \mathrm{J}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Convertiamo la capacità in farad: $C = 12\ \mu\mathrm{F} = 1{,}2\times 10^{-5}\ \mathrm{F}$.
+\begin{enumerate}
+    \item Dalla definizione di capacità $C = Q/\Delta V$:
+    \[\begin{aligned}
+    Q &= C\,\Delta V = 1{,}2\times 10^{-5}\cdot 9{,}0 = 1{,}08\times 10^{-4}\ \mathrm{C} && \textcolor{gray}{\text{pari a } 108\ \mu\mathrm{C}}
+    \end{aligned}\]
+    \item L'energia elettrostatica accumulata vale:
+    \[\begin{aligned}
+    U &= \dfrac{1}{2}\,Q\,\Delta V = \dfrac{1}{2}\cdot 1{,}08\times 10^{-4}\cdot 9{,}0 = 4{,}86\times 10^{-4}\ \mathrm{J}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.2, subtitle={Condensatore piano in aria}, tags={condensatori, condensatore piano}, difficulty=facile]
+Un condensatore piano in aria ha armature di area $A = 200\ \mathrm{cm^2}$ poste alla distanza $d = 2{,}0\ \mathrm{mm}$.
+\begin{enumerate}
+\item Calcola la capacità del condensatore.
+\item Determina la carica sulle armature se viene applicata una tensione $\Delta V = 50\ \mathrm{V}$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $C = 8{,}85\times 10^{-11}\ \mathrm{F}$
+    \item $Q \approx 4{,}43\times 10^{-9}\ \mathrm{C}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Portiamo le grandezze geometriche nel Sistema Internazionale: $A = 200\ \mathrm{cm^2} = 2{,}0\times 10^{-2}\ \mathrm{m^2}$ e $d = 2{,}0\ \mathrm{mm} = 2{,}0\times 10^{-3}\ \mathrm{m}$, con $\varepsilon_0 \approx 8{,}85\times 10^{-12}\ \mathrm{C^2/(\mathrm{N\cdot m^2})}$.
+\begin{enumerate}
+    \item Per un condensatore piano in aria ($\varepsilon_r \approx 1$):
+    \[\begin{aligned}
+    C &= \varepsilon_0\,\dfrac{A}{d} = 8{,}85\times 10^{-12}\cdot\dfrac{2{,}0\times 10^{-2}}{2{,}0\times 10^{-3}} = 8{,}85\times 10^{-11}\ \mathrm{F} && \textcolor{gray}{\text{88,5 pF}}
+    \end{aligned}\]
+    \item La carica accumulata è:
+    \[\begin{aligned}
+    Q &= C\,\Delta V = 8{,}85\times 10^{-11}\cdot 50 = 4{,}425\times 10^{-9}\ \mathrm{C} \approx 4{,}43\times 10^{-9}\ \mathrm{C}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.3, subtitle={Tensione ed energia a carica nota}, tags={condensatori, energia}, difficulty=media]
+Un condensatore da $C = 47\ \mu\mathrm{F}$ porta sulle armature una carica $Q = 9{,}4\times 10^{-3}\ \mathrm{C}$.
+\begin{enumerate}
+\item Calcola la differenza di potenziale ai capi del condensatore.
+\item Calcola l'energia immagazzinata.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $\Delta V = 200\ \mathrm{V}$
+    \item $U = 0{,}94\ \mathrm{J}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Abbiamo $C = 47\ \mu\mathrm{F} = 4{,}7\times 10^{-5}\ \mathrm{F}$ e $Q = 9{,}4\times 10^{-3}\ \mathrm{C}$.
+\begin{enumerate}
+    \item Dalla relazione $Q = C\,\Delta V$:
+    \[\begin{aligned}
+    \Delta V &= \dfrac{Q}{C} = \dfrac{9{,}4\times 10^{-3}}{4{,}7\times 10^{-5}} = 200\ \mathrm{V}
+    \end{aligned}\]
+    \item Usando l'espressione dell'energia in funzione di $Q$ e $C$:
+    \[\begin{aligned}
+    U &= \dfrac{Q^2}{2C} = \dfrac{(9{,}4\times 10^{-3})^2}{2\cdot 4{,}7\times 10^{-5}} = 0{,}94\ \mathrm{J}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.4, subtitle={Inserimento di un dielettrico a condensatore isolato}, tags={condensatori, dielettrico, energia}, difficulty=media]
+Un condensatore di capacità iniziale $C_1 = 15\ \mu\mathrm{F}$ viene caricato a $\Delta V_1 = 120\ \mathrm{V}$ e poi scollegato dal generatore. Successivamente si inserisce tra le armature un dielettrico di costante dielettrica relativa $\varepsilon_r = 4{,}0$ che riempie interamente lo spazio.
+\begin{enumerate}
+\item Determina la carica presente sulle armature.
+\item Calcola la nuova capacità e la nuova differenza di potenziale.
+\item Trova l'energia elettrostatica prima e dopo l'inserimento del dielettrico.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $Q = 1{,}8\times 10^{-3}\ \mathrm{C}$
+    \item $C_2 = 60\ \mu\mathrm{F}$, $\Delta V_2 = 30\ \mathrm{V}$
+    \item $U_1 = 0{,}108\ \mathrm{J}$, $U_2 = 0{,}027\ \mathrm{J}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Poiché il condensatore è isolato dopo la carica, la carica $Q$ si conserva.
+\begin{enumerate}
+    \item Con $C_1 = 1{,}5\times 10^{-5}\ \mathrm{F}$:
+    \[\begin{aligned}
+    Q &= C_1\,\Delta V_1 = 1{,}5\times 10^{-5}\cdot 120 = 1{,}8\times 10^{-3}\ \mathrm{C}
+    \end{aligned}\]
+    \item La capacità aumenta del fattore $\varepsilon_r$:
+    \[\begin{aligned}
+    C_2 &= \varepsilon_r\,C_1 = 4{,}0\cdot 15\ \mu\mathrm{F} = 60\ \mu\mathrm{F} = 6{,}0\times 10^{-5}\ \mathrm{F} \\
+    \Delta V_2 &= \dfrac{Q}{C_2} = \dfrac{1{,}8\times 10^{-3}}{6{,}0\times 10^{-5}} = 30\ \mathrm{V} && \textcolor{gray}{\text{si riduce di un fattore } \varepsilon_r}
+    \end{aligned}\]
+    \item Calcoliamo le due energie:
+    \[\begin{aligned}
+    U_1 &= \dfrac{1}{2}\,Q\,\Delta V_1 = 0{,}5\cdot 1{,}8\times 10^{-3}\cdot 120 = 0{,}108\ \mathrm{J} \\
+    U_2 &= \dfrac{1}{2}\,Q\,\Delta V_2 = 0{,}5\cdot 1{,}8\times 10^{-3}\cdot 30 = 0{,}027\ \mathrm{J}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.5, subtitle={Modifica geometrica e dielettrico a tensione costante}, tags={condensatori, dielettrico, energia}, difficulty=difficile]
+Un condensatore piano di capacità iniziale $C_1 = 8{,}0\ \mu\mathrm{F}$ rimane collegato a un generatore che mantiene costante la tensione $\Delta V = 24\ \mathrm{V}$. Si raddoppia la distanza tra le armature e si inserisce un dielettrico con $\varepsilon_r = 6{,}0$.
+\begin{enumerate}
+\item Calcola la carica iniziale.
+\item Determina la nuova capacità del condensatore.
+\item Calcola la nuova carica e la variazione di energia $\Delta U = U_2 - U_1$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $Q_1 = 1{,}92\times 10^{-4}\ \mathrm{C}$
+    \item $C_2 = 24\ \mu\mathrm{F}$
+    \item $Q_2 = 5{,}76\times 10^{-4}\ \mathrm{C}$, $\Delta U = 4{,}608\times 10^{-3}\ \mathrm{J}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+La tensione resta fissa a $\Delta V = 24\ \mathrm{V}$.
+\begin{enumerate}
+    \item Carica iniziale:
+    \[\begin{aligned}
+    Q_1 &= C_1\,\Delta V = 8{,}0\times 10^{-6}\cdot 24 = 1{,}92\times 10^{-4}\ \mathrm{C}
+    \end{aligned}\]
+    \item Poiché $C \propto \varepsilon_r / d$, raddoppiando $d$ e moltiplicando $\varepsilon_r$ per $6{,}0$:
+    \[\begin{aligned}
+    C_2 &= \varepsilon_r\,\dfrac{C_1}{2} = 6{,}0\cdot\dfrac{8{,}0\ \mu\mathrm{F}}{2} = 24\ \mu\mathrm{F} = 2{,}4\times 10^{-5}\ \mathrm{F}
+    \end{aligned}\]
+    \item Nuova carica e variazione di energia a $\Delta V$ costante:
+    \[\begin{aligned}
+    Q_2 &= C_2\,\Delta V = 2{,}4\times 10^{-5}\cdot 24 = 5{,}76\times 10^{-4}\ \mathrm{C} \\
+    \Delta U &= \dfrac{1}{2}(C_2 - C_1)\,\Delta V^2 = 0{,}5\cdot(24 - 8{,}0)\times 10^{-6}\cdot 24^2 = 4{,}608\times 10^{-3}\ \mathrm{J}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%====================================================================================%
+% ARGOMENTO 2: CONDENSATORI IN SERIE E IN PARALLELO
+%====================================================================================%
+
+\begin{question}[ID=3.1, subtitle={Tre condensatori in parallelo}, tags={condensatori, parallelo}, difficulty=facile]
+Tre condensatori di capacità $C_1 = 4{,}0\ \mu\mathrm{F}$, $C_2 = 6{,}0\ \mu\mathrm{F}$ e $C_3 = 10\ \mu\mathrm{F}$ sono collegati in parallelo a una differenza di potenziale $\Delta V = 12\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la capacità equivalente.
+\item Determina la carica totale accumulata dal sistema.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $C_{\mathrm{eq}} = 20\ \mu\mathrm{F}$
+    \item $Q_{\mathrm{tot}} = 2{,}4\times 10^{-4}\ \mathrm{C}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+In parallelo i condensatori hanno la stessa differenza di potenziale $\Delta V$.
+\begin{enumerate}
+    \item La capacità equivalente è la somma delle singole capacità:
+    \[\begin{aligned}
+    C_{\mathrm{eq}} &= C_1 + C_2 + C_3 = 4{,}0 + 6{,}0 + 10 = 20\ \mu\mathrm{F} = 2{,}0\times 10^{-5}\ \mathrm{F}
+    \end{aligned}\]
+    \item La carica totale è:
+    \[\begin{aligned}
+    Q_{\mathrm{tot}} &= C_{\mathrm{eq}}\,\Delta V = 2{,}0\times 10^{-5}\cdot 12 = 2{,}4\times 10^{-4}\ \mathrm{C}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=3.2, subtitle={Due condensatori in serie}, tags={condensatori, serie}, difficulty=facile]
+Due condensatori con $C_1 = 6{,}0\ \mu\mathrm{F}$ e $C_2 = 12\ \mu\mathrm{F}$ sono collegati in serie a una tensione totale $\Delta V = 18\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la capacità equivalente della serie.
+\item Trova la carica su ciascun condensatore e la tensione ai capi di ciascuno.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $C_{\mathrm{eq}} = 4{,}0\ \mu\mathrm{F}$
+    \item $Q = 7{,}2\times 10^{-5}\ \mathrm{C}$, $\Delta V_1 = 12\ \mathrm{V}$, $\Delta V_2 = 6{,}0\ \mathrm{V}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+In serie i condensatori portano la stessa carica $Q$, mentre la tensione totale si ripartisce.
+\begin{enumerate}
+    \item Per due condensatori in serie:
+    \[\begin{aligned}
+    C_{\mathrm{eq}} &= \dfrac{C_1 C_2}{C_1 + C_2} = \dfrac{6{,}0\cdot 12}{6{,}0 + 12} = \dfrac{72}{18} = 4{,}0\ \mu\mathrm{F} = 4{,}0\times 10^{-6}\ \mathrm{F}
+    \end{aligned}\]
+    \item La carica comune vale:
+    \[\begin{aligned}
+    Q &= C_{\mathrm{eq}}\,\Delta V = 4{,}0\times 10^{-6}\cdot 18 = 7{,}2\times 10^{-5}\ \mathrm{C} \\
+    \Delta V_1 &= \dfrac{Q}{C_1} = \dfrac{7{,}2\times 10^{-5}}{6{,}0\times 10^{-6}} = 12\ \mathrm{V}, \qquad
+    \Delta V_2 = \dfrac{Q}{C_2} = \dfrac{7{,}2\times 10^{-5}}{12\times 10^{-6}} = 6{,}0\ \mathrm{V}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=3.3, subtitle={Rete mista serie-parallelo di tre condensatori}, tags={condensatori, serie, parallelo}, difficulty=media]
+Un condensatore $C_1 = 10\ \mu\mathrm{F}$ è collegato in serie al parallelo di $C_2 = 15\ \mu\mathrm{F}$ e $C_3 = 5{,}0\ \mu\mathrm{F}$. L'insieme è alimentato a $\Delta V = 30\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la capacità equivalente totale.
+\item Determina la carica su $C_1$ e le tensioni $\Delta V_1$ e $\Delta V_{23}$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $C_{\mathrm{eq}} \approx 6{,}67\ \mu\mathrm{F}$
+    \item $Q_1 = 2{,}0\times 10^{-4}\ \mathrm{C}$, $\Delta V_1 = 20\ \mathrm{V}$, $\Delta V_{23} = 10\ \mathrm{V}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Riduciamo prima il ramo in parallelo e poi la serie.
+\begin{enumerate}
+    \item Capacità del parallelo e totale:
+    \[\begin{aligned}
+    C_{23} &= C_2 + C_3 = 15 + 5{,}0 = 20\ \mu\mathrm{F} \\
+    C_{\mathrm{eq}} &= \dfrac{C_1 C_{23}}{C_1 + C_{23}} = \dfrac{10\cdot 20}{10 + 20} = \dfrac{200}{30}\ \mu\mathrm{F} \approx 6{,}67\ \mu\mathrm{F}
+    \end{aligned}\]
+    \item La carica su $C_1$ coincide con la carica totale:
+    \[\begin{aligned}
+    Q_1 &= C_{\mathrm{eq}}\,\Delta V = \dfrac{200}{30}\times 10^{-6}\cdot 30 = 2{,}0\times 10^{-4}\ \mathrm{C} \\
+    \Delta V_1 &= \dfrac{Q_1}{C_1} = \dfrac{2{,}0\times 10^{-4}}{10\times 10^{-6}} = 20\ \mathrm{V}, \qquad
+    \Delta V_{23} = 30 - 20 = 10\ \mathrm{V}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=3.4, subtitle={Collegamento in parallelo tra due condensatori}, tags={condensatori, parallelo, carica}, difficulty=media]
+Un condensatore $C_1 = 8{,}0\ \mu\mathrm{F}$ caricato a $\Delta V_1 = 50\ \mathrm{V}$ viene scollegato e messo in parallelo con un condensatore inizialmente scarico $C_2 = 12\ \mu\mathrm{F}$ (armature dello stesso segno collegate tra loro).
+\begin{enumerate}
+\item Calcola la carica totale iniziale del sistema.
+\item Determina la tensione finale comune e la carica finale su ciascun condensatore.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $Q_{\mathrm{tot}} = 4{,}0\times 10^{-4}\ \mathrm{C}$
+    \item $\Delta V_f = 20\ \mathrm{V}$, $Q_1' = 1{,}6\times 10^{-4}\ \mathrm{C}$, $Q_2' = 2{,}4\times 10^{-4}\ \mathrm{C}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+In assenza di generatori esterni, la carica totale si conserva e si ridistribuisce finché i due condensatori non raggiungono la stessa tensione.
+\begin{enumerate}
+    \item Carica iniziale:
+    \[\begin{aligned}
+    Q_{\mathrm{tot}} &= C_1\,\Delta V_1 = 8{,}0\times 10^{-6}\cdot 50 = 4{,}0\times 10^{-4}\ \mathrm{C}
+    \end{aligned}\]
+    \item Capacità in parallelo e tensione finale:
+    \[\begin{aligned}
+    C_p &= C_1 + C_2 = 8{,}0 + 12 = 20\ \mu\mathrm{F} = 2{,}0\times 10^{-5}\ \mathrm{F} \\
+    \Delta V_f &= \dfrac{Q_{\mathrm{tot}}}{C_p} = \dfrac{4{,}0\times 10^{-4}}{2{,}0\times 10^{-5}} = 20\ \mathrm{V} \\
+    Q_1' &= C_1\,\Delta V_f = 1{,}6\times 10^{-4}\ \mathrm{C}, \qquad
+    Q_2' = C_2\,\Delta V_f = 2{,}4\times 10^{-4}\ \mathrm{C}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=3.5, subtitle={Rete complessa di quattro condensatori}, tags={condensatori, serie, parallelo}, difficulty=difficile]
+Considera una rete formata da $C_1 = 6{,}0\ \mu\mathrm{F}$ e $C_2 = 3{,}0\ \mu\mathrm{F}$ in serie; tale ramo è in parallelo con $C_3 = 9{,}0\ \mu\mathrm{F}$, e il tutto è posto in serie a $C_4 = 12\ \mu\mathrm{F}$. Si applica una tensione totale $\Delta V_{\mathrm{tot}} = 60\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la capacità equivalente totale.
+\item Determina la carica su $C_4$ e la tensione ai suoi capi.
+\item Trova la tensione sul ramo parallelo $C_{123}$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $C_{\mathrm{eq}} \approx 5{,}74\ \mu\mathrm{F}$
+    \item $Q_4 \approx 3{,}44\times 10^{-4}\ \mathrm{C}$, $\Delta V_4 \approx 28{,}7\ \mathrm{V}$
+    \item $\Delta V_{123} \approx 31{,}3\ \mathrm{V}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Procediamo per riduzioni successive.
+\begin{enumerate}
+    \item Serie $C_1, C_2$, parallelo con $C_3$, poi serie con $C_4$:
+    \[\begin{aligned}
+    C_{12} &= \dfrac{6{,}0\cdot 3{,}0}{6{,}0 + 3{,}0} = 2{,}0\ \mu\mathrm{F}, \qquad
+    C_{123} = 2{,}0 + 9{,}0 = 11\ \mu\mathrm{F} \\
+    C_{\mathrm{eq}} &= \dfrac{11\cdot 12}{11 + 12} = \dfrac{132}{23}\ \mu\mathrm{F} \approx 5{,}74\ \mu\mathrm{F}
+    \end{aligned}\]
+    \item $C_4$ è in serie all'equivalente $C_{123}$, quindi porta la carica totale:
+    \[\begin{aligned}
+    Q_4 &= C_{\mathrm{eq}}\,\Delta V_{\mathrm{tot}} = \dfrac{132}{23}\times 10^{-6}\cdot 60 \approx 3{,}44\times 10^{-4}\ \mathrm{C} \\
+    \Delta V_4 &= \dfrac{Q_4}{C_4} = \dfrac{660}{23}\ \mathrm{V} \approx 28{,}7\ \mathrm{V}
+    \end{aligned}\]
+    \item Per la legge delle maglie:
+    \[\begin{aligned}
+    \Delta V_{123} &= \Delta V_{\mathrm{tot}} - \Delta V_4 \approx 60 - 28{,}7 = 31{,}3\ \mathrm{V}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%====================================================================================%
+% ARGOMENTO 3: RESISTORI IN SERIE E IN PARALLELO
+%====================================================================================%
+
+\begin{question}[ID=4.1, subtitle={Tre resistori in serie}, tags={resistori, serie, ohm}, difficulty=facile]
+Tre resistori con $R_1 = 15\ \Omega$, $R_2 = 25\ \Omega$ e $R_3 = 60\ \Omega$ sono collegati in serie a un generatore a $\Delta V = 20\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la resistenza equivalente e la corrente nel circuito.
+\item Trova la tensione ai capi di $R_2$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R_{\mathrm{eq}} = 100\ \Omega$, $I = 0{,}20\ \mathrm{A}$
+    \item $\Delta V_2 = 5{,}0\ \mathrm{V}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+In serie la resistenza equivalente è la somma delle resistenze e la corrente è unica.
+\begin{enumerate}
+    \item Calcoli:
+    \[\begin{aligned}
+    R_{\mathrm{eq}} &= 15 + 25 + 60 = 100\ \Omega, \qquad
+    I = \dfrac{\Delta V}{R_{\mathrm{eq}}} = \dfrac{20}{100} = 0{,}20\ \mathrm{A}
+    \end{aligned}\]
+    \item Tensione su $R_2$:
+    \[\begin{aligned}
+    \Delta V_2 &= R_2\,I = 25\cdot 0{,}20 = 5{,}0\ \mathrm{V}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=4.2, subtitle={Due resistori in parallelo}, tags={resistori, parallelo, ohm}, difficulty=facile]
+Due resistori $R_1 = 12\ \Omega$ e $R_2 = 24\ \Omega$ sono collegati in parallelo a una differenza di potenziale $\Delta V = 12\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la resistenza equivalente e la corrente totale.
+\item Determina le correnti $I_1$ e $I_2$ nei due rami.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R_{\mathrm{eq}} = 8{,}0\ \Omega$, $I_{\mathrm{tot}} = 1{,}5\ \mathrm{A}$
+    \item $I_1 = 1{,}0\ \mathrm{A}$, $I_2 = 0{,}50\ \mathrm{A}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+In parallelo entrambi i resistori sono sottoposti alla stessa tensione $\Delta V = 12\ \mathrm{V}$.
+\begin{enumerate}
+    \item Resistenza equivalente e corrente totale:
+    \[\begin{aligned}
+    R_{\mathrm{eq}} &= \dfrac{R_1 R_2}{R_1 + R_2} = \dfrac{12\cdot 24}{12 + 24} = \dfrac{288}{36} = 8{,}0\ \Omega, \qquad
+    I_{\mathrm{tot}} = \dfrac{\Delta V}{R_{\mathrm{eq}}} = \dfrac{12}{8{,}0} = 1{,}5\ \mathrm{A}
+    \end{aligned}\]
+    \item Correnti nei singoli rami:
+    \[\begin{aligned}
+    I_1 &= \dfrac{\Delta V}{R_1} = \dfrac{12}{12} = 1{,}0\ \mathrm{A}, \qquad
+    I_2 = \dfrac{\Delta V}{R_2} = \dfrac{12}{24} = 0{,}50\ \mathrm{A} && \textcolor{gray}{\text{nota: } I_1 + I_2 = 1{,}5\ \mathrm{A}}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=4.3, subtitle={Rete mista di tre resistori}, tags={resistori, serie, parallelo}, difficulty=media]
+Un resistore $R_1 = 10\ \Omega$ è in serie con il parallelo di $R_2 = 30\ \Omega$ e $R_3 = 15\ \Omega$. Il circuito è alimentato a $\Delta V = 40\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la resistenza equivalente totale e la corrente erogata.
+\item Determina la tensione sul parallelo $\Delta V_{23}$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R_{\mathrm{eq}} = 20\ \Omega$, $I_{\mathrm{tot}} = 2{,}0\ \mathrm{A}$
+    \item $\Delta V_{23} = 20\ \mathrm{V}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Riduciamo prima il parallelo tra $R_2$ e $R_3$.
+\begin{enumerate}
+    \item Equivalente del parallelo e totale:
+    \[\begin{aligned}
+    R_{23} &= \dfrac{30\cdot 15}{30 + 15} = \dfrac{450}{45} = 10\ \Omega, \qquad
+    R_{\mathrm{eq}} = R_1 + R_{23} = 10 + 10 = 20\ \Omega \\
+    I_{\mathrm{tot}} &= \dfrac{40}{20} = 2{,}0\ \mathrm{A}
+    \end{aligned}\]
+    \item Tensione sul blocco parallelo:
+    \[\begin{aligned}
+    \Delta V_{23} &= R_{23}\,I_{\mathrm{tot}} = 10\cdot 2{,}0 = 20\ \mathrm{V}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=4.4, subtitle={Tre resistori in parallelo e potenza dissipata}, tags={resistori, parallelo, potenza}, difficulty=media]
+Tre resistori di valori $R_1 = 20\ \Omega$, $R_2 = 30\ \Omega$ e $R_3 = 60\ \Omega$ sono collegati in parallelo a una tensione $\Delta V = 24\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la resistenza equivalente del parallelo.
+\item Determina la potenza totale dissipata per effetto Joule.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R_{\mathrm{eq}} = 10\ \Omega$
+    \item $P_{\mathrm{tot}} = 57{,}6\ \mathrm{W}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Sommiamo i reciproci delle resistenze per ottenere $R_{\mathrm{eq}}$.
+\begin{enumerate}
+    \item Calcolo di $R_{\mathrm{eq}}$:
+    \[\begin{aligned}
+    \dfrac{1}{R_{\mathrm{eq}}} &= \dfrac{1}{20} + \dfrac{1}{30} + \dfrac{1}{60} = \dfrac{3 + 2 + 1}{60} = \dfrac{6}{60} = \dfrac{1}{10} \implies R_{\mathrm{eq}} = 10\ \Omega
+    \end{aligned}\]
+    \item Potenza totale:
+    \[\begin{aligned}
+    P_{\mathrm{tot}} &= \dfrac{\Delta V^2}{R_{\mathrm{eq}}} = \dfrac{24^2}{10} = \dfrac{576}{10} = 57{,}6\ \mathrm{W}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=4.5, subtitle={Rete resistiva a più rami}, tags={resistori, serie, parallelo}, difficulty=difficile]
+In un circuito alimentato a $\Delta V = 48\ \mathrm{V}$, il resistore $R_1 = 12\ \Omega$ è in serie con il parallelo formato da $R_2 = 18\ \Omega$ e dal ramo serie di $R_3 = 6\ \Omega$ e $R_4 = 12\ \Omega$.
+\begin{enumerate}
+\item Calcola la resistenza equivalente totale del circuito.
+\item Trova la corrente erogata dal generatore.
+\item Calcola la corrente che attraversa $R_3$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R_{\mathrm{eq}} = 21\ \Omega$
+    \item $I_{\mathrm{tot}} \approx 2{,}29\ \mathrm{A}$
+    \item $I_3 \approx 1{,}14\ \mathrm{A}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Procediamo dai rami più interni verso il generatore.
+\begin{enumerate}
+    \item Serie $R_3, R_4$, parallelo con $R_2$, poi serie con $R_1$:
+    \[\begin{aligned}
+    R_{34} &= 6 + 12 = 18\ \Omega, \qquad
+    R_{234} = \dfrac{18\cdot 18}{18 + 18} = 9{,}0\ \Omega \\
+    R_{\mathrm{eq}} &= R_1 + R_{234} = 12 + 9{,}0 = 21\ \Omega
+    \end{aligned}\]
+    \item Corrente totale:
+    \[\begin{aligned}
+    I_{\mathrm{tot}} &= \dfrac{48}{21} = \dfrac{16}{7}\ \mathrm{A} \approx 2{,}29\ \mathrm{A}
+    \end{aligned}\]
+    \item Tensione sul parallelo e corrente nel ramo $R_{34}$ (uguale a $I_3$):
+    \[\begin{aligned}
+    \Delta V_{234} &= R_{234}\,I_{\mathrm{tot}} = 9{,}0\cdot\dfrac{16}{7} = \dfrac{144}{7}\ \mathrm{V}, \qquad
+    I_3 = \dfrac{\Delta V_{234}}{R_{34}} = \dfrac{144/7}{18} = \dfrac{8}{7}\ \mathrm{A} \approx 1{,}14\ \mathrm{A}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}

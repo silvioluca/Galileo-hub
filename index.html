@@ -509,6 +509,19 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
   onload="window._katexReady = true; if(window._appReady) renderMath()"></script>
+<!-- Modale di conferma e di avviso (al posto di alert e confirm del browser) -->
+<dialog class="gh-dialog" id="gh-dialog" role="alertdialog" aria-labelledby="gh-dialog-title" aria-describedby="gh-dialog-text">
+  <div class="gh-dialog-box">
+    <h2 class="gh-dialog-title" id="gh-dialog-title"></h2>
+    <p class="gh-dialog-text" id="gh-dialog-text"></p>
+    <ul class="gh-dialog-list hidden" id="gh-dialog-list"></ul>
+    <div class="gh-dialog-actions">
+      <button type="button" class="btn-ghost" id="gh-dialog-cancel">Annulla</button>
+      <button type="button" class="btn-primary" id="gh-dialog-ok">Continua</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="exercises.js"></script>
 <script src="firebase-config.js"></script>
 <script src="app.js"></script>

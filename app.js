@@ -874,10 +874,67 @@ function eyeOffIcon() {
   return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
 }
 
-function closeModal() {
+// ── Modali di conferma e di avviso ─────────────────────────────────
+// Sostituiscono alert() e confirm() del browser. Uno alla volta: se ne arriva un altro
+// mentre il primo è aperto, aspetta. La promessa vale true (conferma) o false (annulla,
+// Esc, clic fuori). I testi sono inseriti come testo semplice, mai come HTML.
+const dlgEl = document.getElementById('gh-dialog');
+let dlgQueue = Promise.resolve();
+let dlgAnswer = null;   // risponde al modale aperto (null = nessun modale)
+
+function askModal(opts) {
+  const answer = dlgQueue.then(() => openDialog(opts));
+  dlgQueue = answer.catch(() => {});
+  return answer;
+}
+function infoModal(opts) { return askModal({ ok: 'Ho capito', cancel: '', ...opts }); }
+
+function openDialog({ title, text = '', items = [], ok = 'Continua', cancel = 'Annulla', danger = false }) {
+  return new Promise(resolve => {
+    const okBtn = document.getElementById('gh-dialog-ok');
+    const cancelBtn = document.getElementById('gh-dialog-cancel');
+    const list = document.getElementById('gh-dialog-list');
+    document.getElementById('gh-dialog-title').textContent = title;
+    document.getElementById('gh-dialog-text').textContent = text;
+    list.replaceChildren(...items.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    list.classList.toggle('hidden', !items.length);
+    okBtn.textContent = ok;
+    okBtn.className = danger ? 'btn-danger' : 'btn-primary';
+    cancelBtn.textContent = cancel;
+    cancelBtn.classList.toggle('hidden', !cancel);
+    dlgAnswer = value => {
+      dlgAnswer = null;
+      if (dlgEl.open) dlgEl.close();
+      resolve(value);
+    };
+    dlgEl.showModal();
+    // per le azioni che cancellano qualcosa Invio non deve bastare: il fuoco va su Annulla
+    (danger && cancel ? cancelBtn : okBtn).focus();
+  });
+}
+
+document.getElementById('gh-dialog-ok').addEventListener('click', () => dlgAnswer && dlgAnswer(true));
+document.getElementById('gh-dialog-cancel').addEventListener('click', () => dlgAnswer && dlgAnswer(false));
+dlgEl.addEventListener('cancel', e => { e.preventDefault(); if (dlgAnswer) dlgAnswer(false); });
+dlgEl.addEventListener('close', () => { if (dlgAnswer) dlgAnswer(false); });
+// clic fuori dal riquadro: conta solo se anche la pressione è iniziata fuori
+let dlgPressOutside = false;
+dlgEl.addEventListener('pointerdown', e => { dlgPressOutside = e.target === dlgEl; });
+dlgEl.addEventListener('click', e => { if (e.target === dlgEl && dlgPressOutside && dlgAnswer) dlgAnswer(false); });
+// Con un modale aperto Esc chiude solo il modale, non l'editor o l'esercizio che c'è sotto.
+// I tasti tenuti premuti si ignorano: quello che ha aperto il modale non deve anche rispondere.
+window.addEventListener('keydown', e => {
+  if (!dlgAnswer || !['Escape', 'Enter', ' '].includes(e.key)) return;
+  if (e.key !== 'Escape' && !e.repeat) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if (!e.repeat) dlgAnswer(false);
+}, true);
+
+async function closeModal() {
   if (overlay.classList.contains('hidden')) return;
   // in modifica con cambiamenti non salvati si chiede conferma
-  if (exEdit.active && !exEditStop()) return;
+  if (exEdit.active && !(await exEditStop())) return;
   overlay.classList.add('hidden');
   document.body.style.overflow = '';
   if (modalFs) {
@@ -890,7 +947,11 @@ function closeModal() {
 }
 btnClose.addEventListener('click', closeModal);
 overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || overlay.classList.contains('hidden')) return;
+  e.preventDefault();   // altrimenti lo stesso Esc chiuderebbe anche il modale di conferma appena aperto
+  closeModal();
+});
 
 // ── Modal fullscreen ───────────────────────────────────────────────
 let modalFs = false;
@@ -2062,11 +2123,11 @@ function overleafImagesNote(tex) {
     : '';
 }
 
-document.getElementById('vf-overleaf').addEventListener('click', () => {
+document.getElementById('vf-overleaf').addEventListener('click', async () => {
   if (!state.selected.size) return;
   const tex = buildVerificaTex();
   const note = overleafImagesNote(tex);
-  if (note && !confirm(note + '\n\nAprire comunque in Overleaf?')) return;
+  if (note && !(await askModal({ title: 'Aprire in Overleaf senza figure?', text: note, ok: 'Apri senza figure' }))) return;
   openInOverleaf(tex);
   try { saveCurrentToHistory(); } catch (err) { console.error('Storico non salvato:', err); }
 });
@@ -2075,11 +2136,19 @@ document.getElementById('vf-generate').addEventListener('click', async () => {
   if (!state.selected.size) return;
   const btn = document.getElementById('vf-generate');
   btn.disabled = true;
+  let missing = [];
   try {
     const r = await downloadZipWithImages(buildVerificaFiles(), safeFileName(document.getElementById('vf-title').value.trim()) + '.zip');
-    if (r.missing.length) alert(`Nello .zip mancano ${r.missing.length} figure non trovate nel sito: ${r.missing.join(', ')}`);
+    missing = r.missing;
   } finally { btn.disabled = !state.selected.size; }
   try { saveCurrentToHistory(); } catch (err) { console.error('Storico non salvato:', err); }
+  if (missing.length) {
+    infoModal({
+      title: missing.length === 1 ? 'Nello .zip manca una figura' : `Nello .zip mancano ${missing.length} figure`,
+      text: 'Lo .zip è stato scaricato, ma nel sito non ci sono file con questi nomi:',
+      items: missing,
+    });
+  }
 });
 
 // ── Editor LaTeX integrato ─────────────────────────────────────────
@@ -2110,6 +2179,7 @@ const lx = {
   version: 0,         // cresce a ogni modifica: dice se ci sono modifiche arrivate durante un salvataggio
   saveTimer: null,
   remote: [],         // verifiche lette dal database (aggiornate in tempo reale)
+  duplicating: new Set(),   // verifiche di cui è in corso la duplicazione
   assets: [],         // immagini importate nella verifica: { name: 'images/x.png', bytes, type, dirty, saved }
   removedAssets: new Set(),  // immagini importate tolte, da eliminare anche dal database
   navFilter: '',
@@ -2493,9 +2563,19 @@ async function lxImportFiles(list) {
     lxResetPdf();
   } else {
     const clash = texts.filter(t => lx.files.some(f => f.name === t.name)).map(t => t.name);
-    if (clash.length && !confirm(`Sostituire i file già presenti nella verifica?\n${clash.join(', ')}`)) {
+    const project = lx.files;   // lo stesso elenco finché non si apre un'altra verifica
+    if (clash.length && !(await askModal({
+      title: clash.length === 1 ? 'Sostituire il file già presente?' : 'Sostituire i file già presenti?',
+      text: 'Nella verifica ci sono già file con lo stesso nome. Se li sostituisci, il loro contenuto attuale va perso.',
+      items: clash, ok: 'Sostituisci', cancel: 'Mantieni gli attuali', danger: true,
+    }))) {
       for (let i = texts.length - 1; i >= 0; i--) if (clash.includes(texts[i].name)) texts.splice(i, 1);
     }
+    if (lx.files !== project) {
+      lxStatus('Importazione annullata: nel frattempo la verifica aperta è cambiata.', 'warn');
+      return;
+    }
+    if (!texts.length && !images.length) { lxStatus('Nessun file importato: quelli attuali non sono cambiati.'); return; }
     for (const t of texts) lxPutFile(t.name, t.content);
   }
 
@@ -2559,9 +2639,16 @@ function lxMarkProjectChanged() {
   }
 }
 
-function lxDeleteFile(i) {
-  if (i <= 0 || i >= lx.files.length) return;
-  if (!confirm(`Togliere ${lx.files[i].name} dalla verifica?`)) return;
+async function lxDeleteFile(index) {
+  const file = lx.files[index];
+  if (index <= 0 || !file) return;
+  if (!(await askModal({
+    title: `Togliere ${file.name}?`,
+    text: 'Il file viene tolto dalla verifica. Se è richiamato con \\input, la compilazione darà errore.',
+    ok: 'Togli il file', danger: true,
+  }))) return;
+  const i = lx.files.indexOf(file);   // la posizione si ricalcola dopo la risposta
+  if (i <= 0) return;
   lx.files.splice(i, 1);
   lx.edited.splice(i, 1);
   if (lx.cm) {
@@ -2574,11 +2661,17 @@ function lxDeleteFile(i) {
   lxMarkProjectChanged();
 }
 
-function lxDeleteAsset(name) {
-  if (!confirm(`Togliere l'immagine ${name} dalla verifica?`)) return;
+async function lxDeleteAsset(name) {
+  const project = lx.files;
+  if (!(await askModal({
+    title: `Togliere ${name.replace(/^images\//, '')}?`,
+    text: 'L\'immagine viene tolta dalla verifica e, se era già salvata, anche dal database.',
+    ok: 'Togli l\'immagine', danger: true,
+  }))) return;
   const a = lx.assets.find(x => x.name === name);
+  if (!a || lx.files !== project) return;
   lx.assets = lx.assets.filter(x => x.name !== name);
-  if (a && a.saved) lx.removedAssets.add(name);
+  if (a.saved) lx.removedAssets.add(name);
   if (lx.activeImage === name) lxShow(lx.active);
   lxMarkProjectChanged();
 }
@@ -2712,6 +2805,7 @@ function lxRenderNav() {
           <div class="lx-nav-item-meta">${escHtml(meta)}</div>
           <div class="lx-nav-item-actions">
             <button class="lx-nav-act lx-nav-ren" data-ren="${d.id}" title="Rinomina (anche con doppio clic sul nome)" aria-label="Rinomina">${LX_PENCIL}</button>
+            <button class="lx-nav-act lx-nav-dup" data-dup="${d.id}" title="Duplica la verifica" aria-label="Duplica"${lx.duplicating.has(d.id) ? ' disabled' : ''}>${LX_COPY}</button>
             <button class="lx-nav-act lx-nav-del" data-del="${d.id}" title="Elimina la verifica" aria-label="Elimina">${LX_TRASH}</button>
           </div>
         </div>`;
@@ -2726,8 +2820,17 @@ function lxRenderNav() {
   }));
   list.querySelectorAll('.lx-nav-item').forEach(it => {
     it.addEventListener('click', () => lxOpenDoc(it.dataset.id));
-    it.addEventListener('keydown', e => { if (e.key === 'Enter') lxOpenDoc(it.dataset.id); });
+    // solo se Invio è premuto sulla voce: sui pulsanti interni deve agire soltanto il pulsante
+    it.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.target !== it) return;
+      e.preventDefault();
+      lxOpenDoc(it.dataset.id);
+    });
   });
+  list.querySelectorAll('.lx-nav-dup').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    lxDuplicateDoc(b.dataset.dup);
+  }));
   list.querySelectorAll('.lx-nav-del').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
     lxDeleteDoc(b.dataset.del);
@@ -2743,6 +2846,7 @@ function lxRenderNav() {
   lxBindImport();
 }
 
+const LX_COPY = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const LX_PENCIL = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
 // Rinomina nell'elenco: il nome si scrive direttamente al posto del titolo
@@ -2916,12 +3020,16 @@ function lxGenerateFromSelection() {
   lxStatus('File generati dagli esercizi selezionati. Premi Salva per conservare la verifica nell\'elenco.');
 }
 
-function lxOpenDoc(id) {
+async function lxOpenDoc(id) {
   if (id === lx.currentId) { if (lxMobile()) lxSetNav(false, false); return; }
-  const d = lx.remote.find(x => x.id === id);
-  if (!d) return;
-  if (lxHasDoc() && !lx.currentId && lxAnyEdited()
-      && !confirm('La verifica aperta non è salvata: le modifiche andranno perse. Continuare?')) return;
+  if (!lx.remote.some(x => x.id === id)) return;
+  if (lxHasDoc() && !lx.currentId && lxAnyEdited() && !(await askModal({
+    title: 'Aprire l\'altra verifica senza salvare?',
+    text: 'La verifica che stai modificando non è ancora salvata nel database: se continui, le modifiche vanno perse.',
+    ok: 'Apri senza salvare', cancel: 'Resta qui', danger: true,
+  }))) return;
+  const d = lx.remote.find(x => x.id === id);   // riletta dopo la risposta: può essere cambiata
+  if (!d) { lxStatus('Questa verifica non è più nel database.', 'warn'); return; }
   if (lx.currentId && lx.dirty) lxSave(true);   // il contenuto viene letto subito, prima di cambiare verifica
   const { files, id: _id, created, updated, owner, ...meta } = d;
   lxSetFiles(files, meta, d.id);
@@ -2931,10 +3039,77 @@ function lxOpenDoc(id) {
   if (lxMobile()) lxSetNav(false, false);
 }
 
+// Nome della copia: «Copia di X», poi «Copia 2 di X»… senza accumulare «Copia di Copia di».
+// «Copia» sta all'inizio perché nell'elenco la fine dei nomi lunghi viene tagliata.
+function lxCopyName(name) {
+  const base = name.replace(/^Copia(?: \d+)? di /, '');
+  const taken = new Set(lx.remote.map(x => x.name || x.title));
+  let copy = `Copia di ${base}`;
+  for (let n = 2; taken.has(copy); n++) copy = `Copia ${n} di ${base}`;
+  return copy;
+}
+
+// Duplica una verifica salvata, immagini importate comprese. Le immagini si copiano per prime
+// e la verifica per ultima: nell'elenco compare solo quando la copia è completa.
+async function lxDuplicateDoc(id) {
+  if (fb.state !== 'ready' || lx.duplicating.has(id) || !lx.remote.some(x => x.id === id)) return;
+  lx.duplicating.add(id);
+  lxRenderNav();
+  const { collection, doc, query, where, getDocsFromServer, setDoc, deleteDoc } = fb.mods;
+  const uid = fb.user.uid;
+  const copied = [];
+  try {
+    lxStatus('Duplicazione in corso…');
+    // se un salvataggio di questa verifica è in corso si aspetta che finisca, immagini comprese
+    while (lx.savingId === id) await new Promise(r => setTimeout(r, 100));
+    // se è la verifica aperta, la copia parte dalle ultime modifiche
+    if (id === lx.currentId && lx.dirty && !(await lxSave(true))) return;   // il motivo è già nella barra di stato
+    const d = lx.remote.find(x => x.id === id);
+    if (!d) { lxStatus('Questa verifica non è più nel database.', 'warn'); return; }
+    let images = [], unreadable = false;
+    try {
+      // dal server: senza rete la memoria locale risponderebbe «nessuna immagine»
+      images = (await getDocsFromServer(query(collection(fb.db, FB_COLLECTION, id, 'file'), where('owner', '==', uid)))).docs;
+    } catch (e) {
+      if (!e || e.code !== 'permission-denied') throw e;
+      unreadable = true;   // regole non aggiornate
+    }
+    const ref = doc(collection(fb.db, FB_COLLECTION));
+    for (const f of images) {
+      const target = doc(fb.db, FB_COLLECTION, ref.id, 'file', f.id);
+      await setDoc(target, f.data());
+      copied.push(target);
+    }
+    const name = lxCopyName(d.name || d.title || 'Senza titolo');
+    const { id: _id, ...data } = d;
+    const now = Date.now();
+    await setDoc(ref, fbClean({ ...data, owner: uid, name, created: now, updated: now }));
+    copied.length = 0;   // la copia è completa: non c'è più niente da ripulire
+    lx.collapsed.delete(d.topic || LX_OTHER);
+    lxStatus(`Creata la copia «${name}».` + (unreadable
+      ? ' Eventuali immagini importate non sono state copiate: aggiorna le regole di Firestore con il file firestore.rules.' : ''),
+      unreadable ? 'warn' : 'ok');
+    lxRenderNav();
+    const item = document.querySelector(`.lx-nav-item[data-id="${ref.id}"]`);
+    if (item) item.scrollIntoView({ block: 'nearest' });
+  } catch (e) {
+    for (const target of copied) { try { await deleteDoc(target); } catch (err) { /* resta un'immagine non collegata */ } }
+    lxStatus('Duplicazione non riuscita: ' + (e && e.message ? e.message : e), 'warn');
+  } finally {
+    lx.duplicating.delete(id);
+    lxRenderNav();
+  }
+}
+
 async function lxDeleteDoc(id) {
   const d = lx.remote.find(x => x.id === id);
   if (!d || fb.state !== 'ready') return;
-  if (!confirm(`Eliminare la verifica «${d.name || d.title || 'Senza titolo'}» dal database? L'operazione non si può annullare.`)) return;
+  if (!(await askModal({
+    title: 'Eliminare questa verifica?',
+    text: `«${d.name || d.title || 'Senza titolo'}» viene eliminata dal database, immagini importate comprese. L'operazione non si può annullare.`,
+    ok: 'Elimina', danger: true,
+  }))) return;
+  if (fb.state !== 'ready') { lxStatus(fbSaveBlocker(), 'warn'); return; }
   if (id === lx.currentId) lxClearDoc();
   try {
     // prima le immagini importate (Firestore non le elimina da solo insieme alla verifica)
@@ -3272,13 +3447,18 @@ lxFilesSection.addEventListener('drop', async e => {
   if (files.length) await lxImportFiles(files);
 });
 
-document.getElementById('lx-regen').addEventListener('click', () => {
+document.getElementById('lx-regen').addEventListener('click', async () => {
   if (!state.selected.size) return;
   if (lxHasDoc() && (lx.currentId || lxAnyEdited())) {
-    const msg = lx.currentId
-      ? `Sostituire il contenuto della verifica salvata «${lx.meta.name || lx.meta.title}» con quello generato dagli esercizi selezionati in «Crea verifica»?`
-      : 'Rigenerare i file dagli esercizi selezionati? Le modifiche fatte nell\'editor andranno perse.';
-    if (!confirm(msg)) return;
+    const project = lx.files;
+    if (!(await askModal({
+      title: 'Rigenerare la verifica?',
+      text: lx.currentId
+        ? `Il contenuto salvato di «${lx.meta.name || lx.meta.title}» viene sostituito con quello generato dagli esercizi selezionati in «Crea verifica».`
+        : 'I file vengono rigenerati dagli esercizi selezionati in «Crea verifica». Le modifiche fatte nell\'editor vanno perse.',
+      ok: 'Rigenera', danger: true,
+    }))) return;
+    if (lx.files !== project) return;   // nel frattempo la verifica aperta è cambiata
   }
   // restano l'identità della verifica salvata, il nome nell'elenco e le immagini importate
   const keepId = lx.currentId;
@@ -3456,16 +3636,23 @@ async function exEditStart() {
   exEditRefreshFoot();
 }
 
-// Chiude la modifica; con cambiamenti non salvati chiede conferma (false = l'utente resta)
-function exEditStop(force = false) {
-  if (!exEdit.active) return true;
-  if (!force && exEditDirty() && !confirm('Uscire senza salvare le modifiche all\'esercizio?')) return false;
+// Esce dalla modifica; con cambiamenti non salvati chiede conferma (false = l'utente resta)
+async function exEditStop() {
+  if (exEdit.active && exEditDirty() && !(await askModal({
+    title: 'Uscire senza salvare?',
+    text: 'Le modifiche fatte a questo esercizio non sono salvate e vanno perse.',
+    ok: 'Esci senza salvare', cancel: 'Continua a modificare', danger: true,
+  }))) return false;
+  exEditClose();
+  return true;
+}
+
+function exEditClose() {
   exEdit.active = false;
   document.getElementById('modal-box').classList.remove('is-editing');
   document.getElementById('modal-edit').classList.remove('active');
   document.getElementById('modal-edit').title = 'Modifica l\'esercizio (testo, soluzione e spiegazione in LaTeX)';
   document.getElementById('ex-edit').classList.add('hidden');
-  return true;
 }
 
 async function exEditSave() {
@@ -3486,7 +3673,7 @@ async function exEditSave() {
     await fb.mods.setDoc(fb.mods.doc(fb.db, FB_EX_COLLECTION, ex.code), data);
     exOverrides.set(ex.code, data);
     exApplyOne(data);
-    exEditStop(true);
+    exEditClose();
     exRefreshUi();
   } catch (e) {
     const msg = e && e.code === 'permission-denied'
@@ -3502,13 +3689,18 @@ async function exEditSave() {
 async function exEditReset() {
   const ex = exEdit.ex;
   if (!ex || !ex.edited) return;
-  if (!confirm(`Eliminare le modifiche salvate di ${ex.code} e tornare al testo originale?`)) return;
+  if (!(await askModal({
+    title: 'Ripristinare il testo originale?',
+    text: `Le modifiche salvate di ${ex.code} vengono eliminate dal database e l'esercizio torna al testo originale.`,
+    ok: 'Ripristina', danger: true,
+  }))) return;
+  if (!exEdit.active || exEdit.ex !== ex || !ex.edited) return;
   if (fbSaveBlocker()) { exEditRefreshFoot(); return; }
   try {
     await fb.mods.deleteDoc(fb.mods.doc(fb.db, FB_EX_COLLECTION, ex.code));
     exOverrides.delete(ex.code);
     exRestore(ex.code);
-    exEditStop(true);
+    exEditClose();
     exRefreshUi();
   } catch (e) {
     document.getElementById('ex-edit-msg').dataset.keep = '1';

@@ -1,0 +1,283 @@
+%====================================================================================%
+% ARGOMENTO 4: I LEGGE DI OHM
+%====================================================================================%
+
+\begin{question}[ID=1.1, subtitle={Tensione e potenza su un resistore}, tags={prima legge di ohm, potenza}, difficulty=facile]
+Un resistore di resistenza $R = 45\ \Omega$ è attraversato da una corrente costante $I = 0{,}40\ \mathrm{A}$.
+\begin{enumerate}
+\item Calcola la differenza di potenziale ai suoi capi.
+\item Determina la potenza dissipata.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $\Delta V = 18\ \mathrm{V}$
+    \item $P = 7{,}2\ \mathrm{W}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Applichiamo direttamente la prima legge di Ohm e la formula della potenza.
+\begin{enumerate}
+    \item Tensione:
+    \[\begin{aligned}
+    \Delta V &= R\,I = 45\cdot 0{,}40 = 18\ \mathrm{V}
+    \end{aligned}\]
+    \item Potenza:
+    \[\begin{aligned}
+    P &= R\,I^2 = 45\cdot (0{,}40)^2 = 7{,}2\ \mathrm{W}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=1.2, subtitle={Resistenza e potenza di una lampadina}, tags={prima legge di ohm, potenza}, difficulty=facile]
+Una lampadina alimentata a $\Delta V = 230\ \mathrm{V}$ assorbe una corrente $I = 0{,}25\ \mathrm{A}$.
+\begin{enumerate}
+\item Calcola la resistenza elettrica della lampadina in condizioni di funzionamento.
+\item Determina la potenza assorbita.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R = 920\ \Omega$
+    \item $P = 57{,}5\ \mathrm{W}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Dalla prima legge di Ohm ricaviamo $R = \Delta V / I$.
+\begin{enumerate}
+    \item Resistenza:
+    \[\begin{aligned}
+    R &= \dfrac{\Delta V}{I} = \dfrac{230}{0{,}25} = 920\ \Omega
+    \end{aligned}\]
+    \item Potenza:
+    \[\begin{aligned}
+    P &= \Delta V\,I = 230\cdot 0{,}25 = 57{,}5\ \mathrm{W}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=1.3, subtitle={Caratteristica di un conduttore ohmico}, tags={prima legge di ohm, conduttore ohmico}, difficulty=media]
+Quando ai capi di un conduttore ohmico si applica una tensione $\Delta V_1 = 6{,}0\ \mathrm{V}$, scorre una corrente $I_1 = 150\ \mathrm{mA}$.
+\begin{enumerate}
+\item Calcola la resistenza del conduttore.
+\item Determina la corrente che scorre quando la tensione viene portata a $\Delta V_2 = 15\ \mathrm{V}$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R = 40\ \Omega$
+    \item $I_2 = 0{,}375\ \mathrm{A}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Convertiamo $I_1 = 150\ \mathrm{mA} = 0{,}15\ \mathrm{A}$. Per un conduttore ohmico $R$ è costante.
+\begin{enumerate}
+    \item Resistenza:
+    \[\begin{aligned}
+    R &= \dfrac{\Delta V_1}{I_1} = \dfrac{6{,}0}{0{,}15} = 40\ \Omega
+    \end{aligned}\]
+    \item Nuova corrente:
+    \[\begin{aligned}
+    I_2 &= \dfrac{\Delta V_2}{R} = \dfrac{15}{40} = 0{,}375\ \mathrm{A} && \textcolor{gray}{\text{pari a } 375\ \mathrm{mA}}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=1.4, subtitle={Stufa elettrica sulla rete domestica}, tags={prima legge di ohm, potenza}, difficulty=media]
+Una stufa elettrica ha potenza nominale $P = 1{,}8\ \mathrm{kW}$ ed è collegata alla rete a $\Delta V = 230\ \mathrm{V}$.
+\begin{enumerate}
+\item Calcola la corrente assorbita.
+\item Determina la resistenza equivalente della stufa.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $I \approx 7{,}83\ \mathrm{A}$
+    \item $R \approx 29{,}4\ \Omega$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Convertiamo $P = 1{,}8\ \mathrm{kW} = 1800\ \mathrm{W}$.
+\begin{enumerate}
+    \item Da $P = \Delta V\,I$:
+    \[\begin{aligned}
+    I &= \dfrac{P}{\Delta V} = \dfrac{1800}{230} \approx 7{,}83\ \mathrm{A}
+    \end{aligned}\]
+    \item Dalla prima legge di Ohm (o da $P = \Delta V^2 / R$):
+    \[\begin{aligned}
+    R &= \dfrac{\Delta V}{I} = \dfrac{230^2}{1800} = \dfrac{52\,900}{1800}\ \Omega \approx 29{,}4\ \Omega
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=1.5, subtitle={Corrente a gradini, carica ed energia in un resistore}, tags={prima legge di ohm, carica, energia}, difficulty=difficile]
+Un resistore ohmico da $R = 25\ \Omega$ è attraversato da una corrente $I_1 = 1{,}2\ \mathrm{A}$ per $\Delta t_1 = 10\ \mathrm{min}$, e successivamente da una corrente $I_2 = 2{,}4\ \mathrm{A}$ per $\Delta t_2 = 5{,}0\ \mathrm{min}$.
+\begin{enumerate}
+\item Calcola la tensione applicata nei due intervalli.
+\item Determina la carica totale transitata attraverso il resistore.
+\item Calcola l'energia totale dissipata.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $\Delta V_1 = 30\ \mathrm{V}$, $\Delta V_2 = 60\ \mathrm{V}$
+    \item $Q_{\mathrm{tot}} = 1440\ \mathrm{C}$
+    \item $E = 64{,}8\ \mathrm{kJ}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Convertiamo i tempi in secondi: $\Delta t_1 = 10\cdot 60 = 600\ \mathrm{s}$ e $\Delta t_2 = 5{,}0\cdot 60 = 300\ \mathrm{s}$.
+\begin{enumerate}
+    \item Tensioni:
+    \[\begin{aligned}
+    \Delta V_1 &= R\,I_1 = 25\cdot 1{,}2 = 30\ \mathrm{V}, \qquad
+    \Delta V_2 = R\,I_2 = 25\cdot 2{,}4 = 60\ \mathrm{V}
+    \end{aligned}\]
+    \item Carica totale $Q_{\mathrm{tot}} = I_1\Delta t_1 + I_2\Delta t_2$:
+    \[\begin{aligned}
+    Q_{\mathrm{tot}} &= 1{,}2\cdot 600 + 2{,}4\cdot 300 = 720 + 720 = 1440\ \mathrm{C}
+    \end{aligned}\]
+    \item Energia totale dissipata:
+    \[\begin{aligned}
+    E &= R\,I_1^2\,\Delta t_1 + R\,I_2^2\,\Delta t_2 = 25\cdot 1{,}44\cdot 600 + 25\cdot 5{,}76\cdot 300 = 21\,600 + 43\,200 = 64\,800\ \mathrm{J} = 64{,}8\ \mathrm{kJ}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%====================================================================================%
+% ARGOMENTO 5: II LEGGE DI OHM
+%====================================================================================%
+
+\begin{question}[ID=2.1, subtitle={Resistenza di un filo di rame}, tags={seconda legge di ohm, resistivita}, difficulty=facile]
+Un filo di rame (resistività $\rho = 1{,}7\times 10^{-8}\ \Omega\cdot\mathrm{m}$) ha lunghezza $l = 25\ \mathrm{m}$ e sezione trasversale di area $A = 1{,}5\ \mathrm{mm^2}$.
+\begin{enumerate}
+\item Calcola la resistenza elettrica del filo.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R \approx 0{,}283\ \Omega$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Convertiamo l'area in metri quadrati: $A = 1{,}5\ \mathrm{mm^2} = 1{,}5\times 10^{-6}\ \mathrm{m^2}$.
+\begin{enumerate}
+    \item Applichiamo la seconda legge di Ohm $R = \rho\,l/A$:
+    \[\begin{aligned}
+    R &= 1{,}7\times 10^{-8}\cdot\dfrac{25}{1{,}5\times 10^{-6}} = \dfrac{4{,}25\times 10^{-7}}{1{,}5\times 10^{-6}}\ \Omega \approx 0{,}283\ \Omega
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.2, subtitle={Sezione di un filo di alluminio}, tags={seconda legge di ohm, resistivita}, difficulty=facile]
+Un filo di alluminio ($\rho = 2{,}8\times 10^{-8}\ \Omega\cdot\mathrm{m}$) lungo $l = 40\ \mathrm{m}$ presenta una resistenza $R = 1{,}4\ \Omega$.
+\begin{enumerate}
+\item Calcola l'area della sezione del filo in $\mathrm{m^2}$ e in $\mathrm{mm^2}$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $A = 8{,}0\times 10^{-7}\ \mathrm{m^2} = 0{,}80\ \mathrm{mm^2}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Invertiamo la formula $R = \rho\,l/A$ rispetto ad $A$.
+\begin{enumerate}
+    \item Calcolo dell'area:
+    \[\begin{aligned}
+    A &= \rho\,\dfrac{l}{R} = 2{,}8\times 10^{-8}\cdot\dfrac{40}{1{,}4} = \dfrac{1{,}12\times 10^{-6}}{1{,}4} = 8{,}0\times 10^{-7}\ \mathrm{m^2} = 0{,}80\ \mathrm{mm^2} && \textcolor{gray}{\text{1 mm}^2 = 10^{-6}\ \text{m}^2}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.3, subtitle={Resistività da diametro e resistenza}, tags={seconda legge di ohm, resistivita}, difficulty=media]
+Un filo cilindrico lungo $l = 12\ \mathrm{m}$ ha diametro $d = 0{,}80\ \mathrm{mm}$ e resistenza $R = 0{,}40\ \Omega$.
+\begin{enumerate}
+\item Calcola l'area della sezione circolare del filo.
+\item Determina la resistività del materiale.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $A \approx 5{,}03\times 10^{-7}\ \mathrm{m^2}$
+    \item $\rho \approx 1{,}68\times 10^{-8}\ \Omega\cdot\mathrm{m}$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Il raggio vale $r_{\mathrm{filo}} = d/2 = 0{,}40\ \mathrm{mm} = 4{,}0\times 10^{-4}\ \mathrm{m}$.
+\begin{enumerate}
+    \item Area del cerchio:
+    \[\begin{aligned}
+    A &= \pi\,r_{\mathrm{filo}}^2 = \pi\cdot (4{,}0\times 10^{-4})^2 = 1{,}6\pi\times 10^{-7}\ \mathrm{m^2} \approx 5{,}03\times 10^{-7}\ \mathrm{m^2}
+    \end{aligned}\]
+    \item Dalla seconda legge di Ohm ricaviamo $\rho$:
+    \[\begin{aligned}
+    \rho &= R\,\dfrac{A}{l} = 0{,}40\cdot\dfrac{1{,}6\pi\times 10^{-7}}{12} \approx 1{,}68\times 10^{-8}\ \Omega\cdot\mathrm{m}
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.4, subtitle={Allungamento per stiramento a volume costante}, tags={seconda legge di ohm, deformazione}, difficulty=media]
+Un filo conduttore di lunghezza $l_1 = 10\ \mathrm{m}$ e resistenza $R_1 = 6{,}0\ \Omega$ viene stirato uniformemente fino a raddoppiarne la lunghezza ($l_2 = 20\ \mathrm{m}$), mantenendo costante il volume del materiale.
+\begin{enumerate}
+\item Determina come varia la sezione del filo e calcola la nuova resistenza $R_2$.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R_2 = 24\ \Omega$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Poiché il volume $V = A\,l$ resta costante, se $l_2 = 2\,l_1$ allora la sezione si dimezza: $A_2 = A_1 / 2$.
+\begin{enumerate}
+    \item Confrontando $R_2$ e $R_1$ (con $\rho$ costante):
+    \[\begin{aligned}
+    R_2 &= \rho\,\dfrac{l_2}{A_2} = \rho\,\dfrac{2\,l_1}{A_1 / 2} = 4\,\rho\,\dfrac{l_1}{A_1} = 4\,R_1 = 4\cdot 6{,}0 = 24\ \Omega
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}
+
+%------------------------------------------------------------------------------------%
+
+\begin{question}[ID=2.5, subtitle={Confronto tra due fili e collegamento in parallelo}, tags={seconda legge di ohm, parallelo}, difficulty=difficile]
+Due fili di costantana ($\rho = 4{,}9\times 10^{-7}\ \Omega\cdot\mathrm{m}$) hanno sezione circolare: il filo A ha lunghezza $l_A = 5{,}0\ \mathrm{m}$ e raggio $r_A = 0{,}50\ \mathrm{mm}$; il filo B ha lunghezza $l_B = 15\ \mathrm{m}$ e raggio $r_B = 1{,}0\ \mathrm{mm}$.
+\begin{enumerate}
+\item Calcola le resistenze $R_A$ e $R_B$.
+\item Determina la resistenza equivalente se i due fili vengono collegati in parallelo.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+    \item $R_A \approx 3{,}12\ \Omega$, $R_B \approx 2{,}34\ \Omega$
+    \item $R_p \approx 1{,}34\ \Omega$
+\end{enumerate}
+\end{solution}
+\begin{explanation}
+Convertiamo i raggi in metri: $r_A = 5{,}0\times 10^{-4}\ \mathrm{m}$ e $r_B = 1{,}0\times 10^{-3}\ \mathrm{m}$.
+\begin{enumerate}
+    \item Resistenza di ciascun filo:
+    \[\begin{aligned}
+    R_A &= \rho\,\dfrac{l_A}{\pi\,r_A^2} = 4{,}9\times 10^{-7}\cdot\dfrac{5{,}0}{\pi\cdot (5{,}0\times 10^{-4})^2} = \dfrac{9{,}8}{\pi}\ \Omega \approx 3{,}12\ \Omega \\
+    R_B &= \rho\,\dfrac{l_B}{\pi\,r_B^2} = 4{,}9\times 10^{-7}\cdot\dfrac{15}{\pi\cdot (1{,}0\times 10^{-3})^2} = \dfrac{7{,}35}{\pi}\ \Omega \approx 2{,}34\ \Omega
+    \end{aligned}\]
+    \item Collegamento in parallelo:
+    \[\begin{aligned}
+    R_p &= \dfrac{R_A R_B}{R_A + R_B} = \dfrac{(9{,}8/\pi)(7{,}35/\pi)}{17{,}15/\pi} = \dfrac{72{,}03}{17{,}15\,\pi}\ \Omega \approx 1{,}34\ \Omega
+    \end{aligned}\]
+\end{enumerate}
+\end{explanation}
+\end{question}

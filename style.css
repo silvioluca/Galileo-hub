@@ -656,6 +656,33 @@ header {
   border-top: none;
 }
 
+/* ── Modale di conferma e di avviso ─────────────────────────────── */
+.gh-dialog {
+  margin: auto; padding: 0; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  border: 1px solid var(--border-hover); border-radius: 18px; overflow: auto;
+  background: var(--bg2); color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+.gh-dialog::backdrop { background: rgba(0,0,0,0.55); backdrop-filter: blur(4px); }
+.gh-dialog-box { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.gh-dialog-title { font-size: 17px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.gh-dialog-text { font-size: 14px; line-height: 1.55; color: var(--text-secondary); overflow-wrap: anywhere; }
+:root:not([data-theme="light"]) .gh-dialog-text { color: #b4b4b4; }
+.gh-dialog-list {
+  max-height: 180px; overflow-y: auto; list-style: none;
+  padding: 10px 12px; border-radius: 10px; background: var(--bg3);
+  font-family: 'Space Mono', monospace; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere;
+}
+.gh-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.gh-dialog-actions button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.btn-danger {
+  padding: 9px 16px; border-radius: 10px; border: none;
+  background: #d42f2f; color: #fff;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.btn-danger:hover { background: #bd2626; }
+
 /* ── Modifica dell'esercizio (matita nella finestra) ───────────────── */
 .modal-edit.active { color: var(--accent-blue); border-color: rgba(91,155,255,0.4); background: rgba(91,155,255,0.12); }
 .ex-edited-chip {
@@ -1413,8 +1440,12 @@ body.lx-open { overflow: hidden; }
 }
 .lx-nav-item .lx-nav-ren:hover { color: var(--accent-blue); border-color: rgba(91,155,255,0.3); background: rgba(91,155,255,0.08); }
 .lx-nav-item .lx-nav-del:hover { color: var(--accent-red); border-color: rgba(255,59,59,0.3); background: rgba(255,59,59,0.08); }
-.lx-nav-item { padding-right: 56px; }
-.lx-nav-item.is-renaming { padding-right: 8px; }
+.lx-nav-item .lx-nav-dup:hover { color: var(--accent-green); border-color: rgba(46,204,113,0.3); background: rgba(46,204,113,0.08); }
+.lx-nav-item .lx-nav-act:disabled { opacity: 0.4; cursor: default; }
+/* lo spazio per le tre azioni serve solo quando si vedono: altrimenti il nome usa tutta la riga */
+.lx-nav-item { padding-right: 12px; transition: background var(--transition), border-color var(--transition); }
+.lx-nav-item:hover, .lx-nav-item.is-active, .lx-nav-item:focus-within { padding-right: 80px; }
+.lx-nav-item.is-renaming, .lx-nav-item.is-renaming:hover { padding-right: 8px; }
 .lx-nav-item.is-renaming .lx-nav-item-actions { display: none; }
 .lx-nav-rename {
   width: 100%; padding: 4px 7px; border-radius: 7px; outline: none;
