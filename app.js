@@ -2471,20 +2471,27 @@ async function lxSyncAssets(id, toSave, toRemove) {
 }
 
 async function lxLoadAssets(id) {
-  if (fb.state !== 'ready') return;
-  const { collection, query, where, getDocs } = fb.mods;
   try {
+    if (fb.state !== 'ready') return;
+    const { collection, query, where, getDocs } = fb.mods;
     const snap = await getDocs(query(collection(fb.db, FB_COLLECTION, id, 'file'), where('owner', '==', fb.user.uid)));
     if (lx.currentId !== id) return;   // nel frattempo è stata aperta un'altra verifica
-    lx.assets = snap.docs.map(d => {
+    const loaded = snap.docs.map(d => {
       const x = d.data();
       return { name: x.name, type: x.type, bytes: base64ToBytes(x.data), dirty: false, saved: true };
     });
-    lx.imagesKey = null;
-    lxRefreshImages();
+    // immagini importate mentre si leggeva il database: restano, e prevalgono su quelle salvate
+    const added = lx.assets.filter(a => a.dirty);
+    lx.assets = [...loaded.filter(a => !added.some(b => b.name === a.name)), ...added];
   } catch (e) {
     if (e && e.code === 'permission-denied') {
       lxStatus('Per leggere le immagini importate aggiorna le regole di Firestore con il nuovo file firestore.rules.', 'warn');
+    }
+  } finally {
+    if (lx.assetsLoading === id) {
+      lx.assetsLoading = null;
+      lx.imagesKey = null;
+      lxRefreshImages();
     }
   }
 }
@@ -2556,7 +2563,19 @@ const LX_IMG_EXT = /\.(png|jpe?g|gif|webp)$/i;
 
 // Importa file nel progetto: .tex e simili diventano file del progetto, le immagini vanno
 // in images/, uno .zip viene aperto. Senza verifica aperta, i file formano una verifica nuova.
+// Durante l'importazione i file di testo entrano prima delle immagini: l'elenco delle
+// immagini si aggiorna solo alla fine, quando ci sono tutte
 async function lxImportFiles(list) {
+  lx.importing = true;
+  try {
+    await lxImportFilesNow(list);
+  } finally {
+    lx.importing = false;
+    lxRefreshImages();
+  }
+}
+
+async function lxImportFilesNow(list) {
   const items = [];
   try {
     for (const f of list) {
@@ -3469,6 +3488,7 @@ function lxOnChange(i) {
 // Carica un insieme di file nell'editor (verifica generata o salvata)
 function lxSetFiles(files, meta, id = null, assets = []) {
   lx.pristine = null;
+  if (!id || id !== lx.assetsLoading) lx.assetsLoading = null;
   lx.files = files.map(f => ({ name: f.name, content: f.content }));
   lx.edited = lx.files.map(() => false);
   lx.meta = { ...meta };
@@ -3536,10 +3556,11 @@ async function lxOpenDoc(id) {
   if (!d) { lxStatus('Questo file non è più nel database.', 'warn'); return; }
   if (lx.currentId && lx.dirty) lxSave(true);   // il contenuto viene letto subito, prima di cambiare verifica
   const { files, id: _id, created, updated, owner, ...meta } = d;
+  lx.assetsLoading = d.id;   // finché le immagini importate non arrivano, non si cercano nel sito
   lxSetFiles(files, meta, d.id);
   lxResetPdf();
   lxStatus(`Aperta «${d.name || d.title || 'Senza titolo'}» (salvata il ${new Date(d.updated || d.created).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}).`);
-  lxLoadAssets(d.id);   // immagini importate, salvate a parte
+  lx.assetsReady = lxLoadAssets(d.id);   // immagini importate, salvate a parte
   if (lxMobile()) lxSetNav(false, false);
 }
 
@@ -3677,6 +3698,9 @@ function lxCloseNavOnMobile() { if (lxMobile()) lxSetNav(false, false); }
 // Elenco delle immagini usate: si aggiorna quando cambiano gli \includegraphics nel codice
 async function lxRefreshImages() {
   if (!lxHasDoc()) { lx.images = []; lxRenderTabs(); return; }
+  // immagini importate non ancora pronte (lettura dal database o importazione in corso):
+  // cercarle ora nel sito darebbe solo richieste inutili (404); l'elenco si aggiorna dopo
+  if (lx.importing || (lx.assetsLoading && lx.assetsLoading === lx.currentId)) return;
   const refs = texImageRefs(lxCurrentFiles());
   const key = refs.join('\n') + '|' + lx.assets.map(a => a.name + ':' + a.bytes.length).join('\n');
   if (key === lx.imagesKey) return;
@@ -3830,9 +3854,17 @@ function safeFileName(s) {
     .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'verifica';
 }
 
+// Le immagini importate del file appena aperto arrivano dal database un attimo dopo il codice
+async function lxWaitAssets() {
+  if (lx.assetsLoading && lx.assetsLoading === lx.currentId && lx.assetsReady) await lx.assetsReady;
+}
+
 async function lxDownload() {
   if (!lxHasDoc()) return;
   lxStatus('Preparazione dello .zip con le figure…');
+  const id = lx.currentId;
+  await lxWaitAssets();
+  if (lx.currentId !== id) return;
   const r = await downloadZipWithImages(lxCurrentFiles(), safeFileName(lx.meta && (lx.meta.name || lx.meta.title)) + '.zip',
     lxResolveImage, lxAssetImages());
   if (r.missing.length) lxStatus(`Archivio .zip scaricato, ma mancano figure non trovate nel sito: ${r.missing.join(', ')}.`, 'warn');
@@ -3869,6 +3901,7 @@ async function lxCompile() {
   let prepared;
   try {
     if (texImageRefs(lxCurrentFiles()).length) lxStatus('Preparazione delle figure…');
+    await lxWaitAssets();
     prepared = await filesForOnlineCompile(lxCurrentFiles(), lxResolveImage);
   } catch (e) {
     prepared = { files: lxCurrentFiles(), images: 0, missing: [] };
