@@ -25,7 +25,7 @@
       </svg>
       Crea verifica
     </button>
-    <button class="btn-editor" id="btn-editor" title="Apri l'editor LaTeX con le verifiche salvate">
+    <button class="btn-editor" id="btn-editor" title="Apri l'editor LaTeX con i file salvati">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
       <span>Editor LaTeX</span>
     </button>
@@ -414,7 +414,7 @@
       <span class="lx-back-label" id="lx-back-label">Torna alla verifica</span>
     </button>
     <div class="lx-title">
-      <button class="btn-icon lx-nav-toggle active" id="lx-nav-toggle" title="Mostra/nascondi le verifiche salvate" aria-label="Verifiche salvate">
+      <button class="btn-icon lx-nav-toggle active" id="lx-nav-toggle" title="Mostra/nascondi i file salvati" aria-label="File salvati">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
       </button>
       <h2>Editor LaTeX</h2>
@@ -439,8 +439,8 @@
   </div>
 
   <div class="lx-workspace">
-  <!-- Barra laterale: verifiche salvate, divise per argomento -->
-  <aside class="lx-nav" id="lx-nav" aria-label="File del progetto e verifiche salvate">
+  <!-- Barra laterale: file del progetto aperto e file salvati, divisi in categorie -->
+  <aside class="lx-nav" id="lx-nav" aria-label="File del progetto e file salvati">
     <!-- parte alta: file della verifica aperta -->
     <section class="lx-nav-files">
       <div class="lx-nav-head">
@@ -454,15 +454,22 @@
       <div class="lx-files" id="lx-tabs" role="tablist" aria-label="File del progetto"></div>
       <div class="lx-drop-hint">Rilascia qui i file da importare</div>
     </section>
-    <!-- parte bassa: verifiche salvate nel database -->
+    <!-- parte bassa: file salvati nel database -->
     <section class="lx-nav-saved">
     <div class="lx-nav-head">
-      <span>Verifiche salvate</span>
-      <span class="topic-count" id="lx-nav-count">0</span>
+      <span>File salvati <span class="topic-count" id="lx-nav-count">0</span></span>
+      <span class="lx-nav-head-actions" id="lx-nav-head-actions">
+        <button class="lx-nav-link lx-import-btn" id="lx-new-folder" title="Nuova categoria" aria-label="Nuova categoria">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg>
+        </button>
+        <button class="lx-nav-link lx-import-btn" id="lx-new-file" title="Nuovo file" aria-label="Nuovo file">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg>
+        </button>
+      </span>
     </div>
     <div class="lx-nav-search">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="lx-nav-search" placeholder="Cerca verifica…" autocomplete="off"/>
+      <input type="text" id="lx-nav-search" placeholder="Cerca file…" autocomplete="off"/>
     </div>
     <div class="lx-nav-list" id="lx-nav-list"></div>
     <div class="lx-nav-foot" id="lx-nav-foot"></div>
@@ -476,8 +483,8 @@
       <div class="lx-code" id="lx-code">
         <div class="lx-code-empty" id="lx-code-empty">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          <h3>Nessuna verifica aperta</h3>
-          <p>Scegli una verifica salvata nella barra a sinistra, oppure seleziona gli esercizi con <b>Crea verifica</b> e premi <b>Editor LaTeX</b>.</p>
+          <h3>Nessun file aperto</h3>
+          <p>Scegli un file salvato nella barra a sinistra, oppure seleziona gli esercizi con <b>Crea verifica</b> e premi <b>Editor LaTeX</b>.</p>
         </div>
         <div class="lx-img-view hidden" id="lx-img-view"></div>
       </div>

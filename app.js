@@ -71,7 +71,8 @@ function cleanTikzLabel(s) {
 }
 
 function escHtml(s) {
-  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');   // sicuro anche dentro gli attributi
 }
 
 function tikzToSvg(inner) {
@@ -1498,13 +1499,16 @@ function texEscapeText(s) {
 
 // Prepara i pezzi della verifica: classe del documento, preambolo, corpo e griglia.
 // Vengono poi assemblati in un unico .tex (Overleaf) oppure in più file (download .zip).
-function buildVerificaParts() {
+// blank = file nuovo dell'editor: impostazioni del pannello, ma titolo generico e nessun esercizio
+function buildVerificaParts(blank = false) {
   const opt      = readVerificaOptions();
-  const title    = texEscapeText(document.getElementById('vf-title').value.trim() || 'Verifica');
-  const subtitle = texEscapeText(document.getElementById('vf-subtitle').value.trim());
-  const classe   = texEscapeText(document.getElementById('vf-classe').value.trim());
+  if (blank) opt.grid = false;
+  const field    = id => blank ? '' : document.getElementById(id).value.trim();
+  const title    = texEscapeText(field('vf-title') || 'Verifica');
+  const subtitle = texEscapeText(field('vf-subtitle'));
+  const classe   = texEscapeText(field('vf-classe'));
   const tipo     = opt.tipo;
-  const ids      = [...state.selected];
+  const ids      = blank ? [] : [...state.selected];
   const chosen   = ids.map(id => EXERCISES.find(e => e.id === id)).filter(Boolean);
 
   // Il documentclass accetta solo 10/11/12pt: per corpi maggiori si scala con extsizes
@@ -1535,7 +1539,7 @@ function buildVerificaParts() {
       return `{\\color{gray}%\n${label}\n${showBody ? txt : ''}${sol}\n}`;
     }
     return `${label}\n${showBody ? greyTex(txt, ex.id, tipo) : ''}${sol}`;
-  }).join(`\n\n%---------------------------------------------%\n\n`);
+  }).join(`\n\n%---------------------------------------------%\n\n`) || (blank ? '\\esercizio\nScrivi qui il testo del primo esercizio.' : '');
 
   const preamble = `% ── Tipologia della prova ─────────────────────────────────────────
 % Scrivi PDP o PEI per la prova personalizzata: testo in Helvetica e, sotto
@@ -1626,8 +1630,8 @@ ${p.docBody}${p.grid ? '\n\n' + p.grid + '\n' : ''}
 
 // Più file: il principale include preambolo.tex e (se richiesta) griglia.tex con \input.
 // Il \documentclass resta nel file principale, così editor e Overleaf lo riconoscono come radice.
-function buildVerificaFiles(mainName = 'main.tex') {
-  const p = buildVerificaParts();
+function buildVerificaFiles(mainName = 'main.tex', blank = false) {
+  const p = buildVerificaParts(blank);
   const files = [{
     name: mainName,
     content: `${p.docClass}
@@ -2161,7 +2165,8 @@ const FB_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const FB_COLLECTION = 'verifiche';
 const LX_LEGACY_KEY = 'gh-lx-verifiche'; // vecchio archivio nel browser: solo per l'importazione
 const LX_NAV_KEY = 'gh-lx-nav';          // barra laterale aperta/chiusa
-const LX_OTHER = 'Altre verifiche';      // gruppo per le verifiche senza argomento
+const LX_OTHER = 'Senza categoria';      // gruppo dei file salvati senza categoria
+const LX_FOLDERS_KIND = 'categorie';     // documento con l'ordine delle categorie (anche vuote)
 const lxEl = document.getElementById('lx-editor');
 const lx = {
   files: [],          // [{ name, content }]: il primo è il file principale (main.tex)
@@ -2183,7 +2188,9 @@ const lx = {
   assets: [],         // immagini importate nella verifica: { name: 'images/x.png', bytes, type, dirty, saved }
   removedAssets: new Set(),  // immagini importate tolte, da eliminare anche dal database
   navFilter: '',
-  collapsed: new Set(),   // argomenti chiusi nella barra laterale
+  collapsed: new Set(),   // categorie chiuse nella barra laterale
+  folderList: [],         // ordine delle categorie salvato nel database
+  dragging: null,         // trascinamento in corso: { type: 'doc', id } o { type: 'folder', key }
 };
 
 function lxIsOpen() { return !lxEl.classList.contains('hidden'); }
@@ -2279,6 +2286,7 @@ function fbOnUser(user) {
   if (fb.unsub) { fb.unsub(); fb.unsub = null; }
   if (fb.unsubEx) { fb.unsubEx(); fb.unsubEx = null; }
   lx.remote = [];
+  lx.folderList = [];
   if (!user) { fb.state = 'signedout'; exApplyOverrides([]); lxRefreshView(); return; }
   fb.state = 'loading';
   lxRefreshView();
@@ -2289,7 +2297,10 @@ function fbOnUser(user) {
     () => { /* regole non aggiornate: esercizi originali */ });
   const q = query(collection(fb.db, FB_COLLECTION), where('owner', '==', user.uid));
   fb.unsub = onSnapshot(q, snap => {
-    lx.remote = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    const all = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    const folders = all.find(d => d.kind === LX_FOLDERS_KIND);
+    lx.folderList = folders && Array.isArray(folders.list) ? folders.list.filter(k => typeof k === 'string') : [];
+    lx.remote = all.filter(d => d.kind !== LX_FOLDERS_KIND);
     fb.state = 'ready';
     lxRefreshView();
   }, err => {
@@ -2680,7 +2691,7 @@ function lxRenderSaveState() {
   const b = document.getElementById('lx-modified');
   if (!lxHasDoc()) { b.classList.add('hidden'); return; }
   let txt, ok = false, tip;
-  if (!lx.currentId) { txt = 'non salvata'; tip = 'Premi Salva per aggiungerla alle verifiche salvate nel database'; }
+  if (!lx.currentId) { txt = 'non salvata'; tip = 'Premi Salva per aggiungerla ai file salvati nel database'; }
   else if (lx.savingId === lx.currentId || (lx.dirty && fb.state === 'ready')) { txt = 'salvataggio…'; tip = 'Le modifiche vengono salvate automaticamente nel database'; }
   else if (lx.dirty) { txt = 'non salvata'; tip = fbSaveBlocker() || 'Modifiche non ancora salvate'; }
   else { txt = 'salvata'; ok = true; tip = 'Tutte le modifiche sono salvate nel database'; }
@@ -2689,7 +2700,7 @@ function lxRenderSaveState() {
   b.className = 'lx-badge' + (ok ? ' ok' : '');
 }
 
-// ── Barra laterale: verifiche salvate divise per argomento ─────────
+// ── Barra laterale: file salvati divisi in categorie ───────────────
 const LX_CHEVRON = '<svg class="cat-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 const LX_TRASH = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
@@ -2715,29 +2726,31 @@ function lxNavNotice(html, actions = '') {
 }
 
 function lxRenderNav() {
-  if (lx.renaming) return;   // rinomina in corso: si aggiorna quando è finita
+  // rinomina o trascinamento in corso: si aggiorna quando è finito
+  if (lx.renaming || lx.dragging) return;
   const list = document.getElementById('lx-nav-list');
   lxRenderNavFoot();
   const count = document.getElementById('lx-nav-count');
   count.textContent = fb.state === 'ready' ? lx.remote.length : '–';
   const searchBox = document.getElementById('lx-nav-search').parentElement;
   searchBox.classList.toggle('hidden', fb.state !== 'ready');
+  document.getElementById('lx-nav-head-actions').classList.toggle('hidden', fb.state !== 'ready');
 
   if (fb.state !== 'ready') {
     let html;
     switch (fb.state) {
       case 'unconfigured':
-        html = lxNavNotice('<b>Database non collegato.</b><br>Per salvare le verifiche compila il file <code>firebase-config.js</code> con i dati del tuo progetto Firebase.');
+        html = lxNavNotice('<b>Database non collegato.</b><br>Per salvare i file compila il file <code>firebase-config.js</code> con i dati del tuo progetto Firebase.');
         break;
       case 'file':
         html = lxNavNotice('<b>Apri il sito da un indirizzo web.</b><br>L\'accesso al database non funziona aprendo <code>index.html</code> come file: usa GitHub Pages oppure un server locale (<code>http://localhost</code>).');
         break;
       case 'signedout':
-        html = lxNavNotice('Le verifiche salvate sono nel database, accessibile solo con il tuo account.',
+        html = lxNavNotice('I file salvati sono nel database, accessibile solo con il tuo account.',
           `<button class="lx-google-btn" id="lx-signin">${LX_GOOGLE}<span>Accedi con Google</span></button>`);
         break;
       case 'denied':
-        html = lxNavNotice(`<b>Account non autorizzato.</b><br>${escHtml(fb.user && fb.user.email || 'Questo account')} non può leggere le verifiche: controlla l'indirizzo nelle regole di Firestore oppure accedi con un altro account.`);
+        html = lxNavNotice(`<b>Account non autorizzato.</b><br>${escHtml(fb.user && fb.user.email || 'Questo account')} non può leggere i file salvati: controlla l'indirizzo nelle regole di Firestore oppure accedi con un altro account.`);
         break;
       case 'error':
         html = lxNavNotice(`<b>Database non raggiungibile.</b><br>${escHtml(fb.error)}`,
@@ -2756,68 +2769,66 @@ function lxRenderNav() {
 
   const legacy = lxLegacyDocs().length;
   const importBanner = legacy
-    ? lxNavNotice(`${legacy === 1 ? 'C\'è 1 verifica salvata' : `Ci sono ${legacy} verifiche salvate`} solo in questo browser.`,
+    ? lxNavNotice(`${legacy === 1 ? 'C\'è 1 file salvato' : `Ci sono ${legacy} file salvati`} solo in questo browser.`,
         '<button class="lx-nav-link" id="lx-import">Importa nel database</button>')
     : '';
   const all = lx.remote;
-  if (!all.length) {
-    list.innerHTML = importBanner + '<div class="lx-nav-empty">Nessuna verifica salvata.<br>Premi <b>Salva</b> nell\'editor: le verifiche compaiono qui, divise per argomento.</div>';
+  const order = lxFolderOrder();
+  if (!all.length && !order.length) {
+    list.innerHTML = importBanner + '<div class="lx-nav-empty">Nessun file salvato.<br>Premi <b>Salva</b> nell\'editor, oppure <b>+</b> qui sopra per creare un file o una categoria.</div>';
     lxBindImport();
     return;
   }
   const q = lx.navFilter.trim().toLowerCase();
   const docs = q
-    ? all.filter(d => [d.name, d.title, d.subtitle, d.classe, d.topic, d.tipo].join(' ').toLowerCase().includes(q))
+    ? all.filter(d => [d.name, d.title, d.subtitle, d.classe, d.topic, d.tipo, lxFolderOf(d)].join(' ').toLowerCase().includes(q))
     : all;
-  if (!docs.length) { list.innerHTML = '<div class="lx-nav-empty">Nessuna verifica corrisponde alla ricerca.</div>'; return; }
+  if (q && !docs.length) { list.innerHTML = '<div class="lx-nav-empty">Nessun file corrisponde alla ricerca.</div>'; return; }
 
-  const groups = new Map();
+  // categorie nell'ordine scelto (anche quelle vuote), poi i file senza categoria
+  const groups = new Map(order.map(k => [k, []]));
   for (const d of docs) {
-    const k = d.topic || LX_OTHER;
+    const k = lxFolderOf(d);
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(d);
   }
-  const keys = [...groups.keys()].sort((a, b) =>
-    a === LX_OTHER ? 1 : b === LX_OTHER ? -1 : a.localeCompare(b, 'it'));
+  if (groups.has('')) { const g = groups.get(''); groups.delete(''); groups.set('', g); }
+  const keys = [...groups.keys()].filter(k => !q || groups.get(k).length);
 
   list.innerHTML = importBanner + keys.map(k => {
     const items = groups.get(k).sort((a, b) => (b.updated || 0) - (a.updated || 0));
     const closed = lx.collapsed.has(k) && !q;
-    const subj = items[0].subject || '';
-    return `<div class="lx-nav-group${closed ? ' is-closed' : ''}">
-      <button class="lx-nav-group-head" data-group="${escHtml(k)}" aria-expanded="${!closed}">
-        ${LX_CHEVRON}<span class="lx-nav-dot ${escHtml(subj)}"></span>
-        <span class="lx-nav-group-name" title="${escHtml(items[0].category ? items[0].category + ' · ' + k : k)}">${escHtml(k)}</span>
-        <span class="topic-count">${items.length}</span>
-      </button>
-      <div class="lx-nav-items">${items.map(d => {
-        const meta = [
-          d.subtitle,
-          d.classe ? 'Classe ' + d.classe : '',
-          d.tipo && d.tipo !== 'Normodotazione' ? d.tipo : '',
-          new Date(d.updated || d.created).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: '2-digit' }),
-        ].filter(Boolean).join(' · ');
-        // il nome nell'elenco (se rinominata) è indipendente dal titolo stampato nella verifica
-        const shown = d.name || d.title || 'Senza titolo';
-        const tip = d.name && d.title && d.name !== d.title ? `${d.name} — titolo nella verifica: ${d.title}` : shown;
-        return `<div class="lx-nav-item${d.id === lx.currentId ? ' is-active' : ''}" data-id="${d.id}" role="button" tabindex="0">
-          <div class="lx-nav-item-title" title="${escHtml(tip)}">${escHtml(shown)}</div>
-          <div class="lx-nav-item-meta">${escHtml(meta)}</div>
-          <div class="lx-nav-item-actions">
-            <button class="lx-nav-act lx-nav-ren" data-ren="${d.id}" title="Rinomina (anche con doppio clic sul nome)" aria-label="Rinomina">${LX_PENCIL}</button>
-            <button class="lx-nav-act lx-nav-dup" data-dup="${d.id}" title="Duplica la verifica" aria-label="Duplica"${lx.duplicating.has(d.id) ? ' disabled' : ''}>${LX_COPY}</button>
-            <button class="lx-nav-act lx-nav-del" data-del="${d.id}" title="Elimina la verifica" aria-label="Elimina">${LX_TRASH}</button>
-          </div>
-        </div>`;
-      }).join('')}</div>
+    const subj = items.length ? items[0].subject || '' : '';
+    const label = k || LX_OTHER;
+    return `<div class="lx-nav-group${closed ? ' is-closed' : ''}" data-group="${escHtml(k)}">
+      <div class="lx-nav-group-bar"${k ? ' draggable="true"' : ''}>
+        <button class="lx-nav-group-head" aria-expanded="${!closed}">
+          ${LX_CHEVRON}<span class="lx-nav-dot ${escHtml(subj)}"></span>
+          <span class="lx-nav-group-name" title="${escHtml(label)}">${escHtml(label)}</span>
+          <span class="topic-count">${items.length}</span>
+        </button>
+        <button class="lx-nav-group-more" title="${k ? 'Azioni sulla categoria (puoi anche trascinarla)' : 'Azioni'}" aria-label="Azioni su ${escHtml(label)}" aria-haspopup="menu" aria-expanded="false">${LX_DOTS}</button>
+      </div>
+      <div class="lx-nav-items">${items.length ? items.map(lxNavItemHtml).join('')
+        : '<div class="lx-nav-group-empty">Categoria vuota: trascina qui un file oppure usa <b>Sposta</b> sul file.</div>'}</div>
     </div>`;
   }).join('');
 
-  list.querySelectorAll('.lx-nav-group-head').forEach(h => h.addEventListener('click', () => {
-    const k = h.dataset.group;
-    if (lx.collapsed.has(k)) lx.collapsed.delete(k); else lx.collapsed.add(k);
-    lxRenderNav();
-  }));
+  list.querySelectorAll('.lx-nav-group').forEach(g => {
+    const k = g.dataset.group;
+    g.querySelector('.lx-nav-group-head').addEventListener('click', () => {
+      if (lx.collapsed.has(k)) lx.collapsed.delete(k); else lx.collapsed.add(k);
+      lxRenderNav();
+    });
+    g.querySelector('.lx-nav-group-more').addEventListener('click', e => {
+      e.stopPropagation();
+      lxFolderMenu(e.currentTarget, k);
+    });
+    if (k) g.querySelector('.lx-nav-group-name').addEventListener('dblclick', e => {
+      e.stopPropagation();
+      lxStartFolderRename(k);
+    });
+  });
   list.querySelectorAll('.lx-nav-item').forEach(it => {
     it.addEventListener('click', () => lxOpenDoc(it.dataset.id));
     // solo se Invio è premuto sulla voce: sui pulsanti interni deve agire soltanto il pulsante
@@ -2826,7 +2837,25 @@ function lxRenderNav() {
       e.preventDefault();
       lxOpenDoc(it.dataset.id);
     });
+    it.addEventListener('dragstart', e => {
+      lx.dragging = { type: 'doc', id: it.dataset.id };
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData(LX_DRAG_TYPE, it.dataset.id);   // niente testo: non deve finire nel codice
+      it.classList.add('is-dragging');
+      lxCloseMenu();
+    });
   });
+  list.querySelectorAll('.lx-nav-group-bar[draggable]').forEach(bar => bar.addEventListener('dragstart', e => {
+    lx.dragging = { type: 'folder', key: bar.parentElement.dataset.group };
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData(LX_DRAG_TYPE, 'categoria');
+    bar.parentElement.classList.add('is-dragging');
+    lxCloseMenu();
+  }));
+  list.querySelectorAll('.lx-nav-mv').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    lxMoveMenu(b, b.dataset.mv);
+  }));
   list.querySelectorAll('.lx-nav-dup').forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
     lxDuplicateDoc(b.dataset.dup);
@@ -2846,6 +2875,434 @@ function lxRenderNav() {
   lxBindImport();
 }
 
+function lxDocName(d) { return d.name || d.title || 'Senza titolo'; }
+
+// Una voce dell'elenco dei file salvati
+function lxNavItemHtml(d) {
+  const meta = [
+    d.subtitle,
+    d.classe ? 'Classe ' + d.classe : '',
+    d.tipo && d.tipo !== 'Normodotazione' ? d.tipo : '',
+    new Date(d.updated || d.created).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: '2-digit' }),
+  ].filter(Boolean).join(' · ');
+  // il nome nell'elenco (se rinominato) è indipendente dal titolo stampato nella verifica
+  const shown = lxDocName(d);
+  const tip = d.name && d.title && d.name !== d.title ? `${d.name} — titolo nella verifica: ${d.title}` : shown;
+  return `<div class="lx-nav-item${d.id === lx.currentId ? ' is-active' : ''}" data-id="${d.id}" role="button" tabindex="0" draggable="true">
+    <div class="lx-nav-item-title" title="${escHtml(tip)}">${escHtml(shown)}</div>
+    <div class="lx-nav-item-meta">${escHtml(meta)}</div>
+    <div class="lx-nav-item-actions">
+      <button class="lx-nav-act lx-nav-ren" data-ren="${d.id}" title="Rinomina (anche con doppio clic sul nome)" aria-label="Rinomina">${LX_PENCIL}</button>
+      <button class="lx-nav-act lx-nav-mv" data-mv="${d.id}" title="Sposta in un'altra categoria (puoi anche trascinare il file)" aria-label="Sposta" aria-haspopup="menu" aria-expanded="false">${LX_MOVE}</button>
+      <button class="lx-nav-act lx-nav-dup" data-dup="${d.id}" title="Duplica il file" aria-label="Duplica"${lx.duplicating.has(d.id) ? ' disabled' : ''}>${LX_COPY}</button>
+      <button class="lx-nav-act lx-nav-del" data-del="${d.id}" title="Elimina il file" aria-label="Elimina">${LX_TRASH}</button>
+    </div>
+  </div>`;
+}
+
+const LX_DRAG_TYPE = 'application/x-galileo-nav';
+const LX_DOTS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
+const LX_FOLDER = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const LX_MOVE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6"/><path d="M13.5 10.5 16 13l-2.5 2.5"/></svg>';
+const LX_FOLDER_PLUS = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg>';
+const LX_FILE_PLUS = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg>';
+const LX_UP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+const LX_DOWN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+
+// ── Categorie dei file salvati ─────────────────────────────────────
+// Ogni file ha il campo «cartella» (stringa vuota = senza categoria); se manca, vale
+// l'argomento con cui la verifica è stata generata. L'ordine delle categorie, e quelle
+// ancora vuote, sono in un documento a parte nella stessa raccolta (kind: 'categorie'),
+// così le regole di Firestore restano quelle di prima.
+function lxFolderOf(d) { return typeof d.cartella === 'string' ? d.cartella : (d.topic || ''); }
+function lxFoldersRef() { return fb.mods.doc(fb.db, FB_COLLECTION, LX_FOLDERS_KIND + '_' + fb.user.uid); }
+
+// Categorie nell'ordine mostrato: prima quelle salvate, poi le altre usate dai file (in ordine alfabetico)
+function lxFolderOrder() {
+  const list = lx.folderList.filter((k, i, a) => k && a.indexOf(k) === i);
+  const extra = [...new Set(lx.remote.map(lxFolderOf))].filter(k => k && !list.includes(k))
+    .sort((a, b) => a.localeCompare(b, 'it'));
+  return [...list, ...extra];
+}
+
+function lxFolderNameError(name, except = null) {
+  if (!name) return 'Scrivi un nome per la categoria.';
+  if (name.length > 60) return 'Il nome della categoria è troppo lungo: al massimo 60 caratteri.';
+  const low = name.toLocaleLowerCase('it');
+  if (low === LX_OTHER.toLocaleLowerCase('it')) return `«${LX_OTHER}» raccoglie i file senza categoria: scegli un altro nome.`;
+  if (lxFolderOrder().some(k => k !== except && k.toLocaleLowerCase('it') === low)) return `Esiste già una categoria «${name}».`;
+  return null;
+}
+
+// Salva insieme l'ordine delle categorie (se list non è null) e la categoria dei file in moves
+// ([id, categoria]). L'elenco si aggiorna subito; se il database rifiuta, torna com'era.
+async function lxCommitFolders(list, moves, okMsg) {
+  if (fb.state !== 'ready') { lxStatus(fbSaveBlocker(), 'warn'); lxRenderNav(); return false; }
+  const { writeBatch, doc } = fb.mods;
+  const prevList = lx.folderList;
+  const changed = list && (list.length !== prevList.length || list.some((k, i) => k !== prevList[i]));
+  const batch = writeBatch(fb.db);
+  if (changed) {
+    lx.folderList = list;
+    batch.set(lxFoldersRef(), { owner: fb.user.uid, kind: LX_FOLDERS_KIND, list, updated: Date.now() });
+  }
+  const undo = [];
+  for (const [id, k] of moves) {
+    const d = lx.remote.find(x => x.id === id);
+    if (!d) continue;
+    undo.push([d, d.cartella]);
+    d.cartella = k;
+    if (id === lx.currentId && lx.meta) lx.meta.cartella = k;   // i salvataggi successivi la mantengono
+    batch.update(doc(fb.db, FB_COLLECTION, id), { cartella: k });
+  }
+  lxRenderNav();
+  if (!changed && !undo.length) return true;
+  try {
+    await batch.commit();
+    if (okMsg) lxStatus(okMsg, 'ok');
+    return true;
+  } catch (e) {
+    lx.folderList = prevList;
+    for (const [d, old] of undo) {
+      for (const o of d.id === lx.currentId && lx.meta ? [d, lx.meta] : [d]) {
+        if (old === undefined) delete o.cartella; else o.cartella = old;
+      }
+    }
+    lxRenderNav();
+    lxStatus('Modifica non salvata: ' + (e && e.message ? e.message : e), 'warn');
+    return false;
+  }
+}
+
+function lxMoveDoc(id, k) {
+  const d = lx.remote.find(x => x.id === id);
+  if (!d || lxFolderOf(d) === k) return;
+  lx.collapsed.delete(k);
+  // l'ordine attuale viene salvato: la categoria di partenza resta anche se si svuota
+  lxCommitFolders(lxFolderOrder(), [[id, k]], `«${lxDocName(d)}» spostato in «${k || LX_OTHER}».`);
+}
+
+function lxReorderFolder(k, to) {
+  const order = lxFolderOrder();
+  const i = order.indexOf(k);
+  if (i < 0) return;
+  order.splice(i, 1);
+  order.splice(Math.max(0, Math.min(to, order.length)), 0, k);
+  lxCommitFolders(order, [], null);
+}
+
+function lxRenameFolder(old, name) {
+  const err = lxFolderNameError(name, old);
+  if (err) { lxStatus(err, 'warn'); lxRenderNav(); return; }
+  const list = lxFolderOrder().map(k => k === old ? name : k);
+  const moves = lx.remote.filter(d => lxFolderOf(d) === old).map(d => [d.id, name]);
+  if (lx.collapsed.delete(old)) lx.collapsed.add(name);
+  lxCommitFolders(list, moves, `Categoria rinominata in «${name}».`);
+}
+
+// Eliminando una categoria i suoi file non si perdono: passano tra quelli senza categoria
+async function lxDeleteFolder(k) {
+  const n = lx.remote.filter(d => lxFolderOf(d) === k).length;
+  if (n && !(await askModal({
+    title: `Eliminare la categoria «${k}»?`,
+    text: `${n === 1 ? 'Il file che contiene passa' : `I ${n} file che contiene passano`} in «${LX_OTHER}». Nessun file viene eliminato.`,
+    ok: 'Elimina la categoria',
+  }))) return;
+  const moves = lx.remote.filter(d => lxFolderOf(d) === k).map(d => [d.id, '']);   // riletti dopo la risposta
+  if (moves.length) lx.collapsed.delete('');
+  lxCommitFolders(lxFolderOrder().filter(x => x !== k), moves, `Categoria «${k}» eliminata.`);
+}
+
+function lxClearSearch() {
+  lx.navFilter = '';
+  document.getElementById('lx-nav-search').value = '';
+}
+
+// Casella per scrivere il nome di una categoria: done(nome) con Invio o clic altrove, done(null) con Esc
+function lxNameInput(host, value, label, done) {
+  const input = document.createElement('input');
+  input.className = 'lx-nav-rename';
+  input.value = value;
+  input.maxLength = 60;
+  input.setAttribute('aria-label', label);
+  host.appendChild(input);
+  lx.renaming = 'categoria';   // finché si scrive, l'elenco non viene ridisegnato
+  input.focus();
+  input.select();
+  let finished = false;
+  const finish = save => {
+    if (finished) return;
+    finished = true;
+    lx.renaming = null;
+    done(save ? input.value.trim() : null);
+  };
+  input.addEventListener('keydown', e => {
+    e.stopPropagation();   // Esc annulla senza chiudere l'editor
+    if (e.key === 'Enter') finish(true);
+    if (e.key === 'Escape') finish(false);
+  });
+  input.addEventListener('blur', () => finish(true));
+  input.addEventListener('click', e => e.stopPropagation());
+}
+
+// Nuova categoria: la casella compare in fondo alle categorie. Con moveId ci finisce anche quel file.
+function lxStartNewFolder(moveId = null) {
+  if (fb.state !== 'ready' || lx.renaming) return;
+  lxClearSearch();
+  lxRenderNav();
+  const list = document.getElementById('lx-nav-list');
+  list.querySelectorAll(':scope > .lx-nav-empty').forEach(x => x.remove());
+  const g = document.createElement('div');
+  g.className = 'lx-nav-group is-new';
+  g.innerHTML = `<div class="lx-nav-group-bar"><div class="lx-nav-group-head is-editing">${LX_FOLDER}</div></div>`;
+  const tail = [...list.querySelectorAll('.lx-nav-group')].find(x => x.dataset.group === '');
+  list.insertBefore(g, tail || null);
+  g.scrollIntoView({ block: 'nearest' });
+  lxNameInput(g.querySelector('.is-editing'), '', 'Nome della nuova categoria', name => {
+    if (!name) { lxRenderNav(); return; }
+    const err = lxFolderNameError(name);
+    if (err) { lxStatus(err, 'warn'); lxRenderNav(); return; }
+    const d = moveId && lx.remote.find(x => x.id === moveId);
+    lx.collapsed.delete(name);
+    lxCommitFolders([...lxFolderOrder(), name], d ? [[d.id, name]] : [],
+      d ? `Creata la categoria «${name}» con «${lxDocName(d)}».` : `Creata la categoria «${name}».`);
+  });
+}
+
+function lxStartFolderRename(k) {
+  if (!k || fb.state !== 'ready' || lx.renaming) return;
+  const g = [...document.querySelectorAll('#lx-nav-list .lx-nav-group')].find(x => x.dataset.group === k);
+  if (!g) return;
+  lxCloseMenu();
+  const bar = g.querySelector('.lx-nav-group-bar');
+  bar.removeAttribute('draggable');   // altrimenti col mouse non si seleziona il testo
+  g.classList.add('is-renaming');
+  const box = document.createElement('div');
+  box.className = 'lx-nav-group-head is-editing';
+  box.innerHTML = LX_FOLDER;
+  bar.prepend(box);
+  lxNameInput(box, k, 'Nuovo nome della categoria', name => {
+    if (name && name !== k) lxRenameFolder(k, name); else lxRenderNav();
+  });
+}
+
+// File nuovo e vuoto (intestazione e preambolo come quelli generati), salvato subito
+async function lxNewFile(folder = '') {
+  if (fb.state !== 'ready') { lxStatus(fbSaveBlocker() || 'Il database non è pronto.', 'warn'); return; }
+  if (!(await lxConfirmLeave())) return;
+  if (fb.state !== 'ready') return;
+  if (lx.currentId && lx.dirty) lxSave(true);   // il file aperto viene letto subito, prima di cambiarlo
+  const { collection, doc, setDoc } = fb.mods;
+  const taken = new Set(lx.remote.map(lxDocName));
+  let name = 'Nuovo file';
+  for (let n = 2; taken.has(name); n++) name = `Nuovo file ${n}`;
+  const files = buildVerificaFiles('main.tex', true);
+  const meta = {
+    title: 'Verifica', subtitle: '', classe: '', tipo: currentTipo(), exCount: 0,
+    topic: '', category: '', subject: '', name, cartella: folder,
+  };
+  const ref = doc(collection(fb.db, FB_COLLECTION));
+  const now = Date.now();
+  const data = fbClean({ ...meta, owner: fb.user.uid, files, created: now, updated: now });
+  const write = setDoc(ref, data);
+  if (!lx.remote.some(x => x.id === ref.id)) lx.remote.push({ ...data, id: ref.id });
+  lxClearSearch();
+  lx.collapsed.delete(folder);
+  lxSetFiles(files, meta, ref.id);
+  lxResetPdf();
+  lxStatus(`Creato «${name}» in «${folder || LX_OTHER}»: scrivi il nome e premi Invio.`, 'ok');
+  lxStartRename(ref.id);
+  try {
+    await write;
+  } catch (e) {
+    lx.remote = lx.remote.filter(x => x.id !== ref.id);
+    if (lx.currentId === ref.id) { lx.currentId = null; lx.dirty = true; }
+    lxRefreshView();
+    lxStatus('File non creato nel database: ' + (e && e.message ? e.message : e), 'warn');
+  }
+}
+
+// Prima di lasciare un file mai salvato con modifiche: conferma
+async function lxConfirmLeave() {
+  if (!(lxHasDoc() && !lx.currentId && lxAnyEdited())) return true;
+  return askModal({
+    title: 'Lasciare il file senza salvarlo?',
+    text: 'Il file che stai modificando non è ancora salvato nel database: se continui, le modifiche vanno perse.',
+    ok: 'Continua senza salvare', cancel: 'Resta qui', danger: true,
+  });
+}
+
+// ── Menu a comparsa della barra laterale ───────────────────────────
+// items: { label, icon, action, disabled, note, danger } oppure { sep: true }
+let lxMenuEl = null, lxMenuAnchor = null;
+
+function lxCloseMenu(restoreFocus = false) {
+  if (!lxMenuEl) return;
+  lxMenuEl.remove();
+  lxMenuEl = null;
+  document.removeEventListener('pointerdown', lxMenuOutside, true);
+  window.removeEventListener('resize', lxCloseMenuNow);
+  document.getElementById('lx-nav-list').removeEventListener('scroll', lxCloseMenuNow);
+  const a = lxMenuAnchor;
+  lxMenuAnchor = null;
+  if (a) a.setAttribute('aria-expanded', 'false');
+  if (restoreFocus && a && a.isConnected) a.focus();
+}
+function lxCloseMenuNow() { lxCloseMenu(false); }
+function lxMenuOutside(e) {
+  if (lxMenuEl.contains(e.target) || (lxMenuAnchor && lxMenuAnchor.contains(e.target))) return;
+  lxCloseMenu(false);
+}
+
+function lxOpenMenu(anchor, title, items) {
+  const again = lxMenuAnchor === anchor;
+  lxCloseMenu(false);
+  if (again) return;   // secondo clic sullo stesso pulsante: chiude
+  const m = document.createElement('div');
+  m.className = 'lx-menu';
+  m.setAttribute('role', 'menu');
+  m.setAttribute('aria-label', title);
+  const head = document.createElement('div');
+  head.className = 'lx-menu-title';
+  head.textContent = title;
+  m.appendChild(head);
+  for (const it of items) {
+    if (it.sep) {
+      const s = document.createElement('div');
+      s.className = 'lx-menu-sep';
+      s.setAttribute('role', 'separator');
+      m.appendChild(s);
+      continue;
+    }
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lx-menu-item' + (it.danger ? ' danger' : '');
+    b.setAttribute('role', 'menuitem');
+    b.disabled = !!it.disabled;
+    b.innerHTML = it.icon || '';   // icone fisse del codice; i nomi vanno sotto come testo
+    const label = document.createElement('span');
+    label.className = 'lx-menu-label';
+    label.textContent = it.label;
+    b.appendChild(label);
+    if (it.note) {
+      const note = document.createElement('span');
+      note.className = 'lx-menu-note';
+      note.textContent = it.note;
+      b.appendChild(note);
+    }
+    b.addEventListener('click', () => { lxCloseMenu(false); it.action(); });
+    m.appendChild(b);
+  }
+  m.addEventListener('keydown', e => {
+    const btns = [...m.querySelectorAll('.lx-menu-item:not(:disabled)')];
+    const i = btns.indexOf(document.activeElement);
+    let next = null;
+    if (e.key === 'ArrowDown') next = btns[(i + 1) % btns.length];
+    else if (e.key === 'ArrowUp') next = btns[(i - 1 + btns.length) % btns.length];
+    else if (e.key === 'Home') next = btns[0];
+    else if (e.key === 'End') next = btns[btns.length - 1];
+    else if (e.key === 'Tab') { e.preventDefault(); lxCloseMenu(true); return; }
+    if (next) { e.preventDefault(); next.focus(); }
+  });
+  lxEl.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  const w = m.offsetWidth, h = m.offsetHeight;
+  const left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
+  let top = r.bottom + 4;
+  if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+  m.style.left = left + 'px';
+  m.style.top = top + 'px';
+  lxMenuEl = m;
+  lxMenuAnchor = anchor;
+  anchor.setAttribute('aria-expanded', 'true');
+  document.addEventListener('pointerdown', lxMenuOutside, true);
+  window.addEventListener('resize', lxCloseMenuNow);
+  document.getElementById('lx-nav-list').addEventListener('scroll', lxCloseMenuNow);
+  const first = m.querySelector('.lx-menu-item:not(:disabled)');
+  if (first) first.focus();
+}
+
+// Esc chiude solo il menu (prima del gestore che chiude l'editor)
+window.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !lxMenuEl) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  lxCloseMenu(true);
+}, true);
+
+function lxMoveMenu(anchor, id) {
+  const d = lx.remote.find(x => x.id === id);
+  if (!d) return;
+  const cur = lxFolderOf(d);
+  const items = [...lxFolderOrder(), ''].map(k => ({
+    label: k || LX_OTHER, icon: LX_FOLDER, disabled: k === cur, note: k === cur ? 'qui' : '',
+    action: () => lxMoveDoc(id, k),
+  }));
+  items.push({ sep: true }, { label: 'Nuova categoria…', icon: LX_FOLDER_PLUS, action: () => lxStartNewFolder(id) });
+  lxOpenMenu(anchor, `Sposta «${lxDocName(d)}» in`, items);
+}
+
+function lxFolderMenu(anchor, k) {
+  const order = lxFolderOrder();
+  const i = order.indexOf(k);
+  const items = [{ label: 'Nuovo file qui', icon: LX_FILE_PLUS, action: () => lxNewFile(k) }];
+  if (k) items.push(
+    { label: 'Rinomina', icon: LX_PENCIL, action: () => lxStartFolderRename(k) },
+    { label: 'Sposta su', icon: LX_UP, disabled: i <= 0, action: () => lxReorderFolder(k, i - 1) },
+    { label: 'Sposta giù', icon: LX_DOWN, disabled: i < 0 || i >= order.length - 1, action: () => lxReorderFolder(k, i + 1) },
+    { sep: true },
+    { label: 'Elimina la categoria', icon: LX_TRASH, danger: true, action: () => lxDeleteFolder(k) },
+  );
+  lxOpenMenu(anchor, k || LX_OTHER, items);
+}
+
+// ── Trascinamento: file in un'altra categoria, categorie in un altro ordine ──
+const lxNavList = document.getElementById('lx-nav-list');
+function lxDropTarget(e) {
+  const drag = lx.dragging;
+  const g = drag && e.target.closest ? e.target.closest('.lx-nav-group:not(.is-new)') : null;
+  if (!g) return null;
+  const k = g.dataset.group;
+  if (drag.type === 'doc') {
+    const d = lx.remote.find(x => x.id === drag.id);
+    return d && lxFolderOf(d) !== k ? { g, k } : null;
+  }
+  if (!k || k === drag.key) return null;
+  const r = g.getBoundingClientRect();
+  return { g, k, after: e.clientY > r.top + Math.min(r.height, 60) / 2 };
+}
+function lxClearDrop() {
+  lxNavList.querySelectorAll('.is-drop, .drop-before, .drop-after')
+    .forEach(x => x.classList.remove('is-drop', 'drop-before', 'drop-after'));
+}
+lxNavList.addEventListener('dragover', e => {
+  const t = lxDropTarget(e);
+  lxClearDrop();
+  if (!t) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  t.g.classList.add(lx.dragging.type === 'doc' ? 'is-drop' : t.after ? 'drop-after' : 'drop-before');
+});
+lxNavList.addEventListener('dragleave', e => { if (!lxNavList.contains(e.relatedTarget)) lxClearDrop(); });
+lxNavList.addEventListener('drop', e => {
+  const t = lxDropTarget(e);
+  lxClearDrop();
+  const drag = lx.dragging;
+  if (!t || !drag) return;
+  e.preventDefault();
+  lx.dragging = null;   // l'elenco si può ridisegnare di nuovo
+  if (drag.type === 'doc') { lxMoveDoc(drag.id, t.k); return; }
+  const order = lxFolderOrder().filter(x => x !== drag.key);
+  order.splice(order.indexOf(t.k) + (t.after ? 1 : 0), 0, drag.key);
+  lxCommitFolders(order, [], `Categoria «${drag.key}» spostata.`);
+});
+lxNavList.addEventListener('dragend', () => {
+  if (!lx.dragging) return;
+  lx.dragging = null;
+  lxClearDrop();
+  lxRenderNav();
+});
+
 const LX_COPY = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const LX_PENCIL = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 
@@ -2858,9 +3315,10 @@ function lxStartRename(id) {
   const input = document.createElement('input');
   input.className = 'lx-nav-rename';
   input.value = d.name || d.title || '';
-  input.setAttribute('aria-label', 'Nuovo nome della verifica');
+  input.setAttribute('aria-label', 'Nuovo nome del file');
   title.replaceWith(input);
   item.classList.add('is-renaming');
+  item.removeAttribute('draggable');   // altrimenti col mouse non si seleziona il testo
   lx.renaming = id;   // finché si scrive, l'elenco non viene ridisegnato
   input.focus();
   input.select();
@@ -2889,7 +3347,7 @@ async function lxRename(id, name) {
   lxRenderNav();
   try {
     await fb.mods.setDoc(fb.mods.doc(fb.db, FB_COLLECTION, id), { name }, { merge: true });
-    lxStatus(`Verifica rinominata in «${name}».`, 'ok');
+    lxStatus(`File rinominato in «${name}».`, 'ok');
   } catch (e) {
     lxStatus('Rinomina non riuscita: ' + (e && e.message ? e.message : e), 'warn');
   }
@@ -3023,13 +3481,9 @@ function lxGenerateFromSelection() {
 async function lxOpenDoc(id) {
   if (id === lx.currentId) { if (lxMobile()) lxSetNav(false, false); return; }
   if (!lx.remote.some(x => x.id === id)) return;
-  if (lxHasDoc() && !lx.currentId && lxAnyEdited() && !(await askModal({
-    title: 'Aprire l\'altra verifica senza salvare?',
-    text: 'La verifica che stai modificando non è ancora salvata nel database: se continui, le modifiche vanno perse.',
-    ok: 'Apri senza salvare', cancel: 'Resta qui', danger: true,
-  }))) return;
-  const d = lx.remote.find(x => x.id === id);   // riletta dopo la risposta: può essere cambiata
-  if (!d) { lxStatus('Questa verifica non è più nel database.', 'warn'); return; }
+  if (!(await lxConfirmLeave())) return;
+  const d = lx.remote.find(x => x.id === id);   // riletto dopo la risposta: può essere cambiato
+  if (!d) { lxStatus('Questo file non è più nel database.', 'warn'); return; }
   if (lx.currentId && lx.dirty) lxSave(true);   // il contenuto viene letto subito, prima di cambiare verifica
   const { files, id: _id, created, updated, owner, ...meta } = d;
   lxSetFiles(files, meta, d.id);
@@ -3065,7 +3519,7 @@ async function lxDuplicateDoc(id) {
     // se è la verifica aperta, la copia parte dalle ultime modifiche
     if (id === lx.currentId && lx.dirty && !(await lxSave(true))) return;   // il motivo è già nella barra di stato
     const d = lx.remote.find(x => x.id === id);
-    if (!d) { lxStatus('Questa verifica non è più nel database.', 'warn'); return; }
+    if (!d) { lxStatus('Questo file non è più nel database.', 'warn'); return; }
     let images = [], unreadable = false;
     try {
       // dal server: senza rete la memoria locale risponderebbe «nessuna immagine»
@@ -3085,7 +3539,7 @@ async function lxDuplicateDoc(id) {
     const now = Date.now();
     await setDoc(ref, fbClean({ ...data, owner: uid, name, created: now, updated: now }));
     copied.length = 0;   // la copia è completa: non c'è più niente da ripulire
-    lx.collapsed.delete(d.topic || LX_OTHER);
+    lx.collapsed.delete(lxFolderOf(d));
     lxStatus(`Creata la copia «${name}».` + (unreadable
       ? ' Eventuali immagini importate non sono state copiate: aggiorna le regole di Firestore con il file firestore.rules.' : ''),
       unreadable ? 'warn' : 'ok');
@@ -3105,7 +3559,7 @@ async function lxDeleteDoc(id) {
   const d = lx.remote.find(x => x.id === id);
   if (!d || fb.state !== 'ready') return;
   if (!(await askModal({
-    title: 'Eliminare questa verifica?',
+    title: 'Eliminare questo file?',
     text: `«${d.name || d.title || 'Senza titolo'}» viene eliminata dal database, immagini importate comprese. L'operazione non si può annullare.`,
     ok: 'Elimina', danger: true,
   }))) return;
@@ -3136,7 +3590,7 @@ function lxRenderTabs() {
   const images = lx.images || [];
   document.getElementById('lx-files-count').textContent = lxHasDoc() ? lx.files.length + images.length : 0;
   if (!lxHasDoc()) {
-    box.innerHTML = '<div class="lx-nav-empty">Nessuna verifica aperta.</div>';
+    box.innerHTML = '<div class="lx-nav-empty">Nessun file aperto.</div>';
     document.getElementById('lx-pane-file').textContent = '';
     return;
   }
@@ -3309,7 +3763,7 @@ async function openLatexEditor(fromSelection = false) {
       lxStatus(lx.currentId ? 'Verifica salvata aperta.' : 'Verifica non ancora salvata: premi Salva per conservarla.', lx.currentId ? '' : 'warn');
     } else {
       lxStatus(fb.state === 'ready' && lx.remote.length
-        ? 'Scegli una verifica salvata nella barra a sinistra.'
+        ? 'Scegli un file salvato nella barra a sinistra.'
         : (fbSaveBlocker() || 'Nessuna verifica salvata.'));
     }
   }
@@ -3431,6 +3885,8 @@ lxFilesInput.addEventListener('change', async () => {
   lxFilesInput.value = '';   // permette di reimportare lo stesso file
   if (files.length) await lxImportFiles(files);
 });
+document.getElementById('lx-new-file').addEventListener('click', () => lxNewFile(''));
+document.getElementById('lx-new-folder').addEventListener('click', () => lxStartNewFolder());
 const lxFilesSection = document.querySelector('.lx-nav-files');
 lxFilesSection.addEventListener('dragover', e => {
   if (![...e.dataTransfer.types].includes('Files')) return;
