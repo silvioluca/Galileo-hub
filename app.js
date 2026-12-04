@@ -2024,12 +2024,13 @@ async function pdfStream(bytes) {
 }
 
 // PDF di una pagina grande quanto l'immagine (1 pixel = 1 pt, come fa pdfLaTeX senza risoluzione)
-function asciiImagePdf(w, h, img, smask) {
-  const content = `q ${w} 0 0 ${h} 0 0 cm /Im1 Do Q`;
+// (pw × ph: dimensioni della pagina, se l'immagine è stata ridotta)
+function asciiImagePdf(w, h, img, smask, pw = w, ph = h) {
+  const content = `q ${pw} 0 0 ${ph} 0 0 cm /Im1 Do Q`;
   const objs = [
     '<</Type/Catalog/Pages 2 0 R>>',
     '<</Type/Pages/Kids[3 0 R]/Count 1>>',
-    `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</Im1 4 0 R>>>>/Contents 5 0 R>>`,
+    `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</Im1 4 0 R>>>>/Contents 5 0 R>>`,
     `<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/${img.colorSpace}/BitsPerComponent 8${img.decode || ''}`
       + `/Filter${img.filter}${smask ? '/SMask 6 0 R' : ''}/Length ${img.data.length}>>\nstream\n${img.data}\nendstream`,
     `<</Length ${content.length}>>\nstream\n${content}\nendstream`,
@@ -2061,25 +2062,40 @@ function jpegInfo(b) {
   return null;
 }
 
-const imgPdfCache = new Map();   // percorso → Promise<PDF ASCII | null>
-function imageToAsciiPdf(im) {
+const imgPdfCache = new Map();   // percorso + livello → Promise<PDF ASCII | null>
+
+// Livelli di riduzione delle figure per la compilazione online: TeXLive.net rifiuta
+// gli invii da circa 1 MB in su («Form data too large», che appare come pagina bianca).
+const LX_FIG_LEVELS = [
+  { side: 2400 }, { side: 1600 }, { side: 1600, jpeg: 0.9 }, { side: 1280, jpeg: 0.85 },
+  { side: 1000, jpeg: 0.8 }, { side: 800, jpeg: 0.75 }, { side: 600, jpeg: 0.7 },
+];
+const LX_POST_BUDGET = 900 * 1024;   // margine sotto il limite del servizio
+
+async function canvasJpeg(cv, quality) {
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', quality));
+  return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
+}
+
+function imageToAsciiPdf(im, level = LX_FIG_LEVELS[0]) {
   // le immagini importate possono cambiare: la cache vale solo per quelle del sito
-  const key = im.local ? null : im.path;
+  const key = im.local ? null : `${im.path}|${level.side}|${level.jpeg || ''}`;
   if (!key || !imgPdfCache.has(key)) {
     const job = (async () => {
-      // JPEG: i dati originali restano compressi (DCTDecode), solo ricodificati in ASCII85
+      // JPEG non troppo grande: i dati originali restano compressi (DCTDecode), solo ricodificati in ASCII85
       const jpg = jpegInfo(im.bytes);
-      if (jpg) {
+      if (jpg && (jpg.comps === 4 || Math.max(jpg.w, jpg.h) <= level.side)) {
         const cs = jpg.comps === 1 ? 'DeviceGray' : jpg.comps === 4 ? 'DeviceCMYK' : 'DeviceRGB';
         return asciiImagePdf(jpg.w, jpg.h, {
           colorSpace: cs, filter: '[/ASCII85Decode/DCTDecode]', data: ascii85(im.bytes),
           decode: jpg.comps === 4 ? '/Decode[1 0 1 0 1 0 1 0]' : '',
         });
       }
-      // PNG, GIF, WebP: decodificati dal browser in pixel RGB (+ trasparenza)
+      // PNG, GIF, WebP (e JPEG grandi): decodificati dal browser in pixel RGB (+ trasparenza)
       const bmp = await createImageBitmap(new Blob([im.bytes], { type: im.type || 'image/png' }));
-      const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));   // limite per immagini enormi
-      const w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
+      const W = bmp.width, H = bmp.height;
+      const scale = Math.min(1, level.side / Math.max(W, H));
+      const w = Math.max(1, Math.round(W * scale)), h = Math.max(1, Math.round(H * scale));
       const cv = document.createElement('canvas');
       cv.width = w; cv.height = h;
       const ctx = cv.getContext('2d');
@@ -2092,8 +2108,14 @@ function imageToAsciiPdf(im) {
         alpha[a] = px[p + 3];
         if (px[p + 3] !== 255) hasAlpha = true;
       }
-      const img = { colorSpace: 'DeviceRGB', ...(await pdfStream(rgb)) };
-      return asciiImagePdf(w, h, img, hasAlpha ? await pdfStream(alpha) : null);
+      // la pagina resta grande quanto l'originale: la figura occupa lo stesso spazio nel documento
+      let img = { colorSpace: 'DeviceRGB', ...(await pdfStream(rgb)) };
+      if ((level.jpeg && !hasAlpha) || jpg) {
+        const bytes = await canvasJpeg(cv, level.jpeg || 0.9);
+        const data = bytes && ascii85(bytes);
+        if (data && (jpg || data.length < img.data.length)) img = { colorSpace: 'DeviceRGB', filter: '[/ASCII85Decode/DCTDecode]', data };
+      }
+      return asciiImagePdf(w, h, img, hasAlpha ? await pdfStream(alpha) : null, W, H);
     })().catch(() => null);
     if (!key) return job;
     imgPdfCache.set(key, job);
@@ -2101,26 +2123,39 @@ function imageToAsciiPdf(im) {
   return imgPdfCache.get(key);
 }
 
+const byteSize = s => new Blob([s]).size;
+
 // Copia dei file per la compilazione online: ogni figura diventa un PDF ASCII con nome
 // semplice (il servizio non accetta sottocartelle); quelle non trovate diventano un riquadro.
+// Se il totale supera il limite del servizio, le figure vengono ridotte un livello alla volta.
 async function filesForOnlineCompile(files, resolve = fetchImage) {
   const refs = texImageRefs(files);
   const found = await Promise.all(refs.map(resolve));
+  const textSize = files.reduce((s, f) => s + byteSize(f.content) + f.name.length, 0);
+  let pdfs = [], reduced = false, size = 0;
+  for (let l = 0; l < LX_FIG_LEVELS.length; l++) {
+    pdfs = await Promise.all(found.map(f => f ? imageToAsciiPdf(f, LX_FIG_LEVELS[l]) : null));
+    size = textSize + pdfs.reduce((s, p) => s + (p ? p.length + 20 : 0), 0);
+    reduced = l > 0;
+    if (size <= LX_POST_BUDGET || !found.some(Boolean)) break;
+  }
   const map = new Map(), extra = [], missing = [];
   for (let i = 0; i < refs.length; i++) {
-    const pdf = found[i] ? await imageToAsciiPdf(found[i]) : null;
-    if (pdf) {
+    if (pdfs[i]) {
       const name = `figura${map.size + 1}.pdf`;
       map.set(refs[i], name);
-      extra.push({ name, content: pdf });
+      extra.push({ name, content: pdfs[i] });
     } else missing.push(refs[i]);
   }
   const rewrite = text => text.replace(TEX_IMG_RE, (all, head, ref, tail) => {
     const name = map.get(ref.trim());
     return name ? head + name + tail
-      : '\\fbox{\\parbox{3.5cm}{\\centering\\footnotesize figura non trovata}}';
+      : '\fbox{\parbox{3.5cm}{\centering\footnotesize figura non trovata}}';
   });
-  return { files: [...files.map(f => ({ name: f.name, content: rewrite(f.content) })), ...extra], images: extra.length, missing };
+  return {
+    files: [...files.map(f => ({ name: f.name, content: rewrite(f.content) })), ...extra],
+    images: extra.length, missing, reduced, size, tooLarge: size > LX_POST_BUDGET,
+  };
 }
 
 function overleafImagesNote(tex) {
@@ -3907,12 +3942,23 @@ async function lxCompile() {
     prepared = { files: lxCurrentFiles(), images: 0, missing: [] };
   }
   if (!lx.compiling) return;   // nel frattempo è stata aperta un'altra verifica
+  if (prepared.tooLarge) {
+    // TeXLive.net risponderebbe «Form data too large» (pagina bianca): meglio non inviare
+    lx.compiling = false;
+    document.getElementById('lx-loading').classList.add('hidden');
+    document.getElementById('lx-compile').disabled = !lxHasDoc();
+    if (document.getElementById('lx-pdf-frame').classList.contains('hidden')) document.getElementById('lx-pdf-empty').classList.remove('hidden');
+    lxStatus(`Documento troppo grande per la compilazione online (${(prepared.size / 1048576).toFixed(1).replace('.', ',')} MB anche con le figure ridotte; il limite è circa 0,9 MB). `
+      + 'Riduci il numero o la dimensione delle immagini, oppure scarica il progetto (.zip) e compilalo con Overleaf o in locale.', 'warn');
+    return;
+  }
   const [main, ...rest] = prepared.files;
   const fields = [['filename[]', 'document.tex'], ['filecontents[]', main.content]];
   for (const f of rest) fields.push(['filename[]', f.name], ['filecontents[]', f.content]);
   fields.push(['engine', 'pdflatex'], ['return', 'pdfjs']);
 
   lx.compileMissing = prepared.missing;
+  lx.compileReduced = prepared.reduced;
   document.getElementById('lx-pdf-frame').classList.remove('hidden');
   lxStatus('Compilazione in corso su TeXLive.net…');
   lx.posted = true;
@@ -3934,6 +3980,7 @@ function lxCompileDone(timedOut = false) {
   // salvataggio fatto insieme alla compilazione, oppure il motivo per cui non è possibile
   const notSaved = (!lx.currentId || lx.dirty) && fbSaveBlocker();
   lxStatus(`Compilato alle ${hhmm()}${lx.compileSaved ? ' e salvato nel database' : ''}. Se al posto del PDF compare il log, il documento contiene un errore.`
+    + (lx.compileReduced ? ' Le figure sono state ridotte di risoluzione per rientrare nel limite del servizio online (i file originali non cambiano).' : '')
     + (missing.length ? ` Figure non trovate (al loro posto c'è un riquadro): ${missing.join(', ')}.` : '')
     + (notSaved ? ` Non salvata: ${notSaved}` : ''),
     missing.length || notSaved ? 'warn' : 'ok');
