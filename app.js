@@ -1934,8 +1934,10 @@ async function filesWithImages(files, resolve = fetchImage, extra = []) {
   const found = await Promise.all(refs.map(resolve));
   const missing = refs.filter((r, i) => !found[i]);
   const seen = new Set();
-  const images = [...extra, ...found].filter(im => im && !seen.has(im.path) && seen.add(im.path))
-    .map(im => ({ name: im.path, content: im.bytes }));
+  // un'immagine importata citata con un'altra cartella va solo lì, non anche in images/
+  const moved = new Set(found.filter(im => im && im.out && im.out !== im.path).map(im => im.path));
+  const images = [...extra.filter(im => !moved.has(im.path)), ...found].map(im => im && { name: im.out || im.path, content: im.bytes })
+    .filter(im => im && !seen.has(im.name) && seen.add(im.name));
   return { files: [...files, ...images], images: images.length, missing };
 }
 
@@ -2487,14 +2489,35 @@ async function lxLoadAssets(id) {
   }
 }
 
-// Immagine importata che corrisponde a un riferimento di \includegraphics (come farebbe LaTeX)
+// Immagine importata che corrisponde a un riferimento di \includegraphics (come farebbe LaTeX).
+// Le immagini importate stanno tutte in images/: se il codice le cita con un'altra cartella
+// (es. figures/grafico.png, come nei progetti Overleaf) si cercano per nome.
+// path = immagine importata; out = posizione citata nel codice, usata nello .zip scaricato.
 function lxAssetFor(ref) {
   const exts = /\.[a-z0-9]{2,4}$/i.test(ref) ? [''] : IMG_EXTS;
-  for (const dir of IMG_DIRS) for (const ext of exts) {
-    const a = lx.assets.find(x => x.name === dir + ref + ext);
-    if (a) return { ref, path: a.name, bytes: a.bytes, type: a.type, local: true };
+  const base = ref.replace(/^\.\//, '').split('/').pop();
+  const paths = IMG_DIRS.map(dir => dir + ref);
+  if (base !== ref) paths.push('images/' + base);
+  for (const p of paths) for (const ext of exts) {
+    const a = lx.assets.find(x => x.name === p + ext);
+    if (!a) continue;
+    // nello .zip l'immagine va dove LaTeX la cerca: alla cartella citata o nella prima di \graphicspath
+    const gp = lxGraphicsPath();
+    const out = ref.includes('/') ? ref + ext
+      : gp.length && !gp.includes('images/') ? gp[0] + ref + ext : a.name;
+    return { ref, path: a.name, out, bytes: a.bytes, type: a.type, local: true };
   }
   return null;
+}
+// Cartelle di \graphicspath{{figures/}{img/}} nei file aperti (righe commentate escluse)
+function lxGraphicsPath() {
+  for (const f of lxCurrentFiles()) {   // con CodeMirror il testo aggiornato è nei documenti dell'editor
+    const text = f.content.split('\n').map(l => l.replace(/(^|[^\\])%.*$/, '$1')).join('\n');
+    const m = text.match(/\\graphicspath\s*\{((?:\s*\{[^{}]*\})+)\s*\}/);
+    if (m) return [...m[1].matchAll(/\{([^{}]*)\}/g)].map(x => x[1].trim().replace(/^\.\//, '')).filter(Boolean)
+      .map(d => d.endsWith('/') ? d : d + '/');
+  }
+  return [];
 }
 // Nell'editor un'immagine si cerca prima tra quelle importate, poi nella cartella del sito
 function lxResolveImage(ref) { return Promise.resolve(lxAssetFor(ref) || fetchImage(ref)); }
@@ -2559,7 +2582,9 @@ async function lxImportFiles(list) {
     return;
   }
 
-  if (!lxHasDoc()) {
+  // file appena creato con «Nuovo file» e non ancora toccato: il progetto importato prende il suo posto
+  const fresh = lxHasDoc() && !!lx.currentId && lx.pristine === lx.currentId && texts.length > 0;
+  if (!lxHasDoc() || fresh) {
     // verifica nuova: il file con \documentclass (meglio se main.tex) diventa il principale
     if (!texts.length) { lxStatus('Per creare una verifica nuova importa almeno un file .tex (o uno .zip di progetto).', 'warn'); return; }
     texts.sort((a, b) => {
@@ -2567,8 +2592,10 @@ async function lxImportFiles(list) {
       return score(b) - score(a);
     });
     const t = lxReadTitles(texts[0].content);
-    lxSetFiles(texts, {
-      title: t.title || texts[0].name.replace(/\.[^.]+$/, ''), subtitle: t.subtitle, classe: '',
+    const title = t.title || texts[0].name.replace(/\.[^.]+$/, '');
+    if (fresh) lxSetFiles(texts, { ...lx.meta, title, subtitle: t.subtitle }, lx.currentId);   // stesso nome e categoria
+    else lxSetFiles(texts, {
+      title, subtitle: t.subtitle, classe: '',
       tipo: 'Normodotazione', exCount: 0, topic: '', category: '', subject: '',
     }, null);
     lxResetPdf();
@@ -2588,10 +2615,19 @@ async function lxImportFiles(list) {
     }
     if (!texts.length && !images.length) { lxStatus('Nessun file importato: quelli attuali non sono cambiati.'); return; }
     for (const t of texts) lxPutFile(t.name, t.content);
+    // un documento completo importato in una verifica aperta: si chiede se diventa il principale
+    const main = texts.find(t => /\\documentclass/.test(t.content));
+    if (main && lx.files[0].name !== main.name && await askModal({
+      title: `Usare ${main.name} come file principale?`,
+      text: `${main.name} contiene \\documentclass: è il documento da compilare. Adesso il principale è ${lx.files[0].name}, che resta tra i file del progetto.`,
+      ok: `Usa ${main.name}`, cancel: `Lascia ${lx.files[0].name}`,
+    }) && lx.files === project) lxMakeMain(lx.files.findIndex(f => f.name === main.name));
   }
 
-  const resized = [], tooBig = [];
+  const resized = [], tooBig = [], seenImg = new Set(), sameName = [];
   for (const im of images) {
+    if (seenImg.has(im.base)) sameName.push(im.base);   // stesso nome in cartelle diverse: resta l'ultima
+    seenImg.add(im.base);
     const type = /\.png$/i.test(im.base) ? 'image/png' : /\.gif$/i.test(im.base) ? 'image/gif'
       : /\.webp$/i.test(im.base) ? 'image/webp' : 'image/jpeg';
     let fit = null;
@@ -2610,10 +2646,20 @@ async function lxImportFiles(list) {
   const nImg = images.length - tooBig.length;
   if (nImg) parts.push(nImg === 1 ? '1 immagine' : `${nImg} immagini`);
   let msg = parts.length ? `Importati: ${parts.join(' e ')}.` : '';
-  if (resized.length) msg += ` Immagini ridotte per stare nel database (usa il nuovo nome nel codice): ${resized.join(', ')}.`;
+  if (resized.length) msg += ` Immagini ridotte per stare nel database${resized.some(r => r.includes('→')) ? ' (dove il nome cambia, usa quello nuovo nel codice)' : ''}: ${resized.join(', ')}.`;
   if (tooBig.length) msg += ` Troppo grandi, non importate: ${tooBig.join(', ')}.`;
+  if (sameName.length) msg += ` Immagini con lo stesso nome in cartelle diverse (è rimasta l'ultima): ${[...new Set(sameName)].join(', ')}.`;
   if (skipped.length) msg += ` Ignorati: ${skipped.join(', ')}.`;
-  lxStatus(msg.trim(), tooBig.length || skipped.length ? 'warn' : 'ok');
+  lxStatus(msg.trim(), tooBig.length || skipped.length || sameName.length ? 'warn' : 'ok');
+}
+
+// Porta il file i al primo posto: è quello che viene compilato
+function lxMakeMain(i) {
+  if (i <= 0) return;
+  for (const arr of lx.cm ? [lx.files, lx.edited, lx.docs] : [lx.files, lx.edited]) arr.unshift(arr.splice(i, 1)[0]);
+  if (lx.cm) lx.docs.forEach((d, k) => lxBindDoc(d, k));   // ogni scheda segna le modifiche del proprio file
+  lx.edited[0] = true;
+  lxShow(0);
 }
 
 // Aggiunge un file di testo al progetto (o ne sostituisce il contenuto)
@@ -2639,6 +2685,7 @@ function lxBindDoc(doc, k) {
 
 // Dopo un'importazione o un'eliminazione: aggiorna elenco e salvataggio automatico
 function lxMarkProjectChanged() {
+  lx.pristine = null;
   lx.dirty = true;
   lx.version++;
   lx.imagesKey = null;
@@ -3109,8 +3156,9 @@ async function lxNewFile(folder = '') {
   lxClearSearch();
   lx.collapsed.delete(folder);
   lxSetFiles(files, meta, ref.id);
+  lx.pristine = ref.id;   // se ora si importa un progetto (.zip o .tex), prende il posto del modello
   lxResetPdf();
-  lxStatus(`Creato «${name}» in «${folder || LX_OTHER}»: scrivi il nome e premi Invio.`, 'ok');
+  lxStatus(`Creato «${name}» in «${folder || LX_OTHER}»: scrivi il nome e premi Invio. Puoi anche importare un progetto .zip.`, 'ok');
   lxStartRename(ref.id);
   try {
     await write;
@@ -3404,6 +3452,7 @@ function lxEnsureEditor(cmAvailable) {
 
 // Ogni modifica: segna la scheda, e se la verifica è già salvata la salva dopo una breve pausa
 function lxOnChange(i) {
+  lx.pristine = null;
   if (!lx.edited[i]) { lx.edited[i] = true; lxRenderTabs(); }
   lx.dirty = true;
   lx.version++;
@@ -3419,6 +3468,7 @@ function lxOnChange(i) {
 
 // Carica un insieme di file nell'editor (verifica generata o salvata)
 function lxSetFiles(files, meta, id = null, assets = []) {
+  lx.pristine = null;
   lx.files = files.map(f => ({ name: f.name, content: f.content }));
   lx.edited = lx.files.map(() => false);
   lx.meta = { ...meta };
