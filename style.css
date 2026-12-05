@@ -1254,9 +1254,6 @@ body.lx-open { overflow: hidden; }
 .lx-nav-group.is-closed .cat-chevron { transform: rotate(-90deg); }
 .lx-nav-group.is-closed .lx-nav-items { display: none; }
 .lx-nav-group-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lx-nav-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--text-hint); }
-.lx-nav-dot.fisica { background: var(--accent-green); }
-.lx-nav-dot.matematica { background: var(--accent-blue); }
 .lx-nav-items { display: flex; flex-direction: column; gap: 1px; padding: 2px 0 6px 12px; }
 .lx-nav-item {
   position: relative; padding: 7px 30px 7px 12px; border-radius: 8px; border: 1px solid transparent;
@@ -1402,18 +1399,29 @@ body.lx-open { overflow: hidden; }
 .lx-nav-files .lx-nav-head > span { white-space: nowrap; }
 .lx-nav-files .lx-nav-head .topic-count { margin-left: 4px; }
 .lx-import-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px; padding: 0; }
-/* togliere un file o un'immagine importata: compare sopra il cartellino passando col mouse */
+/* rinominare o togliere un file: compaiono sopra il cartellino passando col mouse */
 .lx-file { position: relative; }
-.lx-file-del {
+.lx-file-acts {
   position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; gap: 2px; opacity: 0; pointer-events: none; transition: opacity var(--transition);
+}
+.lx-file:hover .lx-file-acts, .lx-file-acts:focus-within { opacity: 1; pointer-events: auto; }
+.lx-file-del, .lx-file-ren {
   width: 22px; height: 22px; border-radius: 6px; background: var(--bg3);
   display: inline-flex; align-items: center; justify-content: center;
-  color: var(--text-hint); opacity: 0; pointer-events: none; transition: opacity var(--transition), color var(--transition);
+  color: var(--text-hint); transition: color var(--transition), background var(--transition);
 }
-.lx-file:hover .lx-file-del, .lx-file-del:focus-visible { opacity: 1; pointer-events: auto; }
 .lx-file:hover .lx-file-tag, .lx-file:hover .lx-file-dot { visibility: hidden; }
-.lx-file:has(.lx-file-del):hover { padding-right: 32px; }
+.lx-file:has(.lx-file-acts):hover { padding-right: 32px; }
+.lx-file:has(.lx-file-del):hover { padding-right: 56px; }
 .lx-file-del:hover { color: var(--accent-red); background: rgba(255,59,59,0.12); }
+.lx-file-ren:hover { color: var(--accent-blue); background: rgba(59,130,246,0.12); }
+.lx-file .lx-file-ren svg { color: inherit; }
+/* nome del file in scrittura */
+.lx-file-renaming { display: flex; align-items: center; gap: 8px; padding: 2px 4px 2px 10px; }
+.lx-file-renaming.is-sub { padding-left: 30px; }
+.lx-file-renaming > svg { flex-shrink: 0; color: var(--text-hint); }
+.lx-file-renaming .lx-nav-rename { font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 400; }
 .lx-file.is-local svg { color: var(--accent-blue); }
 .lx-file .lx-file-del svg { color: inherit; }
 /* trascinamento di file sulla parte alta della barra */
@@ -1475,6 +1483,9 @@ body.lx-open { overflow: hidden; }
 .lx-nav-group-empty b { color: var(--text-secondary); font-weight: 600; }
 .lx-nav-item[draggable="true"] { -webkit-user-drag: element; }
 .lx-nav-item.is-dragging, .lx-nav-group.is-dragging { opacity: 0.45; }
+/* durante un trascinamento i pulsanti delle intestazioni non ricevono gli eventi (Chrome non li manda
+   ai <button>): li riceve la barra della categoria, così si può rilasciare in qualunque punto */
+.lx-nav-list:has(.is-dragging) .lx-nav-group-head, .lx-nav-list:has(.is-dragging) .lx-nav-group-more { pointer-events: none; }
 .lx-nav-group.is-drop { background: color-mix(in srgb, var(--accent-blue) 10%, transparent); box-shadow: inset 0 0 0 1px var(--accent-blue); }
 .lx-nav-group.drop-before::before, .lx-nav-group.drop-after::after {
   content: ''; position: absolute; left: 6px; right: 6px; height: 2px; border-radius: 2px; background: var(--accent-blue);

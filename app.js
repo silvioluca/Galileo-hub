@@ -2612,6 +2612,9 @@ async function lxImportFiles(list) {
 
 async function lxImportFilesNow(list) {
   const items = [];
+  // nome per un file nuovo: quello dello .zip (o del .tex) importato
+  const zip = [...list].find(f => /\.zip$/i.test(f.name));
+  const srcName = (zip || [...list].find(f => /\.tex$/i.test(f.name)) || {}).name;
   try {
     for (const f of list) {
       const bytes = new Uint8Array(await f.arrayBuffer());
@@ -2646,10 +2649,21 @@ async function lxImportFilesNow(list) {
       return score(b) - score(a);
     });
     const t = lxReadTitles(texts[0].content);
-    const title = t.title || texts[0].name.replace(/\.[^.]+$/, '');
-    if (fresh) lxSetFiles(texts, { ...lx.meta, title, subtitle: t.subtitle }, lx.currentId);   // stesso nome e categoria
-    else lxSetFiles(texts, {
-      title, subtitle: t.subtitle, classe: '',
+    const name = (srcName || texts[0].name).replace(/\.[^.]+$/, '').trim() || 'Progetto importato';
+    const title = t.title || name;
+    if (fresh) {
+      // stessa categoria; il nome resta quello scelto, se non è ancora quello predefinito
+      const id = lx.currentId;
+      const keep = lx.meta.name && !/^Nuovo file( \d+)?$/.test(lx.meta.name);
+      const newName = keep ? lx.meta.name : name;
+      lxSetFiles(texts, { ...lx.meta, title, subtitle: t.subtitle, name: newName }, id);
+      const d = lx.remote.find(x => x.id === id);
+      if (d) d.name = newName;
+      // se il nome si sta ancora scrivendo, la casella prende quello nuovo
+      const box = document.querySelector(`.lx-nav-item[data-id="${id}"] .lx-nav-rename`);
+      if (box && !keep) box.value = newName;
+    } else lxSetFiles(texts, {
+      name, title, subtitle: t.subtitle, classe: '',
       tipo: 'Normodotazione', exCount: 0, topic: '', category: '', subject: '',
     }, null);
     lxResetPdf();
@@ -2899,12 +2913,11 @@ function lxRenderNav() {
   list.innerHTML = importBanner + keys.map(k => {
     const items = groups.get(k).sort((a, b) => (b.updated || 0) - (a.updated || 0));
     const closed = lx.collapsed.has(k) && !q;
-    const subj = items.length ? items[0].subject || '' : '';
     const label = k || LX_OTHER;
     return `<div class="lx-nav-group${closed ? ' is-closed' : ''}" data-group="${escHtml(k)}">
       <div class="lx-nav-group-bar"${k ? ' draggable="true"' : ''}>
         <button class="lx-nav-group-head" aria-expanded="${!closed}">
-          ${LX_CHEVRON}<span class="lx-nav-dot ${escHtml(subj)}"></span>
+          ${LX_CHEVRON}
           <span class="lx-nav-group-name" title="${escHtml(label)}">${escHtml(label)}</span>
           <span class="topic-count">${items.length}</span>
         </button>
@@ -3187,7 +3200,7 @@ function lxStartFolderRename(k) {
   });
 }
 
-// File nuovo e vuoto (intestazione e preambolo come quelli generati), salvato subito
+// File nuovo con un main.tex vuoto, salvato subito
 async function lxNewFile(folder = '') {
   if (fb.state !== 'ready') { lxStatus(fbSaveBlocker() || 'Il database non è pronto.', 'warn'); return; }
   if (!(await lxConfirmLeave())) return;
@@ -3197,9 +3210,9 @@ async function lxNewFile(folder = '') {
   const taken = new Set(lx.remote.map(lxDocName));
   let name = 'Nuovo file';
   for (let n = 2; taken.has(name); n++) name = `Nuovo file ${n}`;
-  const files = buildVerificaFiles('main.tex', true);
+  const files = [{ name: 'main.tex', content: '' }];
   const meta = {
-    title: 'Verifica', subtitle: '', classe: '', tipo: currentTipo(), exCount: 0,
+    title: '', subtitle: '', classe: '', tipo: '', exCount: 0,
     topic: '', category: '', subject: '', name, cartella: folder,
   };
   const ref = doc(collection(fb.db, FB_COLLECTION));
@@ -3224,9 +3237,9 @@ async function lxNewFile(folder = '') {
   }
 }
 
-// Prima di lasciare un file mai salvato con modifiche: conferma
+// Prima di lasciare un file mai salvato con modifiche (o con file importati): conferma
 async function lxConfirmLeave() {
-  if (!(lxHasDoc() && !lx.currentId && lxAnyEdited())) return true;
+  if (!(lxHasDoc() && !lx.currentId && (lx.dirty || lxAnyEdited()))) return true;
   return askModal({
     title: 'Lasciare il file senza salvarlo?',
     text: 'Il file che stai modificando non è ancora salvato nel database: se continui, le modifiche vanno perse.',
@@ -3542,6 +3555,8 @@ function lxSetFiles(files, meta, id = null, assets = []) {
 
 function lxClearDoc() {
   clearTimeout(lx.saveTimer);
+  lx.pristine = null;
+  lx.assetsLoading = null;
   lx.files = []; lx.docs = []; lx.edited = [];
   lx.currentId = null; lx.meta = null; lx.dirty = false;
   lx.images = []; lx.imagesKey = null; lx.activeImage = null;
@@ -3582,6 +3597,20 @@ function lxGenerateFromSelection() {
   lxResetPdf();
   lxStatus('File generati dagli esercizi selezionati. Premi Salva per conservare la verifica nell\'elenco.');
 }
+
+// Clic sullo spazio vuoto dei file salvati: il file aperto si chiude (si salva prima, se serve)
+async function lxCloseDoc() {
+  if (!lxHasDoc() || !(await lxConfirmLeave())) return;
+  if (lx.currentId && lx.dirty && fb.state === 'ready') lxSave(true);   // il contenuto viene letto subito
+  lxClearDoc();
+  lxStatus('Nessun file aperto: scegli un file salvato oppure creane uno nuovo.');
+}
+let lxNavBusy = false;   // al momento del clic era aperto un menu o si scriveva un nome
+document.addEventListener('pointerdown', () => { lxNavBusy = !!(lxMenuEl || lx.renaming || lx.renamingFile); }, true);
+document.querySelector('#lx-nav .lx-nav-saved').addEventListener('click', e => {
+  if (lxNavBusy || e.target.closest('button, input, a, [role="button"], .lx-nav-item, .lx-nav-group-bar, .lx-nav-notice, .lx-nav-foot, .lx-nav-search, .lx-menu')) return;
+  lxCloseDoc();
+});
 
 async function lxOpenDoc(id) {
   if (id === lx.currentId) { if (lxMobile()) lxSetNav(false, false); return; }
@@ -3693,6 +3722,7 @@ const LX_FOLDER_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="no
 // Parte alta della barra laterale: i file della verifica aperta (.tex e immagini)
 function lxRenderTabs() {
   const box = document.getElementById('lx-tabs');
+  if (lx.renamingFile) return;   // si aggiorna quando la rinomina è finita
   const images = lx.images || [];
   document.getElementById('lx-files-count').textContent = lxHasDoc() ? lx.files.length + images.length : 0;
   if (!lxHasDoc()) {
@@ -3701,12 +3731,14 @@ function lxRenderTabs() {
     return;
   }
   const del = (attr, tip) => `<span class="lx-file-del" role="button" tabindex="0" ${attr} title="${tip}">${LX_TRASH}</span>`;
+  const ren = '<span class="lx-file-ren" role="button" tabindex="0" data-ren-file title="Rinomina (anche con doppio clic sul nome)">' + LX_PENCIL + '</span>';
+  const acts = inner => `<span class="lx-file-acts">${inner}</span>`;
   const texItems = lx.files.map((f, i) => {
     const active = !lx.activeImage && i === lx.active;
     const cls = ['lx-file', active ? 'is-active' : '', i === 0 ? 'is-main' : '', lx.edited[i] ? 'is-edited' : '']
       .filter(Boolean).join(' ');
     const tip = (i === 0 ? 'File principale' : 'Incluso dal file principale') + (lx.edited[i] ? ' · modificato' : '');
-    return `<button class="${cls}" role="tab" aria-selected="${active}" data-i="${i}" title="${tip}">${LX_DOC_ICON}<span class="lx-file-name">${escHtml(f.name)}</span>${i === 0 ? '<span class="lx-file-tag">principale</span>' : del(`data-del-file="${i}"`, 'Togli il file dalla verifica')}<span class="lx-file-dot"></span></button>`;
+    return `<button class="${cls}" role="tab" aria-selected="${active}" data-i="${i}" title="${tip}">${LX_DOC_ICON}<span class="lx-file-name">${escHtml(f.name)}</span>${i === 0 ? '<span class="lx-file-tag">principale</span>' : ''}${acts(ren + (i === 0 ? '' : del(`data-del-file="${i}"`, 'Togli il file dalla verifica')))}<span class="lx-file-dot"></span></button>`;
   }).join('');
   // immagini: quelle importate nella verifica e quelle del sito usate nel codice (\includegraphics)
   const imgItems = images.map(im => {
@@ -3714,18 +3746,166 @@ function lxRenderTabs() {
     const name = (im.path || im.ref).replace(/^images\//, '');
     const tip = !im.path ? `Immagine non trovata: ${im.ref}` : im.local ? `Immagine importata ${im.path}` : `Immagine del sito ${im.path}`;
     const tag = !im.path ? '<span class="lx-file-tag">mancante</span>'
-      : im.local ? (im.used ? '' : '<span class="lx-file-tag">non usata</span>') + del(`data-del-asset="${escHtml(im.path)}"`, 'Togli l\'immagine dalla verifica')
+      : im.local ? (im.used ? '' : '<span class="lx-file-tag">non usata</span>') + acts(ren + del(`data-del-asset="${escHtml(im.path)}"`, 'Togli l\'immagine dalla verifica'))
       : '<span class="lx-file-tag">sito</span>';
     return `<button class="lx-file is-image is-sub${active ? ' is-active' : ''}${im.path ? '' : ' is-missing'}${im.local ? ' is-local' : ''}" role="tab" aria-selected="${active}" data-ref="${escHtml(im.ref)}" title="${escHtml(tip)}">${LX_IMG_ICON}<span class="lx-file-name">${escHtml(name)}</span>${tag}</button>`;
   }).join('');
   box.innerHTML = texItems + (imgItems ? `<div class="lx-file-folder">${LX_FOLDER_ICON}<span>images</span></div>` + imgItems : '');
-  box.querySelectorAll('.lx-file[data-i]').forEach(b => b.addEventListener('click', () => { lxShow(+b.dataset.i); lxCloseNavOnMobile(); }));
-  box.querySelectorAll('.lx-file[data-ref]').forEach(b => b.addEventListener('click', () => { lxShowImage(b.dataset.ref); lxCloseNavOnMobile(); }));
+  // un file già aperto non si ricarica (così anche il doppio clic per rinominare resta sulla stessa voce)
+  box.querySelectorAll('.lx-file[data-i]').forEach(b => b.addEventListener('click', () => {
+    if (lx.activeImage || +b.dataset.i !== lx.active) lxShow(+b.dataset.i);
+    lxCloseNavOnMobile();
+  }));
+  box.querySelectorAll('.lx-file[data-ref]').forEach(b => b.addEventListener('click', () => {
+    if (lx.activeImage !== b.dataset.ref) lxShowImage(b.dataset.ref);
+    lxCloseNavOnMobile();
+  }));
   box.querySelectorAll('[data-del-file]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lxDeleteFile(+b.dataset.delFile); }));
   box.querySelectorAll('[data-del-asset]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lxDeleteAsset(b.dataset.delAsset); }));
+  // rinomina: matita, doppio clic sul nome oppure F2 sul file
+  box.querySelectorAll('[data-ren-file]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); lxStartFileRename(b.closest('.lx-file')); }));
+  box.querySelectorAll('.lx-file[data-i], .lx-file.is-local').forEach(b => {
+    b.addEventListener('dblclick', e => { e.preventDefault(); lxStartFileRename(b); });
+    b.addEventListener('keydown', e => { if (e.key === 'F2') { e.preventDefault(); lxStartFileRename(b); } });
+  });
+  // Invio o spazio sui pulsanti interni (sono span, non button)
+  box.querySelectorAll('.lx-file-acts [role="button"]').forEach(b => b.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); b.click(); }
+  }));
   // nome del file aperto accanto all'etichetta "Codice"
   const cur = lx.activeImage ? (images.find(x => x.ref === lx.activeImage) || {}).path || lx.activeImage : (lx.files[lx.active] || {}).name;
   document.getElementById('lx-pane-file').textContent = cur ? ' · ' + cur : '';
+}
+
+// ── Rinomina dei file del progetto (.tex e immagini importate) ─────
+// Il nome si scrive al posto di quello attuale; i riferimenti nel codice si aggiornano.
+function lxStartFileRename(btn) {
+  if (lx.renamingFile || !btn) return;
+  // il primo clic di un doppio clic può aver ridisegnato l'elenco: si usa la voce attuale
+  if (!btn.isConnected) {
+    const sel = btn.dataset.ref != null ? `.lx-file[data-ref="${CSS.escape(btn.dataset.ref)}"]` : `.lx-file[data-i="${btn.dataset.i}"]`;
+    btn = document.querySelector('#lx-tabs ' + sel);
+    if (!btn) return;
+  }
+  const isImg = btn.dataset.ref != null;
+  const old = isImg ? btn.dataset.ref : lx.files[+btn.dataset.i].name;
+  const shown = isImg ? old.replace(/^images\//, '') : old;
+  const project = lx.files;
+  const box = document.createElement('div');
+  box.className = 'lx-file-renaming' + (isImg ? ' is-sub' : '');
+  box.innerHTML = (isImg ? LX_IMG_ICON : LX_DOC_ICON);
+  const input = document.createElement('input');
+  input.className = 'lx-nav-rename';
+  input.value = shown;
+  input.maxLength = 80;
+  input.setAttribute('aria-label', 'Nuovo nome del file');
+  box.appendChild(input);
+  btn.replaceWith(box);
+  lx.renamingFile = true;   // finché si scrive, l'elenco non viene ridisegnato
+  input.focus();
+  const dot = shown.lastIndexOf('.');
+  input.setSelectionRange(0, dot > 0 ? dot : shown.length);   // selezionato il nome, senza estensione
+  let done = false;
+  const finish = save => {
+    if (done) return;
+    done = true;
+    lx.renamingFile = false;
+    const val = input.value.trim();
+    if (save && val && val !== shown && lx.files === project) lxRenameProjectFile(isImg, old, val);
+    else lxRenderTabs();
+  };
+  input.addEventListener('keydown', e => {
+    e.stopPropagation();   // Esc annulla la rinomina senza chiudere l'editor
+    if (e.key === 'Enter') finish(true);
+    if (e.key === 'Escape') finish(false);
+  });
+  input.addEventListener('blur', () => finish(true));
+  input.addEventListener('click', e => e.stopPropagation());
+}
+
+// Nome valido per LaTeX: senza accenti, spazi trasformati in _; l'estensione resta quella di prima
+function lxCleanFileName(val, oldName) {
+  const ext = (oldName.match(/\.[^./]+$/) || [''])[0];
+  let base = val.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '_');
+  if (ext && base.toLowerCase().endsWith(ext.toLowerCase())) base = base.slice(0, -ext.length);
+  if (!base || !/^[A-Za-z0-9._-]+$/.test(base)) return { error: 'Nel nome usa solo lettere senza accenti, numeri, punto, trattino e trattino basso.' };
+  return { name: base + ext, base, ext };
+}
+
+// Sostituisce nel file k i tratti trovati da re (dal fondo, così le posizioni restano valide)
+function lxReplaceIn(k, re, fn) {
+  const text = lx.cm ? lx.docs[k].getValue() : lx.files[k].content;
+  const hits = [...text.matchAll(re)].map(m => ({ from: m.index, to: m.index + m[0].length, rep: fn(...m) })).filter(h => h.rep !== text.slice(h.from, h.to));
+  if (!hits.length) return false;
+  if (lx.cm) {
+    const d = lx.docs[k];
+    const run = () => { for (const h of hits.reverse()) d.replaceRange(h.rep, d.posFromIndex(h.from), d.posFromIndex(h.to)); };
+    const ed = d.getEditor();
+    if (ed) ed.operation(run); else run();
+  } else {
+    let out = text;
+    for (const h of hits.reverse()) out = out.slice(0, h.from) + h.rep + out.slice(h.to);
+    lx.files[k].content = out;
+    if (k === lx.active && lx.textarea) lx.textarea.value = out;
+  }
+  lx.edited[k] = true;
+  return true;
+}
+
+function lxRenameProjectFile(isImg, old, val) {
+  const oldBase = old.split('/').pop();
+  const c = lxCleanFileName(val, oldBase);
+  if (c.error) { lxStatus(c.error, 'warn'); lxRenderTabs(); return; }
+  const changed = [];
+  if (isImg) {
+    const a = lx.assets.find(x => x.name === old);
+    if (!a) { lxRenderTabs(); return; }
+    const name = 'images/' + c.name;
+    if (lx.assets.some(x => x !== a && x.name.toLowerCase() === name.toLowerCase())) {
+      lxStatus(`C'è già un'immagine chiamata ${c.name}.`, 'warn'); lxRenderTabs(); return;
+    }
+    // riferimenti nel codice che portano a questa immagine (decisi prima di rinominarla)
+    const files = lxCurrentFiles();
+    const hit = new Set();
+    files.forEach((f, k) => {
+      for (const m of f.content.matchAll(TEX_IMG_RE)) { const r = lxAssetFor(m[2].trim()); if (r && r.path === old) hit.add(k + '|' + m[2]); }
+    });
+    if (a.saved) lx.removedAssets.add(old);   // nel database: tolta col vecchio nome, salvata col nuovo
+    lx.removedAssets.delete(name);
+    a.name = name; a.dirty = true; a.saved = false;
+    files.forEach((f, k) => {
+      if (lxReplaceIn(k, TEX_IMG_RE, (all, head, ref, tail) => {
+        if (!hit.has(k + '|' + ref)) return all;
+        const r = ref.trim(), dir = r.includes('/') ? r.slice(0, r.lastIndexOf('/') + 1) : '';
+        const withExt = /\.[a-z0-9]{2,4}$/i.test(r);
+        return head + dir + (withExt ? c.name : c.base) + tail;
+      })) changed.push(f.name);
+    });
+    if (lx.activeImage === old) lx.activeImage = name;
+    lx.imagesKey = null;
+  } else {
+    const i = lx.files.findIndex(f => f.name === old);
+    if (i < 0) { lxRenderTabs(); return; }
+    if (lx.files.some((f, k) => k !== i && f.name.toLowerCase() === c.name.toLowerCase())) {
+      lxStatus(`C'è già un file chiamato ${c.name}.`, 'warn'); lxRenderTabs(); return;
+    }
+    lx.files[i].name = c.name;
+    lx.edited[i] = true;
+    // \input{capitolo}, \usepackage{stile}, \bibliography{fonti}, \addbibresource{fonti.bib}…
+    const oldStem = oldBase.replace(/\.[^.]+$/, '');
+    const cmd = /(\\(?:input|include|includeonly|subfile|usepackage|RequirePackage|documentclass|LoadClass|bibliography|bibliographystyle|addbibresource|pgfplotstableread|csvautotabular|csvreader)\s*(?:\[[^\]]*\])?\s*\{)([^{}]*)(\})/g;
+    lx.files.forEach((f, k) => {
+      if (lxReplaceIn(k, cmd, (all, head, list, tail) => head + list.split(',').map(x => {
+        const t = x.trim();
+        return t === oldBase ? x.replace(t, c.name) : t === oldStem ? x.replace(t, c.base) : x;
+      }).join(',') + tail)) changed.push(f.name);
+    });
+  }
+  const shownOld = isImg ? oldBase : old;
+  lxStatus(`Rinominato ${shownOld} in ${c.name}.` + (changed.length ? ` Aggiornati i riferimenti in ${[...new Set(changed)].join(', ')}.` : ''), 'ok');
+  if (isImg) for (const im of lx.images || []) if (im.ref === old) { im.ref = 'images/' + c.name; im.path = im.ref; }
+  lxMarkProjectChanged();
+  if (isImg && lx.activeImage === 'images/' + c.name) lxShowImage(lx.activeImage);   // nome aggiornato anche nell'anteprima
 }
 
 function lxCloseNavOnMobile() { if (lxMobile()) lxSetNav(false, false); }
@@ -3997,7 +4177,7 @@ document.getElementById('lx-download').addEventListener('click', lxDownload);
 document.getElementById('lx-overleaf').addEventListener('click', () => {
   if (!lxHasDoc()) return;
   const tex = lxMerge(lxCurrentFiles());
-  openInOverleaf(tex, lx.meta && lx.meta.title);
+  openInOverleaf(tex, lx.meta && (lx.meta.name || lx.meta.title));
   const note = overleafImagesNote(tex);
   if (note) lxStatus(note, 'warn');
 });
